@@ -5,17 +5,19 @@ import { LIMITS, singleLine } from '../tarvico-website/functions/api/contact.js'
 
 const url = 'https://www.tarvico.com/api/contact'
 const origin = new URL(url).origin
-const submission = { name: 'Test <Sender>', email: 'test@example.com', type: 'General', message: 'One <two>\nThree' }
-// Cloudflare's published Turnstile test secrets (always pass / always fail).
-const TEST_SECRET = { pass: '1x0000000000000000000000000000000AA', fail: '2x0000000000000000000000000000000AA' }
+const ID = '6f1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+const submission = { name: 'Test <Sender>', email: 'test@example.com', type: 'General', message: 'One <two>\nThree', submissionId: ID }
+// Cloudflare's published Turnstile test secrets (always pass / always fail / token already spent).
+const TEST_SECRET = { pass: '1x0000000000000000000000000000000AA', fail: '2x0000000000000000000000000000000AA', spent: '3x0000000000000000000000000000000AA' }
 const DUMMY_TOKEN = 'XXXX.DUMMY.TOKEN.XXXX'
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 const RESEND = 'https://api.resend.com/emails'
+const CONFIGURED = { RESEND_API_KEY: 'local-test-only', TURNSTILE_SECRET_KEY: TEST_SECRET.pass }
 
-function post(body, env = {}, headers = {}) {
-  const request = new Request(url, {
+function post(body, env = {}, headers = {}, target = url) {
+  const request = new Request(target, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': '203.0.113.7', ...headers },
+    headers: { 'Content-Type': 'application/json', Origin: new URL(target).origin, 'CF-Connecting-IP': '203.0.113.7', ...headers },
     body,
   })
   return onRequestPost({ request, env })
@@ -24,7 +26,15 @@ function post(body, env = {}, headers = {}) {
 const json = value => JSON.stringify(value)
 const noNetwork = t => t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected outbound request') })
 
-test('root Pages route rejects invalid submissions before contacting the provider', async t => {
+// Siteverify as documented for the dummy test secrets: pass, fail, and "timeout-or-duplicate".
+function siteverify(form) {
+  const secret = form.get('secret')
+  if (secret === TEST_SECRET.pass) return Response.json({ success: true, hostname: 'example.com', 'error-codes': [] })
+  if (secret === TEST_SECRET.spent) return Response.json({ success: false, 'error-codes': ['timeout-or-duplicate'] })
+  return Response.json({ success: false, 'error-codes': ['invalid-input-response'] })
+}
+
+test('root Pages route rejects invalid submissions before contacting any provider', async t => {
   const fetch = noNetwork(t)
   for (const body of ['{', '{}', '[]', 'null', '{"name":3,"email":true,"message":[]}', json({ ...submission, email: 'invalid' }), json({ ...submission, type: [] })]) {
     assert.equal((await post(body)).status, 400, body)
@@ -45,10 +55,21 @@ test('origin validation: same origin and configured origins only', async t => {
   assert.equal((await post(json(submission), {}, { Origin: 'null' })).status, 403)
   const noOrigin = new Request(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json(submission) })
   assert.equal((await onRequestPost({ request: noOrigin, env: {} })).status, 403)
-  // An explicitly configured extra origin passes the origin check, then stops at the missing provider key.
+  // An explicitly configured extra origin passes the origin check, then stops at the missing secrets.
   assert.equal((await post(json(submission), { CONTACT_ALLOWED_ORIGINS: 'https://tarvico.com' }, { Origin: 'https://tarvico.com' })).status, 503)
   const denied = await post(json(submission), {}, { Origin: 'https://evil.example' })
   assert.equal(denied.headers.get('Access-Control-Allow-Origin'), null)
+})
+
+test('hostnames: with CONTACT_HOSTNAMES set, *.pages.dev requests never reach a provider', async t => {
+  const fetch = noNetwork(t)
+  const env = { ...CONFIGURED, CONTACT_HOSTNAMES: 'www.tarvico.com,tarvico.com' }
+  const body = json({ ...submission, turnstileToken: DUMMY_TOKEN })
+  // A direct request to the production alias or a deployment URL, with a matching forged Origin.
+  for (const target of ['https://tarvico-website.pages.dev/api/contact', 'https://0123abcd.tarvico-website.pages.dev/api/contact']) {
+    assert.equal((await post(body, env, {}, target)).status, 403, target)
+  }
+  assert.equal(fetch.mock.callCount(), 0)
 })
 
 test('content type, payload size and field limits', async t => {
@@ -56,6 +77,11 @@ test('content type, payload size and field limits', async t => {
   assert.equal((await post(json(submission), {}, { 'Content-Type': 'text/plain' })).status, 415)
   assert.equal((await post('name=a', {}, { 'Content-Type': 'application/x-www-form-urlencoded' })).status, 415)
   assert.equal((await post(json({ ...submission, message: 'x'.repeat(LIMITS.body) }))).status, 413)
+  // A streamed body with no Content-Length is cut off at the byte limit (multi-byte text counts in bytes).
+  const big = new TextEncoder().encode(json({ ...submission, message: 'é'.repeat(LIMITS.body / 2) }))
+  const stream = new ReadableStream({ start(c) { for (let i = 0; i < big.length; i += 4096) c.enqueue(big.slice(i, i + 4096)); c.close() } })
+  const chunked = new Request(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: stream, duplex: 'half' })
+  assert.equal((await onRequestPost({ request: chunked, env: {} })).status, 413)
   for (const extra of [
     { message: 'x'.repeat(LIMITS.message + 1) },
     { name: 'x'.repeat(LIMITS.name + 1) },
@@ -63,6 +89,7 @@ test('content type, payload size and field limits', async t => {
     { email: 'a@b.com\r\nBcc: x@y.com' },
     { type: 'Free money' },
     { submissionId: 'not-a-uuid' },
+    { submissionId: undefined },
     { turnstileToken: 'x'.repeat(LIMITS.token + 1) },
     { company: 5 },
   ]) {
@@ -72,7 +99,7 @@ test('content type, payload size and field limits', async t => {
 
 test('honeypot submissions are dropped silently', async t => {
   const fetch = noNetwork(t)
-  const res = await post(json({ ...submission, company: 'Acme bots' }), { RESEND_API_KEY: 'local-test-only' })
+  const res = await post(json({ ...submission, company: 'Acme bots' }), CONFIGURED)
   assert.equal(res.status, 200)
   assert.deepEqual(await res.json(), { success: true })
   assert.equal(fetch.mock.callCount(), 0)
@@ -82,16 +109,16 @@ test('header injection: subject text is a single line', () => {
   assert.equal(singleLine('Ann\r\nBcc: x@y.com\u0000'), 'Ann Bcc: x@y.com')
 })
 
-test('valid submissions use the existing provider and require an acceptance receipt', async t => {
+test('valid submissions: Siteverify, then one provider call with an idempotency key and a required receipt', async t => {
   const logs = t.mock.method(console, 'error', () => {})
-  const fakeKey = 'local-test-only'
-  const env = { RESEND_API_KEY: fakeKey, TO_EMAIL: 'inbox@example.com' }
-  const id = '6f1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+  const env = { ...CONFIGURED, TO_EMAIL: 'inbox@example.com' }
+  const keys = []
   const fetch = t.mock.method(globalThis, 'fetch', async (endpoint, request) => {
+    if (endpoint === SITEVERIFY) return siteverify(request.body)
     assert.equal(endpoint, RESEND)
     assert.equal(request.method, 'POST')
-    assert.equal(request.headers.Authorization, `Bearer ${fakeKey}`)
-    assert.equal(request.headers['Idempotency-Key'], `tarvico-contact-${id}`)
+    assert.equal(request.headers.Authorization, 'Bearer local-test-only')
+    keys.push(request.headers['Idempotency-Key'])
     const payload = JSON.parse(request.body)
     assert.deepEqual(payload.to, ['inbox@example.com'])
     assert.equal(payload.reply_to, submission.email)
@@ -99,83 +126,101 @@ test('valid submissions use the existing provider and require an acceptance rece
     assert.match(payload.html, /One &lt;two&gt;<br \/>Three/)
     return Response.json({ id: 'local-test-receipt' })
   })
+  const body = json({ ...submission, name: 'Test\r\nBcc: x@y.com', turnstileToken: DUMMY_TOKEN })
 
-  const accepted = await post(json({ ...submission, name: 'Test\r\nBcc: x@y.com', submissionId: id }), env)
+  const accepted = await post(body, env)
   assert.equal(accepted.status, 200)
   assert.deepEqual(await accepted.json(), { success: true })
   assert.equal(accepted.headers.get('Cache-Control'), 'no-store')
-  assert.equal(fetch.mock.callCount(), 1)
+  assert.deepEqual(fetch.mock.calls.map(c => c.arguments[0]), [SITEVERIFY, RESEND])
+
+  // A retry of the same message (new token, same submission id) carries the same idempotency key,
+  // so the provider returns the original result instead of sending a second email.
+  await post(body, env)
+  assert.deepEqual(keys, [`tarvico-contact-${ID}`, `tarvico-contact-${ID}`])
 
   for (const providerResponse of [
     Response.json({ id: '' }),
     new Response('unexpected response', { status: 200 }),
     Response.json({ error: 'Sensitive provider diagnostic' }, { status: 403 }),
   ]) {
-    fetch.mock.mockImplementationOnce(async () => providerResponse)
-    const failure = await post(json(submission), env)
+    fetch.mock.mockImplementation(async (endpoint, init) => (endpoint === SITEVERIFY ? siteverify(init.body) : providerResponse))
+    const failure = await post(body, env)
     assert.equal(failure.status, 502)
     const message = (await failure.json()).error
     assert.match(message, /Please try again/)
     assert.doesNotMatch(message, /Sensitive/)
   }
-  fetch.mock.mockImplementationOnce(async () => { throw new Error('Sensitive exception') })
-  assert.equal((await post(json(submission), env)).status, 502)
+  fetch.mock.mockImplementation(async (endpoint, init) => { if (endpoint === SITEVERIFY) return siteverify(init.body); throw new Error('Sensitive exception') })
+  assert.equal((await post(body, env)).status, 502)
   assert.equal(logs.mock.callCount(), 4)
-  assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(call => call.arguments)), /Sensitive|test@example\.com|local-test-only/)
+  assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(call => call.arguments)), /Sensitive|test@example\.com|local-test-only|DUMMY/)
 })
 
-test('Turnstile: enforced when a secret is configured and verified server-side', async t => {
-  t.mock.method(console, 'error', () => {})
+test('Turnstile fails closed: a direct API request cannot send without a valid, unspent token', async t => {
+  const logs = t.mock.method(console, 'error', () => {})
   const calls = []
   const fetch = t.mock.method(globalThis, 'fetch', async (endpoint, init) => {
     calls.push(endpoint)
     if (endpoint === SITEVERIFY) {
-      const form = init.body
-      assert.equal(form.get('response'), DUMMY_TOKEN)
-      assert.equal(form.get('remoteip'), '203.0.113.7')
-      assert.match(form.get('idempotency_key'), /^[0-9a-f-]{36}$/)
-      const pass = form.get('secret') === TEST_SECRET.pass
-      // Shapes documented for the dummy test keys.
-      return Response.json(pass ? { success: true, hostname: 'example.com', 'error-codes': [] } : { success: false, 'error-codes': ['invalid-input-response'] })
+      assert.equal(init.body.get('response'), DUMMY_TOKEN)
+      assert.equal(init.body.get('remoteip'), '203.0.113.7')
+      assert.match(init.body.get('idempotency_key'), /^[0-9a-f-]{36}$/)
+      return siteverify(init.body)
     }
     return Response.json({ id: 'local-test-receipt' })
   })
-  const base = { RESEND_API_KEY: 'local-test-only' }
+  const withToken = json({ ...submission, turnstileToken: DUMMY_TOKEN })
 
-  // Missing token: rejected without any outbound call.
-  assert.equal((await post(json(submission), { ...base, TURNSTILE_SECRET_KEY: TEST_SECRET.pass })).status, 400)
+  // Missing secret: the challenge cannot be switched off by configuration; nothing leaves the function.
+  assert.equal((await post(withToken, { RESEND_API_KEY: 'local-test-only' })).status, 503)
+  assert.match(JSON.stringify(logs.mock.calls.at(-1).arguments), /TURNSTILE_SECRET_KEY/)
   assert.equal(fetch.mock.callCount(), 0)
 
-  // Passing token: Siteverify first, then exactly one provider call.
-  const ok = await post(json({ ...submission, turnstileToken: DUMMY_TOKEN }), { ...base, TURNSTILE_SECRET_KEY: TEST_SECRET.pass })
-  assert.equal(ok.status, 200)
+  // Missing token: rejected without any outbound call.
+  assert.equal((await post(json(submission), CONFIGURED)).status, 400)
+  assert.equal(fetch.mock.callCount(), 0)
+
+  // Valid token: Siteverify first, then exactly one provider call.
+  assert.equal((await post(withToken, CONFIGURED)).status, 200)
   assert.deepEqual(calls, [SITEVERIFY, RESEND])
 
-  // Failing token: no email.
-  calls.length = 0
-  const bad = await post(json({ ...submission, turnstileToken: DUMMY_TOKEN }), { ...base, TURNSTILE_SECRET_KEY: TEST_SECRET.fail })
-  assert.equal(bad.status, 400)
-  assert.match((await bad.json()).error, /verify/)
-  assert.deepEqual(calls, [SITEVERIFY])
-
-  // Hostname pinning: test keys report example.com, so a production hostname list rejects them.
-  calls.length = 0
-  const pinned = await post(json({ ...submission, turnstileToken: DUMMY_TOKEN }), { ...base, TURNSTILE_SECRET_KEY: TEST_SECRET.pass, TURNSTILE_EXPECTED_HOSTNAMES: 'www.tarvico.com,tarvico.com' })
-  assert.equal(pinned.status, 400)
-  assert.deepEqual(calls, [SITEVERIFY])
+  // Invalid token, and an expired or already-used token ("timeout-or-duplicate"): no email.
+  for (const secret of [TEST_SECRET.fail, TEST_SECRET.spent]) {
+    calls.length = 0
+    const res = await post(withToken, { ...CONFIGURED, TURNSTILE_SECRET_KEY: secret })
+    assert.equal(res.status, 400, secret)
+    assert.match((await res.json()).error, /verify/)
+    assert.deepEqual(calls, [SITEVERIFY])
+  }
 })
 
-test('Turnstile: replayed token, wrong action and outage all fail closed', async t => {
+test('Turnstile in production: hostname and action must match this site', async t => {
   t.mock.method(console, 'error', () => {})
-  const env = { RESEND_API_KEY: 'local-test-only', TURNSTILE_SECRET_KEY: TEST_SECRET.pass }
+  const env = { ...CONFIGURED, CONTACT_HOSTNAMES: 'www.tarvico.com,tarvico.com' }
   const body = json({ ...submission, turnstileToken: DUMMY_TOKEN })
-  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: false, 'error-codes': ['timeout-or-duplicate'] }))
-  assert.equal((await post(body, env)).status, 400)
-  fetch.mock.mockImplementation(async () => Response.json({ success: true, action: 'login', hostname: 'www.tarvico.com' }))
-  assert.equal((await post(body, env)).status, 400)
+  const verdicts = [
+    [{ success: true, hostname: 'example.com' }, 400],                          // test keys: no action, wrong host
+    [{ success: true, hostname: 'www.tarvico.com' }, 400],                      // no action
+    [{ success: true, hostname: 'www.tarvico.com', action: 'login' }, 400],     // another widget action
+    [{ success: true, hostname: 'evil.example', action: 'contact' }, 400],      // token minted elsewhere
+    [{ success: true, hostname: 'www.tarvico.com', action: 'contact' }, 200],   // this site's widget
+  ]
+  for (const [result, status] of verdicts) {
+    const fetch = t.mock.method(globalThis, 'fetch', async endpoint => (endpoint === SITEVERIFY ? Response.json(result) : Response.json({ id: 'local-test-receipt' })))
+    assert.equal((await post(body, env)).status, status, JSON.stringify(result))
+    fetch.mock.restore()
+  }
+})
+
+test('Turnstile: wrong action and Siteverify outage fail closed', async t => {
+  t.mock.method(console, 'error', () => {})
+  const body = json({ ...submission, turnstileToken: DUMMY_TOKEN })
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true, action: 'login', hostname: 'www.tarvico.com' }))
+  assert.equal((await post(body, CONFIGURED)).status, 400)
   fetch.mock.mockImplementation(async () => { throw new Error('network down') })
-  assert.equal((await post(body, env)).status, 503)
+  assert.equal((await post(body, CONFIGURED)).status, 503)
   fetch.mock.mockImplementation(async () => new Response('<html>', { status: 500 }))
-  assert.equal((await post(body, env)).status, 503)
+  assert.equal((await post(body, CONFIGURED)).status, 503)
   assert.equal(fetch.mock.calls.filter(c => c.arguments[0] === RESEND).length, 0)
 })

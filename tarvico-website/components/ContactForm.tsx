@@ -4,8 +4,11 @@
 // Abuse protection (see docs/security/contact-form.md):
 //  - a hidden honeypot field people never fill;
 //  - one submission id per message, so retries and double sends deliver one email;
-//  - Cloudflare Turnstile when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set at build time, verified by the
-//    Pages Function with Siteverify. Tokens are single use, so the widget resets after every attempt.
+//  - Cloudflare Turnstile, from NEXT_PUBLIC_TURNSTILE_SITE_KEY at build time, verified by the Pages
+//    Function with Siteverify. Tokens are single use, so the widget resets after every attempt. The
+//    endpoint refuses every message without a valid token, so a build without a site key cannot send.
+// Accessibility: focus stays on the button while sending; errors are announced; on success focus
+// moves to the confirmation. The Turnstile widget is keyboard and screen-reader operable.
 import { useEffect, useRef, useState } from 'react'
 import { getAppearance } from '@/lib/appearance'
 
@@ -13,6 +16,7 @@ const types = ['Investor Inquiry', 'Enterprise Partnership', 'Press & Media', 'C
 const LIMITS = { name: 100, email: 254, message: 5000 }
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+const CHALLENGE_FAILED = 'The verification check did not complete. Please reload the page and try again, or use one of the direct contact options.'
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string
@@ -35,7 +39,14 @@ function loadTurnstile(): Promise<Turnstile> {
   return turnstileScript
 }
 
-const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : '')
+// A v4 UUID; randomUUID needs a secure context, getRandomValues does not.
+function newId() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  const b = crypto.getRandomValues(new Uint8Array(16))
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80
+  const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false)
@@ -43,10 +54,13 @@ export default function ContactForm() {
   const [error, setError] = useState('')
   const [form, setForm] = useState({ name: '', email: '', type: '', message: '', company: '' })
   const [token, setToken] = useState('')
-  const [challengeError, setChallengeError] = useState(false)
+  const [challengeFailed, setChallengeFailed] = useState(false)
   const submissionId = useRef('')
   const widgetBox = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
+  const sentHeading = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => { if (sent) sentHeading.current?.focus() }, [sent])
 
   useEffect(() => {
     if (!SITE_KEY || sent || !widgetBox.current) return
@@ -58,11 +72,14 @@ export default function ContactForm() {
         action: 'contact',
         theme: getAppearance(),
         size: 'flexible',
-        callback: (t: string) => { setToken(t); setChallengeError(false) },
+        callback: (t: string) => {
+          setToken(t); setChallengeFailed(false)
+          setError(e => (e === CHALLENGE_FAILED ? '' : e))
+        },
         'expired-callback': () => setToken(''),
-        'error-callback': () => { setToken(''); setChallengeError(true) },
+        'error-callback': () => { setToken(''); setChallengeFailed(true); setError(CHALLENGE_FAILED) },
       })
-    }).catch(() => { if (!cancelled) setChallengeError(true) })
+    }).catch(() => { if (!cancelled) { setChallengeFailed(true); setError(CHALLENGE_FAILED) } })
     return () => {
       cancelled = true
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current)
@@ -78,8 +95,12 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (submitting) return
-    if (SITE_KEY && !token) {
-      setError('Please complete the verification check before sending.')
+    if (!SITE_KEY) {
+      setError('The contact form is not available right now. Please use one of the direct contact options.')
+      return
+    }
+    if (!token) {
+      setError(challengeFailed ? CHALLENGE_FAILED : 'Please complete the verification check before sending.')
       return
     }
     // Same id for retries of the same message; the provider drops duplicates for 24 hours.
@@ -92,8 +113,8 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          ...(submissionId.current ? { submissionId: submissionId.current } : {}),
-          ...(token ? { turnstileToken: token } : {}),
+          submissionId: submissionId.current,
+          turnstileToken: token,
         }),
       })
       const data = await res.json().catch(() => null)
@@ -108,7 +129,7 @@ export default function ContactForm() {
       setError('Network error. Please check your connection and try again.')
     } finally {
       setSubmitting(false)
-      if (SITE_KEY) resetChallenge()
+      resetChallenge()
     }
   }
 
@@ -122,7 +143,7 @@ export default function ContactForm() {
   return sent ? (
     <div role="status" className="contact-sent">
       <svg viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z" /></svg>
-      <p className="k-h2">Message received</p>
+      <p className="k-h2" ref={sentHeading} tabIndex={-1}>Message received</p>
       <p>Thank you for reaching out. A member of the Tarvico team will review your message and respond within 2–3 business days.</p>
     </div>
   ) : (
@@ -158,13 +179,10 @@ export default function ContactForm() {
           value={form.company} onChange={update('company')} />
       </div>
       {SITE_KEY && <div ref={widgetBox} className="contact-challenge" />}
-      {challengeError && (
-        <div role="alert" className="contact-error">The verification check could not load. Please reload the page or use one of the direct contact options.</div>
-      )}
       {error && <div role="alert" className="contact-error">{error}</div>}
       <div className="contact-submit">
         <span className="k-mono">Typically replied within 2–3 business days.</span>
-        <button type="submit" className="k-btn k-btn--primary" data-magnetic="" disabled={submitting} aria-disabled={submitting}>
+        <button type="submit" className="k-btn k-btn--primary" data-magnetic="" aria-disabled={submitting}>
           {submitting ? 'Sending…' : 'Send message'}<span className="k-tri" aria-hidden="true" />
         </button>
       </div>

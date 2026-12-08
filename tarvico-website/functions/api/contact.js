@@ -3,20 +3,27 @@
  *
  * Environment variables (Cloudflare Pages → Settings → Variables and Secrets; never commit values):
  *   RESEND_API_KEY        secret   Resend API key. Without it the endpoint answers 503.
+ *   TURNSTILE_SECRET_KEY  secret   Turnstile widget secret. Required: without it the endpoint answers
+ *                                  503 and sends nothing, so a missing secret can never switch the
+ *                                  challenge off. Pair it with the public NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ *                                  build variable of the same widget.
  *   TO_EMAIL              plain    Destination inbox. Defaults to info@tarvico.com.
- *   TURNSTILE_SECRET_KEY  secret   Turnstile widget secret. When set, every submission must carry a
- *                                  Turnstile token that passes Siteverify. Set it together with the
- *                                  public NEXT_PUBLIC_TURNSTILE_SITE_KEY build variable.
- *   TURNSTILE_EXPECTED_HOSTNAMES  plain, optional  Comma-separated hostnames Siteverify must report,
- *                                  e.g. "www.tarvico.com,tarvico.com". Leave unset with test keys.
+ *   CONTACT_HOSTNAMES     plain    Comma-separated hostnames the endpoint serves, e.g.
+ *                                  "www.tarvico.com,tarvico.com". When set (Production), requests to any
+ *                                  other hostname (the *.pages.dev aliases) are refused, so every send
+ *                                  passes the zone's WAF rate limiting rule, and Siteverify must report one
+ *                                  of these hostnames and the "contact" action. Leave unset where
+ *                                  Turnstile test keys are used (they report example.com).
  *   CONTACT_ALLOWED_ORIGINS       plain, optional  Extra comma-separated origins allowed besides the
  *                                  request's own origin. Not needed for the site's own form.
  *
  * The "from" address must be on a domain verified in the Resend account.
  *
- * Layers, in order: content type, body size, origin, JSON shape and field limits, honeypot,
- * provider configuration, Turnstile Siteverify, then one Resend call with an idempotency key.
- * Rate limiting belongs at the edge (a WAF rate limiting rule); see docs/security/contact-form.md.
+ * Layers, in order: hostname, content type, body size, origin, JSON shape and field limits, honeypot,
+ * configuration, Turnstile Siteverify, then one Resend call with an idempotency key. Rate limiting
+ * belongs at the edge (a WAF rate limiting rule on the zone); see docs/security/contact-form.md.
+ * No state is kept in memory: duplicates are stopped by single-use Turnstile tokens and by Resend's
+ * idempotency keys, both enforced by the providers across all instances.
  */
 
 const FROM_EMAIL = 'Tarvico Contact <noreply@tarvico.com>'
@@ -44,6 +51,7 @@ const fail = {
   contentType: () => reply({ error: 'Unsupported request.' }, 415),
   tooLarge: () => reply({ error: 'Your message is too long. Please shorten it and try again.' }, 413),
   origin: () => reply({ error: 'This request is not allowed.' }, 403),
+  host: () => reply({ error: 'This request is not allowed.' }, 403),
   invalid: (msg = GENERIC_INVALID) => reply({ error: msg }, 400),
   verify: () => reply({ error: 'We could not verify this submission. Please complete the check and try again.' }, 400),
   unavailable: () => reply({ error: 'The contact service is temporarily unavailable. Please use one of the direct contact options.' }, 503),
@@ -65,6 +73,31 @@ export function singleLine(value) {
 
 function listEnv(value) {
   return String(value || '').split(',').map(s => s.trim()).filter(Boolean)
+}
+
+/** True when CONTACT_HOSTNAMES is unset, or lists the hostname this request was made to. */
+export function hostAllowed(request, env) {
+  const hosts = listEnv(env?.CONTACT_HOSTNAMES)
+  return !hosts.length || hosts.includes(new URL(request.url).hostname)
+}
+
+/** Reads at most `limit` bytes of the body. Returns the text, or null when the body is larger. */
+async function readCapped(request, limit) {
+  if (!request.body) return ''
+  const reader = request.body.getReader()
+  const chunks = []
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > limit) { await reader.cancel().catch(() => {}); return null }
+    chunks.push(value)
+  }
+  const bytes = new Uint8Array(size)
+  let at = 0
+  for (const c of chunks) { bytes.set(c, at); at += c.byteLength }
+  return new TextDecoder().decode(bytes)
 }
 
 /** Same-origin requests, plus any origin listed in CONTACT_ALLOWED_ORIGINS. A missing Origin is refused. */
@@ -140,14 +173,15 @@ export function validateSubmission(body) {
   if (cleanEmail.length > LIMITS.email || !EMAIL.test(cleanEmail) || CONTROL.test(cleanEmail)) return { error: 'Invalid email address.' }
   if (!cleanMessage || cleanMessage.length > LIMITS.message) return { error: `Please keep your message under ${LIMITS.message} characters.` }
   if (cleanType && !INQUIRY_TYPES.includes(cleanType)) return { error: 'Invalid inquiry type.' }
-  if (submissionId && !UUID.test(submissionId)) return { error: GENERIC_INVALID }
+  // Every message carries a client-generated id, so every send has an idempotency key.
+  if (!submissionId || !UUID.test(submissionId)) return { error: GENERIC_INVALID }
   if (turnstileToken && turnstileToken.length > LIMITS.token) return { error: GENERIC_INVALID }
 
   return {
     value: {
       name: cleanName, email: cleanEmail, type: cleanType, message: cleanMessage,
       honeypot: typeof company === 'string' && company.trim() !== '',
-      submissionId: submissionId || null,
+      submissionId,
       turnstileToken: turnstileToken || null,
     },
   }
@@ -172,15 +206,21 @@ export async function verifyTurnstile(token, request, env) {
     return 'unavailable'
   }
   if (result?.success !== true) return 'rejected'
-  // Dummy test keys return no action; real widgets on this site always send action "contact".
-  if (result.action != null && result.action !== TURNSTILE_ACTION) return 'rejected'
-  const hostnames = listEnv(env.TURNSTILE_EXPECTED_HOSTNAMES)
-  if (hostnames.length && !hostnames.includes(result.hostname)) return 'rejected'
+  const hostnames = listEnv(env.CONTACT_HOSTNAMES)
+  if (hostnames.length) {
+    // Production: the token must come from this site's widget, rendered on one of its hostnames.
+    if (result.action !== TURNSTILE_ACTION || !hostnames.includes(result.hostname)) return 'rejected'
+  } else if (result.action != null && result.action !== TURNSTILE_ACTION) {
+    // Test keys report no action; a real token from another widget action is still refused.
+    return 'rejected'
+  }
   return 'ok'
 }
 
 export async function onRequestPost(context) {
   const { request, env } = context
+
+  if (!hostAllowed(request, env)) return fail.host()
 
   const contentType = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
   if (contentType !== 'application/json') return fail.contentType()
@@ -191,8 +231,8 @@ export async function onRequestPost(context) {
   if (!originAllowed(request, env)) return fail.origin()
 
   let raw
-  try { raw = await request.text() } catch { return fail.invalid() }
-  if (raw.length > LIMITS.body) return fail.tooLarge()
+  try { raw = await readCapped(request, LIMITS.body) } catch { return fail.invalid() }
+  if (raw === null) return fail.tooLarge()
 
   let body
   try { body = JSON.parse(raw) } catch { return fail.invalid('Invalid JSON body.') }
@@ -204,22 +244,21 @@ export async function onRequestPost(context) {
   // Honeypot: a field people never see or fill. Answer as if accepted so automated senders learn nothing.
   if (submission.honeypot) return reply({ success: true }, 200)
 
+  // Fail closed: without both secrets nothing is verified and nothing is sent.
   const apiKey = env?.RESEND_API_KEY
-  if (!apiKey) {
-    console.error('RESEND_API_KEY environment variable is not set.')
+  if (!apiKey || !env?.TURNSTILE_SECRET_KEY) {
+    console.error('Contact endpoint is not configured:', [!apiKey && 'RESEND_API_KEY', !env?.TURNSTILE_SECRET_KEY && 'TURNSTILE_SECRET_KEY'].filter(Boolean).join(', '))
     return reply({ error: 'Email service is not configured. Please contact us directly.' }, 503)
   }
 
-  if (env?.TURNSTILE_SECRET_KEY) {
-    const verdict = await verifyTurnstile(submission.turnstileToken, request, env)
-    if (verdict === 'unavailable') return fail.unavailable()
-    if (verdict !== 'ok') return fail.verify()
-  }
+  const verdict = await verifyTurnstile(submission.turnstileToken, request, env)
+  if (verdict === 'unavailable') return fail.unavailable()
+  if (verdict !== 'ok') return fail.verify()
 
   const toEmail = env?.TO_EMAIL || 'info@tarvico.com'
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
   // Resend keeps idempotency keys for 24 hours, so a retried or double-sent form sends one email.
-  if (submission.submissionId) headers['Idempotency-Key'] = `tarvico-contact-${submission.submissionId}`
+  headers['Idempotency-Key'] = `tarvico-contact-${submission.submissionId}`
 
   const resendPayload = {
     from: FROM_EMAIL,
