@@ -827,7 +827,13 @@ html.js-motion .k-finale-horizon { stroke-dasharray: 1600; stroke-dashoffset: 16
 .prod-hero .k-masthead-title { font-size: var(--t-display); line-height: .88; letter-spacing: -.06em; }
 .prod-hero .k-poster { display: none; }
 .k-eyebrow:has(.k-maturity)::before { display: none; }
-@media (max-width: 767px) { .home-hero .k-eyebrow { font-size: .64rem; letter-spacing: .1em; } }
+@media (max-width: 767px) {
+  .home-hero .k-eyebrow { font-size: .64rem; letter-spacing: .1em; }
+  /* The Keystone fills the top ~40% of the hero; the bottom-anchored copy is ~500px tall.
+     Below ~860px of hero height they collide (iPhone SE, iPhone Safari with toolbars). */
+  .home-hero.k-hero--tall { min-height: max(100svh, 860px); }
+}
+@media (max-width: 359px) { .home-hero.k-hero--tall { min-height: max(100svh, 900px); } } /* eyebrow wraps to two lines */
 
 
 /* ==========================================================================
