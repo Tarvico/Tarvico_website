@@ -16,7 +16,7 @@ const capabilities = [
 const roadmap = [
   { phase: 'Now', title: 'Public beta', desc: 'Vytre AWOS is in public beta — the agent orchestration engine and enterprise integration framework are live and being hardened with early users.' },
   { phase: 'Next', title: 'Enterprise pilots', desc: 'Observability and governance mature toward controlled deployments with early enterprise partners.' },
-  { phase: 'Then', title: 'General availability', desc: 'GA and enterprise onboarding as the control plane for AI-driven work at scale.' },
+  { phase: 'Then', title: 'General availability', desc: 'General availability and onboarding for enterprise customers.' },
 ]
 
 // Vytre: the product itself is the hero. The command map rises through the
@@ -46,7 +46,7 @@ export default function VytrePage() {
         <div className="k-wrap vytre-problem">
           <Chapter n="01" label="The problem" />
           <h2 id="vytre-problem" className="k-sr">The problem</h2>
-          <Illuminate className="vytre-problem-lead" text="AI can now perform real work across nearly every business function. But most organizations have no reliable way to deploy that capability at scale — no shared place to run, coordinate, observe, and govern AI workers the way they manage human teams and software systems." />
+          <Illuminate className="vytre-problem-lead" text="AI can now do real work in most business functions. Most organizations still have no single place to run, coordinate, observe and govern AI workers, the way they already manage people and software." />
           <p className="k-lede" data-reveal="" style={{ maxWidth: '52ch', marginTop: '2.5rem' }}>
             The result is fragmented experiments: isolated tools, no oversight, and no operating layer that treats AI work as core infrastructure rather than a collection of point solutions.
           </p>
@@ -76,7 +76,7 @@ export default function VytrePage() {
         <div className="k-wrap">
           <Chapter n="03" label="The vision" />
           <h2 id="vytre-vision" className="k-sr">The vision</h2>
-          <Quote text="Every organization will run on a blend of human and AI work. Vytre exists to make that blend deployable, coordinated, and accountable — so companies operate more intelligently while people keep more leverage over their time and creativity." />
+          <Quote text="Vytre AWOS is built for organizations that run work across people and AI: it deploys, coordinates and audits that work, and keeps people approving key decisions." />
         </div>
       </section>
 

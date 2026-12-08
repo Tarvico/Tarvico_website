@@ -1,46 +1,53 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import './signature.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import MotionRuntime from '@/components/motion/MotionRuntime'
 import { motionBootstrap } from '@/lib/motion'
 import { appearanceBootstrap } from '@/lib/appearance'
 
+// TARVICO Signature · four families, five files, all SIL Open Font License 1.1
+// (licences in app/fonts/*-OFL.txt). Each has one job:
+//   architecture  Big Shoulders      page titles, venture names, the home statement (capitals)
+//   statement     Schibsted Grotesk  headings in sentence case, running text, interface
+//   editorial     Newsreader         long-form reading, quotes, the company thesis
+//   register      Anybody            maturity, figures, dates, labels (width axis, tabular)
+// Display, text and register faces are preloaded: every hero uses all three.
+// Newsreader loads after first paint (html.fonts-late), except on /vision,
+// /founder and /newsroom, which preload it for their mastheads (lib/fonts*.ts).
 const display = localFont({
-  src: './fonts/space-grotesk.woff2',
-  weight: '300 700',
+  src: './fonts/big-shoulders-latin-var.woff2',
+  weight: '300 800',
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-architecture',
 })
 
 const body = localFont({
-  src: [
-    { path: './fonts/plex-400.woff2', weight: '400' },
-    { path: './fonts/plex-600.woff2', weight: '600' },
-  ],
+  src: './fonts/schibsted-grotesk-latin-var.woff2',
+  weight: '400 800',
   display: 'swap',
-  variable: '--font-plex-sans',
+  variable: '--font-statement',
 })
 
-// Annotation face: one weight (500), set in every hero eyebrow, so it is
-// preloaded with the display and body faces. A font discovered only through
-// the stylesheet is fetched at the highest priority and delays first paint.
-const mono = localFont({
-  src: [{ path: './fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500' }],
+const register = localFont({
+  src: './fonts/anybody-latin-var.woff2',
+  weight: '300 800',
   display: 'swap',
   preload: true,
-  variable: '--font-plex-mono',
+  variable: '--font-register',
+  declarations: [{ prop: 'font-stretch', value: '50% 150%' }],
 })
 
 const serif = localFont({
   src: [
-    { path: './fonts/fraunces-latin-wght-normal.woff2', weight: '300 700', style: 'normal' },
-    { path: './fonts/fraunces-latin-wght-italic.woff2', weight: '300 700', style: 'italic' },
+    { path: './fonts/newsreader-latin-var-normal.woff2', weight: '300 600', style: 'normal' },
+    { path: './fonts/newsreader-latin-var-italic.woff2', weight: '300 600', style: 'italic' },
   ],
   display: 'swap',
   preload: false,
-  variable: '--font-fraunces',
+  variable: '--font-editorial',
 })
 
 export const viewport: Viewport = {
@@ -349,7 +356,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${register.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: appearanceBootstrap + motionBootstrap }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />

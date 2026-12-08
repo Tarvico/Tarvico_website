@@ -11,6 +11,9 @@
 //   [data-reveal|iris|draw]    gain .is-in once when they enter the viewport
 //   [data-illuminate|dolly]    receive --p (0→1) while they cross the viewport
 //   [data-velocity]            receive --sv (-1→1), smoothed scroll velocity, decaying to 0
+//   [data-exit]                receive --x (0→1) as the element scrolls off the top (the
+//                              home headline recedes with the scroll-linked Keystone);
+//                              reduced motion leaves it unset, so the CSS stays static
 //   [data-magnetic]            receive --bx/--by (pointer: fine only)
 //   .k-card, [data-glow]       receive --mx/--my, the pointer position for the Keystone light field
 //   html[data-scrolled]        header glass; html[data-scroll-dir] hide-on-scroll
@@ -24,7 +27,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 const ENTER = '[data-reveal],[data-iris],[data-draw],.k-seam'
-const LINKED = '[data-illuminate],[data-dolly],[data-velocity]'
+const LINKED = '[data-illuminate],[data-dolly],[data-velocity],[data-exit]'
 
 export default function MotionRuntime() {
   const pathname = usePathname()
@@ -59,7 +62,7 @@ export default function MotionRuntime() {
       sv += (target - sv) * .2
       if (y > 24) root.dataset.scrolled = ''; else delete root.dataset.scrolled
       if (Math.abs(y - lastY) > 6) { root.dataset.scrollDir = y > lastY && y > vh * .6 ? 'down' : 'up'; lastY = y }
-      if (reduced) { live.forEach(el => el.style.setProperty('--p', '1')); return }
+      if (reduced) { live.forEach(el => { if (!el.hasAttribute('data-exit')) el.style.setProperty('--p', '1') }); return }
       let moving = false
       live.forEach(el => {
         if (el.hasAttribute('data-velocity')) {
@@ -68,6 +71,10 @@ export default function MotionRuntime() {
           return
         }
         const r = el.getBoundingClientRect()
+        if (el.hasAttribute('data-exit')) {
+          el.style.setProperty('--x', Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))).toFixed(3))
+          return
+        }
         const p = el.hasAttribute('data-illuminate')
           ? (vh * .88 - r.top) / (r.height + vh * .38)
           : (vh - r.top) / (vh + r.height)
@@ -89,7 +96,7 @@ export default function MotionRuntime() {
     }
   }, [pathname])
 
-  // editorial serif: switch below-the-fold Fraunces on once the page has loaded,
+  // editorial serif: switch below-the-fold Newsreader on once the page has loaded,
   // so its download never competes with first paint (see --font-serif-live)
   useEffect(() => {
     const root = document.documentElement

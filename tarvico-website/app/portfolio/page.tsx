@@ -114,12 +114,12 @@ export default function BusinessesPage() {
 
       <section className="k-stage k-band pf-ledger" aria-labelledby="current-products">
         <div className="k-wrap">
-          <Chapter n="01" label="Stage · Operating and public beta" />
+          <Chapter n="01" label="Operating and public beta" />
           <h2 id="current-products" className="k-h2 pf-group" data-reveal="">Products today</h2>
           <ProductRow n="01" product={featured[0]} study="sireiq" />
           <ProductRow n="02" product={vytre} study="vytre" />
           <ProductRow n="03" product={escazo} label="Operating travel platform" />
-          <Chapter n="02" label="Stage · In development" />
+          <Chapter n="02" />
           <h2 className="k-h2 pf-group" data-reveal="">In development</h2>
           <ProductRow n="04" product={featured[1]} />
           {additional.map((product, i) => <ProductRow key={product.name} n={`0${5 + i}`} product={product} />)}
@@ -128,7 +128,7 @@ export default function BusinessesPage() {
 
       <section className="k-stage k-band pf-eco" aria-labelledby="pf-eco">
         <div className="k-wrap">
-          <Chapter n="03" label="The ecosystem" />
+          <Chapter n="03" label="Company structure" />
           <SectionHead id="pf-eco" title="Three directions, one parent company.">
             <p>Artificial intelligence and software are where Tarvico builds today. Infrastructure and mobility are long-term directions, shown here with their concepts and current status.</p>
           </SectionHead>

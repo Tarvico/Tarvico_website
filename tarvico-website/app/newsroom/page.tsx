@@ -46,7 +46,7 @@ const news = [
   {
     category: 'Founder · Letter',
     title: 'Founder Letter: Building for the Next Era',
-    excerpt: 'Tarvico Founder & CEO Jeff Honforloco publishes the inaugural founder letter — outlining the vision, philosophy, and long-term ambitions behind Tarvico Inc.',
+    excerpt: 'Jeff Honforloco, Founder & CEO, publishes Tarvico’s first founder letter: where the company came from and what it plans to build.',
     date: 'Q4 2025',
     readTime: '8 min read',
     href: '/vision',
@@ -96,7 +96,7 @@ export default function NewsroomPage() {
 
       <section className="k-read k-seam k-band" aria-labelledby="news-all">
         <div className="k-wrap">
-          <Chapter n="02" label="All stories" />
+          <Chapter n="02" />
           <h2 id="news-all" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>All stories</h2>
           <ol className="news-list">
             {rest.map((item, i) => (

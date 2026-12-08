@@ -13,26 +13,26 @@ const evidence = [
 ]
 
 const thesis = [
-  { icon: '◈', title: 'A Focused Product Portfolio', desc: 'A selective set of AI-native products across workforce infrastructure, commerce trust, productivity, and search intelligence — diversified exposure with shared engineering and operational leverage.' },
-  { icon: '◎', title: 'AI Leverage Compounds', desc: 'An AI-native architecture means each new capability compounds across every product — shared intelligence infrastructure, shared data advantages, and shared operational efficiency.' },
-  { icon: '⬡', title: 'Long-Term Capital Discipline', desc: 'We build toward sustainable compounding rather than growth at all costs — disciplined unit economics, lean operations, and patient reinvestment.' },
-  { icon: '◻', title: 'Build Internally', desc: 'Developing products in-house keeps cost per product low, product-market alignment tight, and ownership clear — without the premium of external acquisition.' },
-  { icon: '△', title: 'Founder-Led, Institutionally Disciplined', desc: 'Founder-CEO alignment on long-term value creation, with governance designed to balance vision with operational accountability and financial discipline.' },
-  { icon: '○', title: 'Scalable Operating Model', desc: 'AI-native operations let a small team build and support a growing set of products without linear cost scaling.' },
+  { title: 'A focused portfolio', desc: 'A small set of AI products in workforce infrastructure, commerce trust, productivity and search. They share one engineering and operations base.' },
+  { title: 'Shared foundations', desc: 'Every product runs on one engineering base. Work done for one product, from models and integrations to operations, is reused by the rest.' },
+  { title: 'Capital discipline', desc: 'Lean operations, careful unit economics and patient reinvestment.' },
+  { title: 'Built in-house', desc: 'Products are developed in-house, not acquired. That keeps the cost per product low, each product close to its market and ownership clear.' },
+  { title: 'Founder-led, with controls', desc: 'The founder and CEO sets long-term direction. Governance adds operational accountability and financial discipline.' },
+  { title: 'A small team, several products', desc: 'AI-assisted operations let a small team build and support several products, without costs rising in step with each new one.' },
 ]
 
 const capital = [
-  { label: 'Product Development', desc: 'Our largest commitment — engineering, AI infrastructure, and the product teams building our core products.' },
-  { label: 'Market Development', desc: 'Go-to-market execution, distribution, and the infrastructure that brings products to customers.' },
-  { label: 'Operational Resilience', desc: 'Disciplined runway, lean operations, and the optionality to move deliberately rather than reactively.' },
-  { label: 'Research & New Products', desc: 'Measured investment in validating the next generation of products before they scale.' },
+  { label: 'Product development', desc: 'Our largest commitment — engineering, AI infrastructure, and the product teams building our core products.' },
+  { label: 'Market development', desc: 'Go-to-market execution, distribution, and the infrastructure that brings products to customers.' },
+  { label: 'Operational resilience', desc: 'Disciplined runway, lean operations, and the optionality to move deliberately rather than reactively.' },
+  { label: 'Research and new products', desc: 'Limited investment to test new products before they are scaled.' },
 ]
 
 const governance = [
-  { label: 'Founder Alignment', desc: 'Founder-CEO retains majority ownership and long-term vision alignment.' },
-  { label: 'Annual Transparency', desc: 'Annual founder letters, portfolio reviews, and strategic updates for all investors.' },
-  { label: 'Capital Discipline', desc: 'Sustainable burn rates, milestone-based investment, no growth-at-all-costs.' },
-  { label: 'Long-Term Ownership', desc: 'Built to hold, not to sell. Our products are designed to compound over decades.' },
+  { label: 'Founder alignment', desc: 'The founder and CEO holds majority ownership.' },
+  { label: 'Annual reporting', desc: 'Annual founder letters, portfolio reviews, and strategic updates for all investors.' },
+  { label: 'Capital discipline', desc: 'Sustainable spending and investment released against milestones.' },
+  { label: 'Long-term ownership', desc: 'Products are developed to be held and operated over the long term.' },
 ]
 
 // Investors: clarity first. The whole Keystone, rendered by the same engine as
@@ -51,7 +51,7 @@ export default function InvestorsPage() {
       <section className="k-read k-band" aria-labelledby="inv-progress">
         <div className="k-wrap">
           <div className="inv-head">
-            <Chapter n="01" label="Operating progress" />
+            <Chapter n="01" />
             <h2 id="inv-progress" className="k-h2">Operating progress</h2>
             <p className="k-body">Current products, Vytre’s public beta and an openly published model.</p>
           </div>
@@ -75,12 +75,12 @@ export default function InvestorsPage() {
         <div className="k-wrap">
           <div className="inv-head">
             <Chapter n="02" label="Business strategy" />
-            <h2 id="inv-strategy" className="k-h2" style={{ maxWidth: '16ch' }}>Why Tarvico is built for this moment.</h2>
+            <h2 id="inv-strategy" className="k-h2" style={{ maxWidth: '16ch' }}>How the business is built.</h2>
           </div>
           <ol className="inv-thesis">
             {thesis.map((t, i) => (
-              <Reveal as="li" i={i % 3} key={t.title} className="k-card">
-                <svg className="inv-thesis-glyph" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z" /><text x="12" y="16.5">{i + 1}</text></svg>
+              <Reveal as="li" i={i % 3} key={t.title}>
+                <span className="inv-thesis-n k-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="k-h3">{t.title}</h3>
                 <p>{t.desc}</p>
               </Reveal>
@@ -135,8 +135,8 @@ export default function InvestorsPage() {
             <Chapter n="04" label="Governance & transparency" />
             <h2 id="inv-governance" className="k-h2">Our commitment</h2>
             <div className="k-body" style={{ marginTop: '1.4rem' }}>
-              <p>We are committed to building trust with our investors through transparency, consistency, and long-term alignment. Our governance philosophy is inspired by the most enduring technology companies — strong founder vision combined with institutional accountability.</p>
-              <p>We believe investors should understand not just our financial metrics, but our strategic thesis, our principles, and the long-term vision driving every decision. Annual founder letters, portfolio updates, and strategic communications are part of our ongoing commitment.</p>
+              <p>Investors receive annual founder letters, portfolio reviews and strategic updates. Governance pairs a founder-led direction with institutional accountability.</p>
+              <p>The aim is for investors to understand the thesis, principles and long-term plan behind each decision, as well as the financial results.</p>
             </div>
           </div>
           <ul className="inv-governance">
