@@ -8,7 +8,7 @@ References: Cloudflare Turnstile ([server-side validation](https://developers.cl
 
 | Threat | Control | Where |
 | --- | --- | --- |
-| Automated submissions | Cloudflare Turnstile, **required**. The widget (action `contact`) issues a single-use token, valid 300 s. The function verifies every token with Siteverify, sending `remoteip` and an `idempotency_key`. Missing, invalid, expired or replayed tokens are refused. If `TURNSTILE_SECRET_KEY` is missing the endpoint answers 503 and sends nothing, so configuration can never switch the challenge off. If Siteverify is unreachable the function refuses too (fails closed). In Production, `CONTACT_HOSTNAMES` also requires the token's hostname to be one of the site's and its action to be `contact`. | Function and form |
+| Automated submissions | Cloudflare Turnstile, **enforced once configured** (launch release 2026-12-08: not yet configured; see below). The widget (action `contact`) issues a single-use token, valid 300 s. The function verifies every token with Siteverify, sending `remoteip` and an `idempotency_key`. Missing, invalid, expired or replayed tokens are refused. With `TURNSTILE_SECRET_KEY` unset, no token is required and the other layers still apply. If Siteverify is unreachable the function refuses too (fails closed). In Production, `CONTACT_HOSTNAMES` also requires the token's hostname to be one of the site's and its action to be `contact`. | Function and form |
 | Requests sent straight to the API | Every send needs a Turnstile token that passed Siteverify, whatever client sent it. With `CONTACT_HOSTNAMES` set, requests to any other hostname (the `tarvico-website.pages.dev` alias and per-deployment `*.tarvico-website.pages.dev` URLs, which run with Production variables) are refused with 403 before anything else. So every request that can send email comes through the `tarvico.com` zone and its WAF rate limiting rule. | Function |
 | Simple bots that fill every field | A honeypot field `company`, placed off-screen, `aria-hidden`, not tabbable. A filled honeypot gets a normal-looking success with no email. | Function and form |
 | High-volume or scripted POSTs | A WAF rate limiting rule on the `tarvico.com` zone (below). Pages Functions do not offer the Workers Rate Limiting binding, and the function keeps no counters of its own, so this belongs at the edge. | Cloudflare dashboard |
@@ -31,7 +31,7 @@ Never commit values. The site key is public by design; the secret key and API ke
 | `CONTACT_HOSTNAMES` | Plain | `www.tarvico.com,tarvico.com` | Unset (test keys report `example.com`) |
 | `CONTACT_ALLOWED_ORIGINS` | Plain | Unset | Unset |
 
-The endpoint sends nothing unless both `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` are set, and the form sends nothing unless `NEXT_PUBLIC_TURNSTILE_SITE_KEY` was set at build time. **Set the Turnstile pair before this change reaches an environment.** Without the pair the form shows "not available" and points to the direct contact options.
+The endpoint sends nothing unless `RESEND_API_KEY` is set (503 otherwise). Turnstile is optional: the form renders the widget only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` was set at build time, and the endpoint requires a token only when `TURNSTILE_SECRET_KEY` is set. **Set the pair together** (secret and site key of one widget), then rebuild; setting only the secret makes every submission fail verification.
 
 Widget (Cloudflare dashboard → Turnstile → Add widget): mode Managed; hostnames `tarvico.com` and `www.tarvico.com` (add a preview hostname only to test the real widget there); pre-clearance off.
 
@@ -81,5 +81,5 @@ Counters are per Cloudflare data centre. The rule applies to requests through th
 ## Rollback
 
 - **Code:** revert the merge commit and redeploy, or roll back to the previous Pages deployment. Both return the endpoint to its earlier behaviour (no Turnstile, no hostname restriction).
-- **Turnstile outage:** the form refuses to send and shows the direct contact options. To restore sending quickly, roll back the deployment as above; removing the variables alone does not disable the challenge.
+- **Turnstile outage (once configured):** the form refuses to send and shows the direct contact options. To restore sending quickly, remove `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and redeploy, or roll back the deployment.
 - **WAF rule:** disable it in Security rules.

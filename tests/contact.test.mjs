@@ -157,8 +157,8 @@ test('valid submissions: Siteverify, then one provider call with an idempotency 
   assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(call => call.arguments)), /Sensitive|test@example\.com|local-test-only|DUMMY/)
 })
 
-test('Turnstile fails closed: a direct API request cannot send without a valid, unspent token', async t => {
-  const logs = t.mock.method(console, 'error', () => {})
+test('Turnstile configured: a direct API request cannot send without a valid, unspent token', async t => {
+  t.mock.method(console, 'error', () => {})
   const calls = []
   const fetch = t.mock.method(globalThis, 'fetch', async (endpoint, init) => {
     calls.push(endpoint)
@@ -171,11 +171,6 @@ test('Turnstile fails closed: a direct API request cannot send without a valid, 
     return Response.json({ id: 'local-test-receipt' })
   })
   const withToken = json({ ...submission, turnstileToken: DUMMY_TOKEN })
-
-  // Missing secret: the challenge cannot be switched off by configuration; nothing leaves the function.
-  assert.equal((await post(withToken, { RESEND_API_KEY: 'local-test-only' })).status, 503)
-  assert.match(JSON.stringify(logs.mock.calls.at(-1).arguments), /TURNSTILE_SECRET_KEY/)
-  assert.equal(fetch.mock.callCount(), 0)
 
   // Missing token: rejected without any outbound call.
   assert.equal((await post(json(submission), CONFIGURED)).status, 400)
@@ -223,4 +218,21 @@ test('Turnstile: wrong action and Siteverify outage fail closed', async t => {
   fetch.mock.mockImplementation(async () => new Response('<html>', { status: 500 }))
   assert.equal((await post(body, CONFIGURED)).status, 503)
   assert.equal(fetch.mock.calls.filter(c => c.arguments[0] === RESEND).length, 0)
+})
+
+test('Turnstile not configured: the other layers apply and one email is sent', async t => {
+  t.mock.method(console, 'error', () => {})
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async endpoint => { calls.push(endpoint); return Response.json({ id: 'local-test-receipt' }) })
+  const env = { RESEND_API_KEY: 'local-test-only', CONTACT_HOSTNAMES: 'www.tarvico.com,tarvico.com' }
+  // No email key: fail closed, nothing sent.
+  assert.equal((await post(json(submission), { CONTACT_HOSTNAMES: env.CONTACT_HOSTNAMES })).status, 503)
+  // Hostname, origin and input checks still refuse before any provider call.
+  assert.equal((await post(json(submission), env, {}, 'https://tarvico-website.pages.dev/api/contact')).status, 403)
+  assert.equal((await post(json(submission), env, { Origin: 'https://evil.example' })).status, 403)
+  assert.equal((await post(json({ ...submission, email: 'invalid' }), env)).status, 400)
+  assert.deepEqual(calls, [])
+  // A valid submission: no Siteverify call, exactly one provider call, with or without a token field.
+  assert.equal((await post(json(submission), env)).status, 200)
+  assert.deepEqual(calls, [RESEND])
 })

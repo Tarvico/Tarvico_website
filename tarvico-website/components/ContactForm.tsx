@@ -4,9 +4,9 @@
 // Abuse protection (see docs/security/contact-form.md):
 //  - a hidden honeypot field people never fill;
 //  - one submission id per message, so retries and double sends deliver one email;
-//  - Cloudflare Turnstile, from NEXT_PUBLIC_TURNSTILE_SITE_KEY at build time, verified by the Pages
-//    Function with Siteverify. Tokens are single use, so the widget resets after every attempt. The
-//    endpoint refuses every message without a valid token, so a build without a site key cannot send.
+//  - Cloudflare Turnstile when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set at build time, verified by the Pages
+//    Function with Siteverify once TURNSTILE_SECRET_KEY is set. Tokens are single use, so the widget
+//    resets after every attempt. Without a site key the form sends without the challenge.
 // Accessibility: focus stays on the button while sending; errors are announced; on success focus
 // moves to the confirmation. The Turnstile widget is keyboard and screen-reader operable.
 import { useEffect, useRef, useState } from 'react'
@@ -112,11 +112,7 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (submitting) return
-    if (!SITE_KEY) {
-      setError('The contact form is not available right now. Please use one of the direct contact options.')
-      return
-    }
-    if (!token) {
+    if (SITE_KEY && !token) {
       setError(challengeFailed ? CHALLENGE_FAILED : 'Please complete the verification check before sending.')
       return
     }
@@ -131,7 +127,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           ...form,
           submissionId: submissionId.current,
-          turnstileToken: token,
+          turnstileToken: token || undefined,
         }),
       })
       const data = await res.json().catch(() => null)

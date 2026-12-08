@@ -3,10 +3,10 @@
  *
  * Environment variables (Cloudflare Pages → Settings → Variables and Secrets; never commit values):
  *   RESEND_API_KEY        secret   Resend API key. Without it the endpoint answers 503.
- *   TURNSTILE_SECRET_KEY  secret   Turnstile widget secret. Required: without it the endpoint answers
- *                                  503 and sends nothing, so a missing secret can never switch the
- *                                  challenge off. Pair it with the public NEXT_PUBLIC_TURNSTILE_SITE_KEY
- *                                  build variable of the same widget.
+ *   TURNSTILE_SECRET_KEY  secret   Optional. When set, every submission must carry a valid Turnstile
+ *                                  token (Siteverify). Pair it with the public NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ *                                  build variable of the same widget, and set both together. When unset,
+ *                                  the hostname, origin, input, honeypot and idempotency layers still apply.
  *   TO_EMAIL              plain    Destination inbox. Defaults to info@tarvico.com.
  *   CONTACT_HOSTNAMES     plain    Comma-separated hostnames the endpoint serves, e.g.
  *                                  "www.tarvico.com,tarvico.com". When set (Production), requests to any
@@ -20,7 +20,7 @@
  * The "from" address must be on a domain verified in the Resend account.
  *
  * Layers, in order: hostname, content type, body size, origin, JSON shape and field limits, honeypot,
- * configuration, Turnstile Siteverify, then one Resend call with an idempotency key. Rate limiting
+ * configuration, Turnstile Siteverify (when configured), then one Resend call with an idempotency key. Rate limiting
  * belongs at the edge (a WAF rate limiting rule on the zone); see docs/security/contact-form.md.
  * No state is kept in memory: duplicates are stopped by single-use Turnstile tokens and by Resend's
  * idempotency keys, both enforced by the providers across all instances.
@@ -244,16 +244,19 @@ export async function onRequestPost(context) {
   // Honeypot: a field people never see or fill. Answer as if accepted so automated senders learn nothing.
   if (submission.honeypot) return reply({ success: true }, 200)
 
-  // Fail closed: without both secrets nothing is verified and nothing is sent.
+  // Fail closed: without the email key nothing is sent.
   const apiKey = env?.RESEND_API_KEY
-  if (!apiKey || !env?.TURNSTILE_SECRET_KEY) {
-    console.error('Contact endpoint is not configured:', [!apiKey && 'RESEND_API_KEY', !env?.TURNSTILE_SECRET_KEY && 'TURNSTILE_SECRET_KEY'].filter(Boolean).join(', '))
+  if (!apiKey) {
+    console.error('Contact endpoint is not configured: RESEND_API_KEY')
     return reply({ error: 'Email service is not configured. Please contact us directly.' }, 503)
   }
 
-  const verdict = await verifyTurnstile(submission.turnstileToken, request, env)
-  if (verdict === 'unavailable') return fail.unavailable()
-  if (verdict !== 'ok') return fail.verify()
+  // Turnstile is enforced once its secret is configured.
+  if (env?.TURNSTILE_SECRET_KEY) {
+    const verdict = await verifyTurnstile(submission.turnstileToken, request, env)
+    if (verdict === 'unavailable') return fail.unavailable()
+    if (verdict !== 'ok') return fail.verify()
+  }
 
   const toEmail = env?.TO_EMAIL || 'info@tarvico.com'
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
