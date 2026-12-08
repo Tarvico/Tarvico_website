@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
-import './editorial.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import MotionRuntime from '@/components/motion/MotionRuntime'
+import { motionBootstrap } from '@/lib/motion'
 import { appearanceBootstrap } from '@/lib/appearance'
 
 const display = localFont({
@@ -22,11 +23,31 @@ const body = localFont({
   variable: '--font-plex-sans',
 })
 
+// Annotation face: one weight (500), set in every hero eyebrow, so it is
+// preloaded with the display and body faces. A font discovered only through
+// the stylesheet is fetched at the highest priority and delays first paint.
+const mono = localFont({
+  src: [{ path: './fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500' }],
+  display: 'swap',
+  preload: true,
+  variable: '--font-plex-mono',
+})
+
+const serif = localFont({
+  src: [
+    { path: './fonts/fraunces-latin-wght-normal.woff2', weight: '300 700', style: 'normal' },
+    { path: './fonts/fraunces-latin-wght-italic.woff2', weight: '300 700', style: 'italic' },
+  ],
+  display: 'swap',
+  preload: false,
+  variable: '--font-fraunces',
+})
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#101B2A',
+  themeColor: '#070707',
 }
 
 const homeTitle = 'Tarvico Inc. | Technology for a Connected Future'
@@ -328,9 +349,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: appearanceBootstrap }} />
+        <script dangerouslySetInnerHTML={{ __html: appearanceBootstrap + motionBootstrap }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -348,8 +369,9 @@ export default function RootLayout({
       </head>
       <body>
         <Nav />
-        <main id="main-content" tabIndex={-1} style={{ paddingTop: 'var(--site-header-height)', minHeight: '100vh' }}>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <MotionRuntime />
       </body>
     </html>
   )

@@ -1,3 +1,4 @@
+import { heroSerifItalic } from '@/lib/fonts'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -67,7 +68,7 @@ export default function NewsroomLayout({ children }: { children: React.ReactNode
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(newsroomPageSchema) }} />
-      {children}
+      <div className={heroSerifItalic.variable} style={{ display: 'contents' }}>{children}</div>
     </>
   )
 }

@@ -1,7 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { PageHero, SectionLabel } from '@/components/ui'
+import { Chapter, Reveal } from '@/components/ui'
 
 const news = [
   {
@@ -55,126 +53,75 @@ const news = [
   },
 ]
 
+// Newsroom (Meridian): a nameplate set like a front page, a featured spread,
+// then the stories filed by date down an editorial column.
 export default function NewsroomPage() {
   const [featured, ...rest] = news
 
   return (
     <>
-      <PageHero layout="index"
-        title="Newsroom"
-        subtitle="Company announcements and product updates."
-      />
+      <header className="k-stage news-plate" aria-labelledby="page-title">
+        <div className="k-wrap">
+          <div className="news-plate-rule k-fade-in"><span className="k-mono">Tarvico Inc.</span><span className="k-mono">Company announcements and product updates.</span></div>
+          <h1 id="page-title" className="news-plate-title k-lines"><span className="k-line"><span>Newsroom</span></span></h1>
+          <svg className="news-plate-line" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true" data-draw=""><path className="k-draw" pathLength={1} d="M0 1H100" /></svg>
+        </div>
+      </header>
 
-      <div className="mob-px mob-py" style={{ maxWidth: 1640, margin: '0 auto', padding: '6rem 3rem' }}>
-
-        <SectionLabel>Featured</SectionLabel>
-
-        <Link href={featured.href} className="mob-stack newsroom-feature" style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.6fr) minmax(0, 1fr)',
-          gap: '0',
-          border: '1px solid var(--border-w)',
-          background: 'var(--bg-card)',
-          marginBottom: '4rem',
-          overflow: 'hidden',
-          borderTop: '2px solid var(--text)',
-          borderRadius: 'var(--radius-xl)',
-          boxShadow: 'var(--shadow)',
-          textDecoration: 'none',
-          transition: 'box-shadow 0.25s, transform 0.3s cubic-bezier(0.16,1,0.3,1)',
-        }}
-          onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--shadow-lg)'; e.currentTarget.style.transform = 'translateY(-3px)' }}
-          onMouseLeave={e => { e.currentTarget.style.boxShadow = 'var(--shadow)'; e.currentTarget.style.transform = 'translateY(0)' }}
-        >
-          <div style={{ padding: 'clamp(1.25rem, 4vw, 4.5rem)', borderRight: '1px solid var(--border-w)' }}>
-            <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text)', marginBottom: '1.5rem', fontWeight: 600 }}>
-              {featured.category}
+      <section className="k-stage k-band--tight" aria-labelledby="news-featured">
+        <div className="k-wrap">
+          <Chapter n="01" label="Featured" />
+          <h2 id="news-featured" className="k-sr">Featured</h2>
+          <Link href={featured.href} className="news-feature" data-reveal="">
+            <div className="news-feature-main">
+              <p className="k-mono k-gold">{featured.category}</p>
+              <h3>{featured.title}</h3>
+              <p className="k-lede">{featured.excerpt}</p>
+              <span className="k-link" style={{ marginTop: '1.4rem' }}>Read full story<span className="k-arrow" aria-hidden="true">↗</span></span>
             </div>
-            <h2 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.65rem, 4vw, 4.25rem)',
-              fontWeight: 700,
-              color: 'var(--text)',
-              lineHeight: 1.12,
-              marginBottom: '1.5rem',
-              letterSpacing: '-0.035em',
-            }}>
-              {featured.title}
-            </h2>
-            <p style={{ fontSize: '0.94rem', color: 'var(--text-2)', lineHeight: 1.75, fontWeight: 400 }}>
-              {featured.excerpt}
-            </p>
-          </div>
-          <div style={{ padding: 'clamp(1.25rem, 4vw, 4.5rem)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '2rem', fontWeight: 500 }}>Publication Details</div>
+            <div className="news-feature-meta">
+              <p className="k-mono">Publication details</p>
+              <dl>
               {[
                 { label: 'Date', value: featured.date },
                 { label: 'Read time', value: featured.readTime },
                 { label: 'Type', value: 'Company Announcement' },
                 { label: 'Visibility', value: 'Public' },
-              ].map(item => (
-                <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.85rem 0', borderBottom: '1px solid var(--border-w)' }}>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-3)', fontWeight: 400 }}>{item.label}</span>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-2)', fontWeight: 300 }}>{item.value}</span>
-                </div>
-              ))}
+              ].map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+              </dl>
             </div>
-            <div style={{ marginTop: '2rem' }}>
-              <span style={{ fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text)', fontWeight: 600 }}>
-                Read Full Story →
-              </span>
-            </div>
-          </div>
-        </Link>
-
-        <SectionLabel>All Stories</SectionLabel>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem', marginTop: '1.5rem' }}>
-          {rest.map(item => (
-            <Link key={item.title} href={item.href} style={{
-              display: 'flex', flexDirection: 'column', height: '100%',
-              background: 'var(--bg-card)', padding: '2.5rem', textDecoration: 'none',
-              transition: 'border-color 0.25s, box-shadow 0.25s, transform 0.3s cubic-bezier(0.16,1,0.3,1)', cursor: 'pointer',
-              border: '1px solid var(--border-w)', borderTop: '2px solid var(--border-w)', borderRadius: 'var(--radius-lg)',
-            }}
-              onMouseEnter={e => { e.currentTarget.style.borderTopColor = 'var(--text)'; e.currentTarget.style.boxShadow = 'var(--shadow)'; e.currentTarget.style.transform = 'translateY(-3px)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderTopColor = 'var(--border-w)'; e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)' }}
-            >
-              <div style={{ fontSize: '0.56rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text)', marginBottom: '1rem', fontWeight: 600 }}>{item.category}</div>
-              <h3 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.1rem, 2vw, 1.45rem)',
-                fontWeight: 700,
-                color: 'var(--text)',
-                lineHeight: 1.2,
-                marginBottom: '1rem',
-                letterSpacing: '-0.03em',
-              }}>
-                {item.title}
-              </h3>
-              <p style={{ fontSize: '0.84rem', color: 'var(--text-2)', lineHeight: 1.65, fontWeight: 400, marginBottom: '1.75rem', flex: 1 }}>
-                {item.excerpt}
-              </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-w)', paddingTop: '1rem' }}>
-                <span style={{ fontSize: '0.6rem', color: 'var(--text-3)', fontWeight: 400 }}>{item.date}</span>
-                <span style={{ fontSize: '0.6rem', color: 'var(--text)', fontWeight: 600 }}>Read →</span>
-              </div>
-            </Link>
-          ))}
+          </Link>
         </div>
+      </section>
 
-        <div style={{ marginTop: '4rem', padding: '2.5rem', border: '1px solid var(--border-w)', background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
-          <div>
-            <div style={{ fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '0.5rem', fontWeight: 600 }}>Press & Media Inquiries</div>
-            <a href="mailto:press@tarvico.com" style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text)', textDecoration: 'none' }}>press@tarvico.com</a>
-          </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-2)', maxWidth: 360, fontWeight: 400, lineHeight: 1.7 }}>
-            For media inquiries, interview requests, and press assets, contact our communications team directly.
+      <section className="k-read k-seam k-band" aria-labelledby="news-all">
+        <div className="k-wrap">
+          <Chapter n="02" label="All stories" />
+          <h2 id="news-all" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>All stories</h2>
+          <ol className="news-list">
+            {rest.map((item, i) => (
+              <Reveal as="li" i={i} key={item.title}>
+                <Link href={item.href}>
+                  <span className="news-date k-mono">{item.date}</span>
+                  <span className="news-body">
+                    <span className="k-mono news-cat">{item.category}</span>
+                    <span className="news-title">{item.title}</span>
+                    <span className="news-excerpt">{item.excerpt}</span>
+                  </span>
+                  <span className="news-read k-mono">{item.readTime} <span aria-hidden="true">↗</span></span>
+                </Link>
+              </Reveal>
+            ))}
+          </ol>
+          <div className="news-press" data-reveal="">
+            <div>
+              <p className="k-mono">Press &amp; media inquiries</p>
+              <a href="mailto:press@tarvico.com">press@tarvico.com</a>
+            </div>
+            <p className="k-body">For media inquiries, interview requests, and press assets, contact our communications team directly.</p>
           </div>
         </div>
-
-      </div>
+      </section>
     </>
   )
 }

@@ -1,6 +1,4 @@
-'use client'
-
-import { PageHero, Divider } from '@/components/ui'
+import LegalDocument from '@/components/LegalDocument'
 
 const sections = [
   {
@@ -140,68 +138,9 @@ const sections = [
 ]
 
 export default function TermsPage() {
-  const year = new Date().getFullYear()
   return (
-    <>
-      <PageHero layout="document"
-        title="Terms of use"
-        subtitle="Last Updated: May 2026 — These Terms of Use govern your access to and use of tarvico.com and are binding upon all visitors."
-      />
-
-      <div className="mob-px mob-py" style={{ maxWidth: 860, margin: '0 auto', padding: '5rem 3rem 7rem' }}>
-
-        {sections.map((section, si) => (
-          <div key={section.title} style={{ marginBottom: '3.5rem' }}>
-            <h2 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.5rem, 3vw, 2.1rem)',
-              fontWeight: 700,
-              color: 'var(--text)',
-              marginBottom: '2rem',
-              letterSpacing: '-0.025em',
-            }}>
-              {section.title}
-            </h2>
-
-            {section.content.map(item => (
-              <div key={item.subtitle} style={{ marginBottom: '1.75rem' }}>
-                <h3 style={{
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text)',
-                  fontWeight: 500,
-                  marginBottom: '0.6rem',
-                }}>
-                  {item.subtitle}
-                </h3>
-                <p style={{
-                  fontSize: '0.92rem',
-                  color: 'var(--text-2)',
-                  lineHeight: 1.8,
-                  fontWeight: 400,
-                  whiteSpace: 'pre-line',
-                }}>
-                  {item.body}
-                </p>
-              </div>
-            ))}
-
-            {si < sections.length - 1 && <Divider />}
-          </div>
-        ))}
-
-        <div style={{
-          borderTop: '1px solid var(--border-w)',
-          paddingTop: '2rem',
-          marginTop: '1rem',
-        }}>
-          <p style={{ fontSize: '0.7rem', color: 'var(--text-3)', fontWeight: 300 }}>
-            © {year} Tarvico Inc. — Delaware, United States. All rights reserved.
-          </p>
-        </div>
-
-      </div>
-    </>
+    <LegalDocument title="Terms of use" updated="May 2026"
+      summary="These Terms of Use govern your access to and use of tarvico.com and are binding upon all visitors."
+      sections={sections} />
   )
 }

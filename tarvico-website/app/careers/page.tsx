@@ -1,6 +1,5 @@
-'use client'
-
-import { PageHero, SectionLabel, Divider } from '@/components/ui'
+import Masthead from '@/components/Masthead'
+import { Chapter, Reveal } from '@/components/ui'
 
 const values = [
   { n: '01', title: 'Ownership', desc: 'Take initiative and follow through on the work you own.' },
@@ -19,107 +18,93 @@ const roles = [
   { title: 'Enterprise Sales Lead', team: 'Vytre AWOS', location: 'Remote / US', type: 'Full-Time', priority: false },
 ]
 
+const why = [
+  { t: 'Work on problems that matter', d: 'We build infrastructure for the intelligence economy — systems that will power how organizations work for the next decade. The problems are real, the stakes are high, the work is meaningful.' },
+  { t: 'Operate with genuine autonomy', d: 'No bureaucracy. No process theater. You own your domain, make decisions with context, and move fast. We trust exceptional people to do exceptional things.' },
+  { t: 'Build with the best tools', d: 'We are AI-native from day one. Every team member has access to the full stack of AI tools, infrastructure, and capability. Your leverage here is unlike anywhere else.' },
+  { t: 'Shape a company from its foundation', d: 'Early employees at enduring companies become its institutional memory, culture carriers, and leadership. This is a rare opportunity to help build something that lasts.' },
+]
+
+// Careers: kinetic type. The values drift behind the title as outlined words,
+// then the page reads as values → roles → why.
 export default function CareersPage() {
+  const reel = values.map(v => v.title)
   return (
     <>
-      <PageHero layout="profile"
-        title="Careers"
-        subtitle="Explore the roles Tarvico builds around and how to apply."
-      />
-
-      <div className="mob-px mob-py" style={{ maxWidth: 1640, margin: '0 auto', padding: '6rem 3rem' }}>
-
-        <div style={{ padding: '5rem 0' }}>
-          <SectionLabel>Culture & Values</SectionLabel>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '1.5rem' }}>
-            {values.map(v => (
-              <div key={v.n} style={{
-                background: 'var(--bg-card)', padding: '2.5rem',
-                border: '1px solid var(--border-w)', borderTop: '2px solid var(--border-w)', borderRadius: 'var(--radius-lg)',
-              }}
-              >
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.2rem', fontWeight: 800, color: 'var(--text-3)', marginBottom: '1.25rem', lineHeight: 1, letterSpacing: '-0.04em' }}>{v.n}</div>
-                <div style={{ fontSize: '0.98rem', color: 'var(--text)', marginBottom: '0.65rem', fontWeight: 600, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>{v.title}</div>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-2)', lineHeight: 1.65, fontWeight: 400 }}>{v.desc}</p>
+      <Masthead layout="left" height="mid" className="careers-hero" eyebrow="Careers"
+        visual={
+          <div className="careers-reel" data-velocity="" aria-hidden="true">
+            {[0, 1, 2].map(row => (
+              <div key={row} className="careers-reel-row" style={{ ['--row' as string]: row }}>
+                {[...reel, ...reel].map((t, i) => <span key={i}>{t}</span>)}
               </div>
             ))}
           </div>
+        }
+        title={['Careers']}
+        lede="Explore the roles Tarvico builds around and how to apply." />
+
+      <section className="k-stage k-band" aria-labelledby="careers-values">
+        <div className="k-wrap">
+          <Chapter n="01" label="Culture & values" />
+          <h2 id="careers-values" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Culture &amp; values</h2>
+          <ol className="careers-values">
+            {values.map((v, i) => (
+              <Reveal as="li" i={i % 3} key={v.n}>
+                <span className="careers-value-n">{v.n}</span>
+                <h3 className="k-h3">{v.title}</h3>
+                <p>{v.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
+      </section>
 
-        <Divider />
-
-        <div style={{ padding: '5rem 0' }}>
-          <SectionLabel>Roles We Hire For</SectionLabel>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-2)', lineHeight: 1.75, maxWidth: 540, fontWeight: 300, marginBottom: '2rem', marginTop: '0.5rem' }}>
-            We are a small team growing thoughtfully, and we may not always have a live opening. These are the areas we build teams around as we grow — we welcome applications year-round and evaluate everyone on what they have built, regardless of background or location.
-          </p>
-
-          <div style={{ border: '1px solid var(--border-w)', overflow: 'hidden', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', background: 'var(--bg-card)' }}>
-            {roles.map((r, i) => (
-              <div key={r.title} className="mob-role-row" style={{
-                padding: '1.75rem 2rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '2rem',
-                borderBottom: i < roles.length - 1 ? '1px solid var(--border-w)' : 'none',
-                background: 'transparent',
-                transition: 'background 0.2s',
-              }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-raised)' }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                  <div>
-                    <div style={{ fontSize: '1rem', color: 'var(--text)', marginBottom: '0.25rem', fontWeight: 600, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>{r.title}</div>
-                    <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.74rem', color: 'var(--text-2)', fontWeight: 400 }}>
-                      <span>{r.team}</span>
-                      <span style={{ color: 'var(--text-3)' }}>·</span>
-                      <span>{r.location}</span>
-                    </div>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '0.58rem', letterSpacing: '0.12em', textTransform: 'uppercase', border: '1px solid var(--border-w)', color: 'var(--text-3)', padding: '4px 11px', whiteSpace: 'nowrap', fontWeight: 600, borderRadius: 999 }}>
-                    {r.type}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop: '1.5rem', padding: '2rem', border: '1px solid var(--border-w)', background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-            <div style={{ fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '0.75rem', fontWeight: 600 }}>General Applications</div>
-            <p style={{ fontSize: '0.86rem', color: 'var(--text-2)', lineHeight: 1.7, fontWeight: 400 }}>
-              Don’t see the right role? We’re always interested in exceptional people. Send your background and what you’d like to build to{' '}
-              <a href="mailto:careers@tarvico.com" style={{ color: 'var(--text)', textDecoration: 'none', fontWeight: 600 }}>careers@tarvico.com</a>
+      <section className="k-read k-seam k-band" aria-labelledby="careers-roles">
+        <div className="k-wrap careers-roles-grid">
+          <div>
+            <Chapter n="02" label="Roles we hire for" />
+            <h2 id="careers-roles" className="k-h2" data-reveal="">Roles we hire for</h2>
+            <p className="k-body" data-reveal="" style={{ marginTop: '1.4rem' }}>
+              We are a small team growing thoughtfully, and we may not always have a live opening. These are the areas we build teams around as we grow — we welcome applications year-round and evaluate everyone on what they have built, regardless of background or location.
             </p>
           </div>
+          <div>
+            <ul className="careers-roles">
+              {roles.map((r, i) => (
+                <Reveal as="li" i={i} key={r.title}>
+                  <div>
+                    <h3>{r.title}</h3>
+                    <p>{r.team} <span aria-hidden="true">·</span> {r.location}</p>
+                  </div>
+                  <span className="k-mono">{r.type}</span>
+                </Reveal>
+              ))}
+            </ul>
+            <div className="k-card careers-general" data-reveal="">
+              <p className="k-mono">General applications</p>
+              <p>Don’t see the right role? We’re always interested in exceptional people. Send your background and what you’d like to build to{' '}
+                <a className="k-link" href="mailto:careers@tarvico.com">careers@tarvico.com</a>
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <Divider />
-
-        <div style={{ padding: '5rem 0' }}>
-          <SectionLabel>Why Tarvico</SectionLabel>
-          <div className="mob-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginTop: '1.5rem' }}>
-            {[
-              { t: 'Work on problems that matter', d: 'We build infrastructure for the intelligence economy — systems that will power how organizations work for the next decade. The problems are real, the stakes are high, the work is meaningful.' },
-              { t: 'Operate with genuine autonomy', d: 'No bureaucracy. No process theater. You own your domain, make decisions with context, and move fast. We trust exceptional people to do exceptional things.' },
-              { t: 'Build with the best tools', d: 'We are AI-native from day one. Every team member has access to the full stack of AI tools, infrastructure, and capability. Your leverage here is unlike anywhere else.' },
-              { t: 'Shape a company from its foundation', d: 'Early employees at enduring companies become its institutional memory, culture carriers, and leadership. This is a rare opportunity to help build something that lasts.' },
-            ].map(item => (
-              <div key={item.t} style={{ background: 'var(--bg-card)', padding: '2.5rem', border: '1px solid var(--border-w)', borderLeftWidth: 2, borderLeftColor: 'var(--accent-line)', borderRadius: 'var(--radius-lg)', transition: 'border-color 0.2s, transform 0.3s cubic-bezier(0.16,1,0.3,1)' }}
-                onMouseEnter={e => { e.currentTarget.style.borderLeftColor = 'var(--text)'; e.currentTarget.style.transform = 'translateY(-3px)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderLeftColor = 'var(--accent-line)'; e.currentTarget.style.transform = 'translateY(0)' }}
-              >
-                <div style={{ fontSize: '0.98rem', color: 'var(--text)', marginBottom: '0.5rem', fontWeight: 600, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>{item.t}</div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-2)', lineHeight: 1.65, fontWeight: 400 }}>{item.d}</div>
-              </div>
+      <section className="k-stage k-band" aria-labelledby="careers-why">
+        <div className="k-wrap">
+          <Chapter n="03" label="Why Tarvico" />
+          <h2 id="careers-why" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Why Tarvico</h2>
+          <div className="careers-why">
+            {why.map((item, i) => (
+              <Reveal key={item.t} i={i % 2} className="k-card">
+                <h3 className="k-h3">{item.t}</h3>
+                <p>{item.d}</p>
+              </Reveal>
             ))}
           </div>
         </div>
-
-      </div>
+      </section>
     </>
   )
 }

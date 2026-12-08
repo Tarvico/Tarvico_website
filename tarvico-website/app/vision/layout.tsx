@@ -1,3 +1,4 @@
+import { heroSerifItalic } from '@/lib/fonts'
 // Structured data for the founder letter. Page metadata (title, canonical,
 // OG/Twitter) is exported from vision/page.tsx — not duplicated here.
 
@@ -40,7 +41,7 @@ export default function VisionLayout({ children }: { children: React.ReactNode }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(visionPageSchema) }} />
-      {children}
+      <div className={`${heroSerifItalic.variable} k-serif-italic-scope`} style={{ display: 'contents' }}>{children}</div>
     </>
   )
 }

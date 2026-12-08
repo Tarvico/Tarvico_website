@@ -1,6 +1,8 @@
-import Link from 'next/link'
-import { PageHero, MaturityTag } from '@/components/ui'
-import CorporateImage, { type CorporateImageName } from '@/components/CorporateImage'
+import LatticeField from '@/components/keystone/LatticeField'
+import Masthead from '@/components/Masthead'
+import EcosystemLattice from '@/components/EcosystemLattice'
+import ProductScreenshot, { type ProductScreenshotName } from '@/components/ProductScreenshot'
+import { ArrowLink, Chapter, MaturityLegend, MaturityTag, SectionHead } from '@/components/ui'
 import type { MaturityTier } from '@/lib/businesses'
 
 type Product = {
@@ -64,28 +66,39 @@ const vytre: Product = {
   market: 'Enterprise / SMB',
 }
 
-function ProductRow({ product, study }: { product: Product; study?: CorporateImageName }) {
+const escazo: Product = { name: 'Escazo', maturity: 'operational', url: 'https://escazo.com', domain: 'escazo.com', market: 'Travelers', desc: 'An operating travel platform that monitors trips and helps travelers respond to disruptions. Premium transportation remains a future ambition.' }
+
+// A ledger row: the name set large on the lattice, its glyph, the verified
+// description, and (for products with public interfaces) a study that opens
+// through the aperture.
+function ProductRow({ product, study, n, label }: { product: Product; study?: ProductScreenshotName; n: string; label?: string }) {
   return (
-    <article className={`portfolio-row${study ? ' portfolio-row--illustrated' : ''}`}>
-      <div className="portfolio-row-name">
+    <article className={`pf-row${study ? ' pf-row--study' : ''}`} data-reveal="" data-glow="">
+      <p className="k-index pf-n">{n}</p>
+      <div className="pf-name">
         <h3>{product.name}</h3>
-        <MaturityTag tier={product.maturity} />
+        <MaturityTag tier={product.maturity} label={label} />
       </div>
-      <div className="portfolio-row-copy">
+      <div className="pf-copy">
         <p>{product.desc}</p>
-        <p className="portfolio-market">Audience · {product.market}</p>
+        <p className="k-mono pf-market">Audience · {product.market}</p>
         {product === vytre && (
-          <details className="portfolio-details">
+          <details className="k-details">
             <summary>Platform capabilities and model</summary>
             <p>Software as a service. Agent orchestration, workflow intelligence, enterprise integration, observability and governance controls.</p>
           </details>
         )}
-        <div className="keystone-actions">
-          {product.internal && <Link className="keystone-link" href={product.internal}>{product.name} overview →</Link>}
-          <a className="keystone-link" href={product.url} target="_blank" rel="noopener noreferrer">{product.domain} ↗</a>
+        <div className="k-actions" style={{ marginTop: '1.2rem' }}>
+          {product.internal && <ArrowLink href={product.internal}>{product.name} overview</ArrowLink>}
+          <a className="k-link" href={product.url} target="_blank" rel="noopener noreferrer">{product.domain}<span className="k-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      {study && <CorporateImage name={study} caption={study === 'vytre' ? 'Vytre product demo' : 'SireIQ public interface'} />}
+      {study && (
+        <figure className="pf-study" data-iris="">
+          <div className="k-frame"><ProductScreenshot name={study} sizes="(max-width: 900px) 90vw, 30vw" /></div>
+          <figcaption className="k-mono">{study === 'vytre' ? 'Vytre product demo' : 'SireIQ public interface'}</figcaption>
+        </figure>
+      )}
     </article>
   )
 }
@@ -93,26 +106,43 @@ function ProductRow({ product, study }: { product: Product; study?: CorporateIma
 export default function BusinessesPage() {
   return (
     <>
-      <PageHero layout="index"
-        title="Portfolio"
-        subtitle="The products Tarvico builds and operates, grouped by stage. Product brands sit within Tarvico Inc. unless otherwise disclosed."
-      />
+      <Masthead layout="left" height="mid" className="pf-hero" eyebrow="Portfolio"
+        visual={<LatticeField mode="field" cell={68} />}
+        title={['Portfolio']}
+        lede="The products Tarvico builds and operates, grouped by stage. Product brands sit within Tarvico Inc. unless otherwise disclosed."
+        aside={<MaturityLegend />} />
 
-      <section className="keystone-shell keystone-band portfolio-index" aria-labelledby="current-products">
-        <h2 id="current-products">Products today</h2>
-        <ProductRow product={featured[0]} study="sireiqPrompt" />
-        <ProductRow product={vytre} study="vytre" />
-        <ProductRow product={{ name: 'Escazo', maturity: 'operational', url: 'https://escazo.com', domain: 'escazo.com', market: 'Travelers', desc: 'An operating travel platform that monitors trips and helps travelers respond to disruptions. Premium transportation remains a future ambition.' }} />
-        <h2 className="portfolio-index-heading">In development</h2>
-        <ProductRow product={featured[1]} />
-        {additional.map(product => <ProductRow key={product.name} product={product} />)}
+      <section className="k-stage k-band pf-ledger" aria-labelledby="current-products">
+        <div className="k-wrap">
+          <Chapter n="01" label="Stage · Operating and public beta" />
+          <h2 id="current-products" className="k-h2 pf-group" data-reveal="">Products today</h2>
+          <ProductRow n="01" product={featured[0]} study="sireiq" />
+          <ProductRow n="02" product={vytre} study="vytre" />
+          <ProductRow n="03" product={escazo} label="Operating travel platform" />
+          <Chapter n="02" label="Stage · In development" />
+          <h2 className="k-h2 pf-group" data-reveal="">In development</h2>
+          <ProductRow n="04" product={featured[1]} />
+          {additional.map((product, i) => <ProductRow key={product.name} n={`0${5 + i}`} product={product} />)}
+        </div>
       </section>
 
-      <section className="home-portfolio">
-        <div className="keystone-shell keystone-band">
-          <h2 className="corporate-section-title">Long-term direction</h2>
-          <p className="vision-intro">AI infrastructure, energy and intelligent mobility are future interests alongside Tarvico’s current software products.</p>
-          <Link className="keystone-link" href="/vision">Our vision →</Link>
+      <section className="k-stage k-band pf-eco" aria-labelledby="pf-eco">
+        <div className="k-wrap">
+          <Chapter n="03" label="The ecosystem" />
+          <SectionHead id="pf-eco" title="Three directions, one parent company.">
+            <p>Artificial intelligence and software are where Tarvico builds today. Infrastructure and mobility are long-term directions, shown here with their concepts and current status.</p>
+          </SectionHead>
+          <EcosystemLattice />
+        </div>
+      </section>
+
+      <section className="k-read k-seam k-band" aria-labelledby="pf-long">
+        <div className="k-wrap pf-long">
+          <h2 id="pf-long" className="k-h2" data-reveal="">Long-term direction</h2>
+          <div data-reveal="" style={{ ['--i' as string]: 1 }}>
+            <p className="k-lede">AI infrastructure, energy and intelligent mobility are future interests alongside Tarvico’s current software products.</p>
+            <div style={{ marginTop: '1.6rem' }}><ArrowLink href="/vision">Our vision</ArrowLink></div>
+          </div>
         </div>
       </section>
     </>

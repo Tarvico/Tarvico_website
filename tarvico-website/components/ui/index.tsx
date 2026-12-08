@@ -1,139 +1,110 @@
-'use client'
+// Keystone UI primitives. Server components: they emit markup and data
+// attributes; components/motion/MotionRuntime.tsx brings them to life.
 
 import Link from 'next/link'
-import { CSSProperties, ReactNode, useState, useEffect, useRef } from 'react'
+import type { CSSProperties, ElementType, ReactNode } from 'react'
 import type { MaturityTier } from '@/lib/businesses'
 
-// ─── FadeUp — scroll-triggered reveal ────────────────────────────────────────
+const idx = (i: number) => ({ '--i': i } as CSSProperties)
 
-export function FadeUp({
-  children,
-  delay = 0,
-  className,
-  style,
-}: {
-  children: ReactNode
-  delay?: number
-  className?: string
-  style?: CSSProperties
+// ─── Lines: masked line rise (the typographic signature) ─────────────────────
+// On load (hero) it runs on CSS alone; with `reveal` it waits for the viewport.
+export function Lines({ lines, as: Tag = 'h2', className, id, reveal, start = 0 }: {
+  lines: ReactNode[]; as?: ElementType; className?: string; id?: string; reveal?: boolean; start?: number
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold: 0.08 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
   return (
-    <div ref={ref} className={`${className ?? ''} ${visible ? 'keystone-reveal' : ''}`} style={{ ...style, animationDelay: `${delay}ms` }}>
-      {children}
+    <Tag id={id} className={`k-lines ${className ?? ''}`} data-reveal={reveal ? 'lines' : undefined}>
+      {lines.map((line, i) => (
+        <span className="k-line" key={i}><span style={idx(start + i)}>{line}</span>{i < lines.length - 1 ? ' ' : null}</span>
+      ))}
+    </Tag>
+  )
+}
+
+// ─── Illuminate: words lit by scroll (Meridian reading rhythm) ────────────────
+export function Illuminate({ text, as: Tag = 'p', className }: { text: string; as?: ElementType; className?: string }) {
+  const words = text.split(/\s+/)
+  return (
+    <Tag className={className} data-illuminate="">
+      {words.map((w, i) => (
+        <span className="k-w" key={i} style={{ '--wi': (i / words.length).toFixed(3) } as CSSProperties}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+      ))}
+    </Tag>
+  )
+}
+
+// ─── Reveal: block entrance ───────────────────────────────────────────────────
+export function Reveal({ as: Tag = 'div', i = 0, className, children, style, id }: {
+  as?: ElementType; i?: number; className?: string; children: ReactNode; style?: CSSProperties; id?: string
+}) {
+  return <Tag id={id} className={className} data-reveal="" style={{ ...idx(i), ...style }}>{children}</Tag>
+}
+
+// ─── Buttons and links ───────────────────────────────────────────────────────
+export function Button({ children, href, variant = 'ghost', magnetic, external }: {
+  children: ReactNode; href: string; variant?: 'primary' | 'ghost'; magnetic?: boolean; external?: boolean
+}) {
+  const props = { className: `k-btn${variant === 'primary' ? ' k-btn--primary' : ''}`, 'data-magnetic': magnetic ? '' : undefined }
+  const inner = <>{children}<span className="k-tri" aria-hidden="true" /></>
+  if (external || /^(https?:|mailto:|tel:)/.test(href)) return <a href={href} {...props}>{inner}</a>
+  return <Link href={href} {...props}>{inner}</Link>
+}
+
+export function ArrowLink({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
+  const inner = <>{children}<span className="k-arrow" aria-hidden="true">↗</span></>
+  if (external || /^(https?:|mailto:|tel:)/.test(href)) return <a className="k-link" href={href}>{inner}</a>
+  return <Link className="k-link" href={href}>{inner}</Link>
+}
+
+// ─── Labels ──────────────────────────────────────────────────────────────────
+export function Eyebrow({ children, as: Tag = 'p', className }: { children: ReactNode; as?: ElementType; className?: string }) {
+  return <Tag className={`k-eyebrow ${className ?? ''}`}>{children}</Tag>
+}
+
+export function Chapter({ n, label }: { n: string; label: string }) {
+  return <p className="k-chapter"><span className="k-index">{n}</span><span className="k-eyebrow">{label}</span></p>
+}
+
+export function SectionHead({ eyebrow, title, children, id }: { eyebrow?: string; title: ReactNode; children?: ReactNode; id?: string }) {
+  return (
+    <div className="k-section-head">
+      <div>
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+        <h2 id={id} className="k-h2" style={{ marginTop: eyebrow ? '1.1rem' : 0 }} data-reveal="">{title}</h2>
+      </div>
+      {children && <div className="k-body" data-reveal="" style={idx(1)}>{children}</div>}
     </div>
   )
 }
 
-// ─── Button ──────────────────────────────────────────────────────────────────
-
-type ButtonVariant = 'primary' | 'secondary' | 'ghost'
-
-type ButtonProps = {
-  children: ReactNode
-  href?: string
-  onClick?: () => void
-  variant?: ButtonVariant
-  style?: CSSProperties
-  type?: 'button' | 'submit'
-  disabled?: boolean
-}
-
-export function Button({ children, href, onClick, variant = 'secondary', style, type = 'button', disabled }: ButtonProps) {
-  const className = `keystone-button keystone-button--${variant}`
-
-  if (href) return <Link href={href} className={className} style={style}>{children}</Link>
-
-  return <button type={type} onClick={onClick} disabled={disabled} className={className} style={style}>{children}</button>
-}
-
-// ─── SectionLabel ─────────────────────────────────────────────────────────────
-
-export function SectionLabel({ children, center }: { children: ReactNode; center?: boolean }) {
-  return <h2 className={`section-heading${center ? ' section-heading--center' : ''}`}>{children}</h2>
-}
-
-// ─── PageHero ─────────────────────────────────────────────────────────────────
-
-export function PageHero({
-  label,
-  title,
-  subtitle,
-  layout = 'split',
-}: {
-  label?: string
-  title: ReactNode
-  subtitle?: string
-  layout?: 'split' | 'feature' | 'index' | 'document' | 'profile'
-}) {
-  return (
-    <header className="page-masthead" data-layout={layout}>
-      <div className="keystone-shell">
-        {label && <p className="page-status">{label}</p>}
-        <h1>{title}</h1>
-        {subtitle && <p className="page-masthead-summary">{subtitle}</p>}
-      </div>
-    </header>
-  )
-}
-
-// ─── Divider ──────────────────────────────────────────────────────────────────
-
-export function Divider({ label }: { label?: string } = {}) {
-  if (label) {
-    return (
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '1.5rem',
-        margin: '0 3rem',
-      }}>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-w)' }} />
-        <span style={{ fontSize: '0.55rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--text-3)', fontWeight: 500 }}>
-          {label}
-        </span>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-w)' }} />
-      </div>
-    )
-  }
-  return (
-    <div style={{ height: 1, background: 'var(--border-w)', margin: '0 3rem' }} />
-  )
-}
-
+// ─── Maturity (Lattice glyph language) ───────────────────────────────────────
+// solid = operational · half = public beta · outline = in development · dotted = long-term
 const maturityLabels: Record<MaturityTier, string> = {
   operational: 'Operational',
   'public-beta': 'Public beta',
   'in-development': 'In development',
   'long-term': 'Long-term vision',
 }
+const TRI = 'M6 .7 11.3 9.8H.7Z'
+
+export function MaturityGlyph({ tier }: { tier: MaturityTier }) {
+  return (
+    <svg className={`k-glyph${tier === 'long-term' ? ' k-glyph--dotted' : ''}`} viewBox="0 0 12 10.5" aria-hidden="true">
+      {tier === 'operational' && <path d={TRI} data-fill="" />}
+      {tier === 'public-beta' && <path d="M6 .7V9.8H.7Z" data-fill="" />}
+      <path d={TRI} />
+    </svg>
+  )
+}
 
 export function MaturityTag({ tier, label }: { tier: MaturityTier; label?: string }) {
-  return <span className="keystone-stage" data-stage={tier}>{label ?? maturityLabels[tier]}</span>
+  return <span className="k-maturity" data-stage={tier}><MaturityGlyph tier={tier} />{label ?? maturityLabels[tier]}</span>
 }
 
-// Shared editorial layout helpers
-
-export const FONT = {
-  display: 'var(--font-display)',
-  serif: 'var(--font-editorial)',
-  mono: 'var(--font-body)',
-  body: 'var(--font-body)',
-}
-
-export function Eyebrow({ label, center = false }: { label: string; center?: boolean }) {
-  return <SectionLabel center={center}>{label}</SectionLabel>
+export function MaturityLegend() {
+  return (
+    <ul className="k-legend" aria-label="Maturity key">
+      {(Object.keys(maturityLabels) as MaturityTier[]).map(t => <li key={t}><MaturityTag tier={t} /></li>)}
+    </ul>
+  )
 }

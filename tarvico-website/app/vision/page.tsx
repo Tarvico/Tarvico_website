@@ -1,7 +1,8 @@
-import CorporateImage from '@/components/CorporateImage'
-import { PageHero } from '@/components/ui'
+import Image from 'next/image'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import KeystoneStage from '@/components/keystone/KeystoneStage'
+import Masthead from '@/components/Masthead'
+import { ArrowLink, Chapter, MaturityTag, Reveal } from '@/components/ui'
 
 export const metadata: Metadata = {
   title: 'Vision and Founder Letter | Tarvico Inc.',
@@ -68,75 +69,83 @@ const paragraphs = [
   { bold: true, text: 'We are only getting started.' },
 ]
 
-const SERIF = 'var(--font-display)'
-const BODY = 'var(--font-body)'
-
+// Vision (Meridian): the mark drawn in light above a horizon, then three
+// chapters set like a long-form feature: the campus, the vehicle, the letter.
 export default function VisionPage() {
   return (
     <>
-      <PageHero layout="feature" title="Our vision" subtitle="Tarvico builds AI and digital products today. Its long-term interests include AI infrastructure, energy and intelligent mobility." />
-      <section id="lagos-campus" className="keystone-shell keystone-band vision-feature vision-feature--campus" aria-labelledby="lagos-heading">
-        <div>
-          <h2 id="lagos-heading">Proposed Lagos AI campus</h2>
-          <p>Tarvico is exploring a long-term concept for an AI data center campus in Lagos, Nigeria. The proposal illustrates how modular computing halls could be supported by power, cooling and network connectivity.</p>
-          <p>No site acquisition, permits, financing or construction are confirmed.</p>
-        </div>
-        <CorporateImage name="lagos" caption="Architectural concept for a proposed campus in Lagos, Nigeria" />
-        <dl className="vision-systems">
-          <div><dt>Computing and connectivity</dt><dd>Modular halls for AI computing, supported by fiber connections.</dd></div>
-          <div><dt>Power and storage</dt><dd>Illustrative solar, wind, battery storage and grid interconnection.</dd></div>
-          <div><dt>Cooling and water</dt><dd>Cooling equipment and water infrastructure are part of the concept.</dd></div>
-        </dl>
-      </section>
-      <section id="vytreon" className="keystone-dark" aria-labelledby="vytreon-heading">
-        <div className="keystone-shell keystone-band vision-feature vision-feature--mobility">
-          <div>
-            <h2 id="vytreon-heading">Vytreon V7</h2>
-            <p>Vytreon is a proposed electric mobility initiative. The V7 is an exterior design concept for a future electric SUV. Tarvico has no vehicle manufacturing or sales operation.</p>
-            <p>Escazo’s <a className="keystone-link" href="https://escazo.com">travel platform ↗</a> operates today. Premium transportation remains a future ambition.</p>
-          </div>
-          <CorporateImage name="v7" caption="Future vehicle concept · Vytreon V7 exterior" />
-        </div>
-      </section>
-      <section className="keystone-shell keystone-band company-questions">
-        <details>
-          <summary>Read the founder’s letter</summary>
-          <article className="founder-letter">
-            <h2>Building for the Next Era</h2>
-        {paragraphs.map((p, i) => {
-          if (p.lead) return (
-            <p key={i} style={{ fontFamily: SERIF, fontSize: 'clamp(1.45rem, 2.6vw, 2rem)', fontWeight: 500, color: 'var(--paper-ink)', lineHeight: 1.4, marginBottom: '3rem', paddingLeft: '2rem', borderLeft: '2px solid var(--paper-ink)', letterSpacing: '-0.015em' }}>
-              <span style={{ color: 'var(--paper-ink)', fontStyle: 'italic' }}>&ldquo;</span>{p.text}<span style={{ color: 'var(--paper-ink)', fontStyle: 'italic' }}>&rdquo;</span>
-            </p>
-          )
-          if (p.bold) return (
-            <p key={i} style={{ fontFamily: SERIF, fontSize: 'clamp(1.2rem, 2.2vw, 1.5rem)', color: 'var(--paper-ink)', lineHeight: 1.5, fontWeight: 500, margin: '2.5rem 0', letterSpacing: '-0.01em' }}>
-              {p.text}
-            </p>
-          )
-          return (
-            <p key={i} style={{ fontSize: '1.08rem', color: 'var(--paper-muted)', lineHeight: 1.85, fontWeight: 400, marginBottom: '1.75rem' }}>
-              {p.text}
-            </p>
-          )
-        })}
+      <Masthead layout="center" height="tall" className="vision-hero" eyebrow="Long-term vision"
+        visual={<KeystoneStage scene="horizon" frame={[0, 0.07, 0.94]} frameMobile={[0, 0.06, 0.62]} />}
+        title={['Our vision']}
+        lede="Tarvico builds AI and digital products today. Its long-term interests include AI infrastructure, energy and intelligent mobility." />
 
-        <div style={{ marginTop: '5rem', paddingTop: '3rem', borderTop: '1px solid var(--paper-line)' }}>
-          <div style={{ fontFamily: SERIF, fontSize: '1.7rem', fontWeight: 500, fontStyle: 'italic', color: 'var(--paper-ink)', marginBottom: '0.6rem', letterSpacing: '-0.01em' }}>
-            Jeff Honforloco
-          </div>
-          <div style={{ fontFamily: BODY, fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--paper-ink)', fontWeight: 500, marginBottom: '0.3rem' }}>
-            Founder &amp; Chief Executive Officer
-          </div>
-          <div style={{ fontFamily: BODY, fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--paper-muted)', fontWeight: 400 }}>
-            Tarvico Inc. · 2026
-          </div>
-          <Link href="/founder" style={{ display: 'inline-block', marginTop: '2rem', fontFamily: BODY, fontSize: '0.66rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--paper-ink)', fontWeight: 500, textDecoration: 'none', borderBottom: '1px solid var(--accent-line)', paddingBottom: 4 }}>
-            View founder profile →
-          </Link>
+      <section id="lagos-campus" className="k-stage vision-campus" aria-labelledby="lagos-heading">
+        <div className="k-wrap vision-chapter-head">
+          <Chapter n="I" label="Infrastructure & energy" />
+          <h2 id="lagos-heading" className="k-h1" data-reveal="">Proposed Lagos <em className="k-serif">AI campus</em></h2>
+          <MaturityTag tier="long-term" label="Proposed concept" />
         </div>
+        <figure className="vision-campus-media" data-dolly="">
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/images/lagos-campus-640.webp" />
+            <Image src="/images/lagos-campus.webp" width={1280} height={720} alt="A proposed Lagos AI campus with modular computing halls, solar arrays, wind turbines and a reservoir" />
+          </picture>
+          <figcaption className="k-wrap k-mono">Architectural concept for a proposed campus in Lagos, Nigeria</figcaption>
+        </figure>
+        <div className="k-wrap vision-campus-body">
+          <div className="k-body" data-reveal="">
+            <p className="k-lede" style={{ color: 'var(--text)' }}>Tarvico is exploring a long-term concept for an AI data center campus in Lagos, Nigeria. The proposal illustrates how modular computing halls could be supported by power, cooling and network connectivity.</p>
+            <p className="vision-caveat">No site acquisition, permits, financing or construction are confirmed.</p>
+          </div>
+          <dl className="k-dl vision-systems">
+            <Reveal i={0}><dt>Computing and connectivity</dt><dd>Modular halls for AI computing, supported by fiber connections.</dd></Reveal>
+            <Reveal i={1}><dt>Power and storage</dt><dd>Illustrative solar, wind, battery storage and grid interconnection.</dd></Reveal>
+            <Reveal i={2}><dt>Cooling and water</dt><dd>Cooling equipment and water infrastructure are part of the concept.</dd></Reveal>
+          </dl>
+        </div>
+      </section>
+
+      <section id="vytreon" className="k-stage k-band vision-v7" aria-labelledby="vytreon-heading">
+        <div className="k-wrap">
+          <Chapter n="II" label="Intelligent mobility" />
+          <div className="vision-v7-grid">
+            <div>
+              <h2 id="vytreon-heading" className="k-h1" data-reveal="">Vytreon <em className="k-serif">V7</em></h2>
+              <div style={{ margin: '1.2rem 0 1.6rem' }}><MaturityTag tier="long-term" label="Future vehicle concept" /></div>
+              <div className="k-body" data-reveal="">
+                <p>Vytreon is a proposed electric mobility initiative. The V7 is an exterior design concept for a future electric SUV. Tarvico has no vehicle manufacturing or sales operation.</p>
+                <p>Escazo’s <a className="k-link" href="https://escazo.com">travel platform<span className="k-arrow" aria-hidden="true">↗</span></a> operates today. Premium transportation remains a future ambition.</p>
+              </div>
+            </div>
+            <figure className="k-figure vision-v7-media" data-iris="">
+              <div><Image src="/images/vytreon-v7-reference.webp" width={990} height={381} alt="Exterior concept rendering of the proposed Vytreon V7 electric SUV" /></div>
+              <figcaption><span>Future vehicle concept</span><span>Vytreon V7 exterior</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="founder-letter" className="k-read k-seam k-band vision-letter" aria-labelledby="letter-heading">
+        <div className="k-wrap vision-letter-grid">
+          <aside className="vision-letter-aside">
+            <Chapter n="III" label="Founder’s letter" />
+            <h2 id="letter-heading" className="k-h2">Building for the Next Era</h2>
+            <p className="k-mono">Jeff Honforloco · 2026</p>
+          </aside>
+          <article className="vision-letter-body">
+            {paragraphs.map((p, i) => {
+              if (p.lead) return <p key={i} className="vision-letter-lead">{p.text}</p>
+              if (p.bold) return <p key={i} className="vision-letter-pull" data-reveal="">{p.text}</p>
+              return <p key={i}>{p.text}</p>
+            })}
+            <footer className="vision-letter-sign">
+              <p className="k-serif">Jeff Honforloco</p>
+              <p className="k-mono">Founder &amp; Chief Executive Officer</p>
+              <p className="k-mono" style={{ color: 'var(--text-3)' }}>Tarvico Inc. · 2026</p>
+              <div style={{ marginTop: '1.6rem' }}><ArrowLink href="/founder">View founder profile</ArrowLink></div>
+            </footer>
           </article>
-        </details>
+        </div>
       </section>
     </>
   )

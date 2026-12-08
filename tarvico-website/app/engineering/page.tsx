@@ -1,4 +1,6 @@
-import { PageHero, SectionLabel, Button } from '@/components/ui'
+import LatticeField from '@/components/keystone/LatticeField'
+import Masthead from '@/components/Masthead'
+import { Button, Chapter, Reveal } from '@/components/ui'
 
 const topics = [
   { t: 'Artificial Intelligence', d: 'Applied AI, model behavior, evaluation, and the systems that put intelligence into production.' },
@@ -9,44 +11,40 @@ const topics = [
   { t: 'Scaling & Backend', d: 'Performance, reliability, and the engineering behind systems that grow.' },
 ]
 
+// Engineering: a drafting table. The lattice becomes a measured plan with a
+// scanning line; topics are laid out as a specification sheet.
 export default function EngineeringPage() {
   return (
     <>
-      <PageHero layout="feature"
-        title="Engineering"
-        subtitle="Engineering topics behind Tarvico’s AI and software products, including system design, reliability and security."
-      />
+      <Masthead layout="left" height="mid" className="eng-hero" eyebrow="Engineering"
+        visual={<LatticeField mode="plan" cell={56} />}
+        title={['Engineering']}
+        lede="Engineering topics behind Tarvico’s AI and software products, including system design, reliability and security." />
 
-      <div className="mob-px mob-py" style={{ maxWidth: 1640, margin: '0 auto', padding: '7rem 3rem' }}>
-
-        <section className="editorial-overview" aria-label="What We Write About">
-          <SectionLabel>What We Write About</SectionLabel>
-          <div className="editorial-topic-grid">
-            {topics.map(topic => (
-              <article key={topic.t}>
-                <h3>{topic.t}</h3>
+      <section className="k-stage k-band" aria-labelledby="eng-topics">
+        <div className="k-wrap">
+          <Chapter n="01" label="What we write about" />
+          <h2 id="eng-topics" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>What we write about</h2>
+          <ol className="eng-sheet">
+            {topics.map((topic, i) => (
+              <Reveal as="li" i={i % 3} key={topic.t}>
+                <span className="k-mono eng-ref">{String.fromCharCode(65 + Math.floor(i / 3))}{(i % 3) + 1}</span>
+                <h3 className="k-h3">{topic.t}</h3>
                 <p>{topic.d}</p>
-              </article>
+              </Reveal>
             ))}
-          </div>
-        </section>
-
-        <div style={{
-          border: '1px solid var(--border-w)',
-          borderRadius: 'var(--radius-lg)',
-          background: 'var(--bg-card)',
-          padding: '3rem',
-          textAlign: 'center',
-        }}>
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text)', fontWeight: 600, marginBottom: '1rem' }}>Coming Soon</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 600, color: 'var(--text)', letterSpacing: '-0.02em', marginBottom: '1rem' }}>The first articles are on the way.</div>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-2)', lineHeight: 1.7, maxWidth: 540, margin: '0 auto 2rem' }}>
-            Tarvico’s engineering blog is being built as a durable, technical knowledge base. To be notified when the first pieces are published, or to talk engineering with the team, get in touch.
-          </p>
-          <Button href="/contact" variant="primary">Contact the Team →</Button>
+          </ol>
         </div>
+      </section>
 
-      </div>
+      <section className="k-read k-seam k-band" aria-labelledby="eng-soon">
+        <div className="k-wrap k-soon" data-reveal="">
+          <p className="k-eyebrow">Coming soon</p>
+          <h2 id="eng-soon" className="k-h2">The first articles are on the way.</h2>
+          <p className="k-body">Tarvico’s engineering blog is being built as a durable, technical knowledge base. To be notified when the first pieces are published, or to talk engineering with the team, get in touch.</p>
+          <Button href="/contact" variant="primary" magnetic>Contact the team</Button>
+        </div>
+      </section>
     </>
   )
 }
