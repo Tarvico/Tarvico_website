@@ -1,15 +1,53 @@
 /**
  * Cloudflare Pages Function — POST /api/contact
  *
- * Required environment variables (set in Cloudflare Pages → Settings → Variables):
- *   RESEND_API_KEY  — API key from resend.com (free tier is sufficient)
- *   TO_EMAIL        — destination address, e.g. hello@tarvico.com (optional, falls back to default)
+ * Environment variables (Cloudflare Pages → Settings → Variables and Secrets; never commit values):
+ *   RESEND_API_KEY        secret   Resend API key. Without it the endpoint answers 503.
+ *   TO_EMAIL              plain    Destination inbox. Defaults to info@tarvico.com.
+ *   TURNSTILE_SECRET_KEY  secret   Turnstile widget secret. When set, every submission must carry a
+ *                                  Turnstile token that passes Siteverify. Set it together with the
+ *                                  public NEXT_PUBLIC_TURNSTILE_SITE_KEY build variable.
+ *   TURNSTILE_EXPECTED_HOSTNAMES  plain, optional  Comma-separated hostnames Siteverify must report,
+ *                                  e.g. "www.tarvico.com,tarvico.com". Leave unset with test keys.
+ *   CONTACT_ALLOWED_ORIGINS       plain, optional  Extra comma-separated origins allowed besides the
+ *                                  request's own origin. Not needed for the site's own form.
  *
- * The "from" address must be a domain you have verified in your Resend account.
- * Update FROM_EMAIL below to match your verified sending domain.
+ * The "from" address must be on a domain verified in the Resend account.
+ *
+ * Layers, in order: content type, body size, origin, JSON shape and field limits, honeypot,
+ * provider configuration, Turnstile Siteverify, then one Resend call with an idempotency key.
+ * Rate limiting belongs at the edge (a WAF rate limiting rule); see docs/security/contact-form.md.
  */
 
 const FROM_EMAIL = 'Tarvico Contact <noreply@tarvico.com>'
+const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
+const TURNSTILE_ACTION = 'contact'
+
+export const LIMITS = Object.freeze({ body: 16 * 1024, name: 100, email: 254, message: 5000, token: 2048 })
+export const INQUIRY_TYPES = Object.freeze(['Investor Inquiry', 'Enterprise Partnership', 'Press & Media', 'Career Inquiry', 'General'])
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const EMAIL = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]+$/
+// C0 controls except tab, newline and carriage return, plus DEL and C1.
+const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/
+const CONTROL_ALL = new RegExp(CONTROL.source, 'g')
+
+const BASE_HEADERS = { 'Cache-Control': 'no-store' }
+
+function reply(body, status) {
+  return Response.json(body, { status, headers: BASE_HEADERS })
+}
+
+const GENERIC_INVALID = 'Please check the form and try again.'
+
+const fail = {
+  contentType: () => reply({ error: 'Unsupported request.' }, 415),
+  tooLarge: () => reply({ error: 'Your message is too long. Please shorten it and try again.' }, 413),
+  origin: () => reply({ error: 'This request is not allowed.' }, 403),
+  invalid: (msg = GENERIC_INVALID) => reply({ error: msg }, 400),
+  verify: () => reply({ error: 'We could not verify this submission. Please complete the check and try again.' }, 400),
+  unavailable: () => reply({ error: 'The contact service is temporarily unavailable. Please use one of the direct contact options.' }, 503),
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -18,6 +56,25 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+/** One line of plain text, safe for a mail subject: no line breaks or control characters. */
+export function singleLine(value) {
+  return String(value).replace(/[\r\n\t]+/g, ' ').replace(CONTROL_ALL, '').replace(/\s{2,}/g, ' ').trim()
+}
+
+function listEnv(value) {
+  return String(value || '').split(',').map(s => s.trim()).filter(Boolean)
+}
+
+/** Same-origin requests, plus any origin listed in CONTACT_ALLOWED_ORIGINS. A missing Origin is refused. */
+export function originAllowed(request, env) {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  let parsed
+  try { parsed = new URL(origin) } catch { return false }
+  if (parsed.origin === new URL(request.url).origin) return true
+  return listEnv(env?.CONTACT_ALLOWED_ORIGINS).includes(parsed.origin)
 }
 
 function buildEmailHtml({ name, email, type, message }) {
@@ -64,104 +121,137 @@ function buildEmailHtml({ name, email, type, message }) {
 </html>`
 }
 
+/** Validates and normalises a parsed body. Returns { value } or { error }. */
+export function validateSubmission(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return { error: GENERIC_INVALID }
+  const { name, email, type, message, company, submissionId, turnstileToken } = body
+
+  if (![name, email, message].every(v => typeof v === 'string' && v.trim())) return { error: 'Name, email, and message are required.' }
+  for (const v of [type, company, submissionId, turnstileToken]) {
+    if (v != null && typeof v !== 'string') return { error: GENERIC_INVALID }
+  }
+
+  const cleanName = singleLine(name)
+  const cleanEmail = email.trim()
+  const cleanMessage = message.replace(/\r\n?/g, '\n').replace(CONTROL_ALL, '').trim()
+  const cleanType = type ? singleLine(type) : ''
+
+  if (!cleanName || cleanName.length > LIMITS.name) return { error: `Please enter a name of up to ${LIMITS.name} characters.` }
+  if (cleanEmail.length > LIMITS.email || !EMAIL.test(cleanEmail) || CONTROL.test(cleanEmail)) return { error: 'Invalid email address.' }
+  if (!cleanMessage || cleanMessage.length > LIMITS.message) return { error: `Please keep your message under ${LIMITS.message} characters.` }
+  if (cleanType && !INQUIRY_TYPES.includes(cleanType)) return { error: 'Invalid inquiry type.' }
+  if (submissionId && !UUID.test(submissionId)) return { error: GENERIC_INVALID }
+  if (turnstileToken && turnstileToken.length > LIMITS.token) return { error: GENERIC_INVALID }
+
+  return {
+    value: {
+      name: cleanName, email: cleanEmail, type: cleanType, message: cleanMessage,
+      honeypot: typeof company === 'string' && company.trim() !== '',
+      submissionId: submissionId || null,
+      turnstileToken: turnstileToken || null,
+    },
+  }
+}
+
+/** Calls Siteverify. Returns 'ok', 'rejected' or 'unavailable'. Never logs the token or the secret. */
+export async function verifyTurnstile(token, request, env) {
+  if (!token) return 'rejected'
+  const form = new FormData()
+  form.append('secret', env.TURNSTILE_SECRET_KEY)
+  form.append('response', token)
+  const ip = request.headers.get('CF-Connecting-IP')
+  if (ip) form.append('remoteip', ip)
+  form.append('idempotency_key', crypto.randomUUID())
+
+  let result
+  try {
+    const res = await fetch(SITEVERIFY_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(8000) })
+    result = await res.json()
+  } catch {
+    console.error('Contact verification service unreachable.')
+    return 'unavailable'
+  }
+  if (result?.success !== true) return 'rejected'
+  // Dummy test keys return no action; real widgets on this site always send action "contact".
+  if (result.action != null && result.action !== TURNSTILE_ACTION) return 'rejected'
+  const hostnames = listEnv(env.TURNSTILE_EXPECTED_HOSTNAMES)
+  if (hostnames.length && !hostnames.includes(result.hostname)) return 'rejected'
+  return 'ok'
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context
 
-  const origin = request.headers.get('origin') || ''
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-  }
+  const contentType = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
+  if (contentType !== 'application/json') return fail.contentType()
+
+  const declared = Number(request.headers.get('content-length'))
+  if (Number.isFinite(declared) && declared > LIMITS.body) return fail.tooLarge()
+
+  if (!originAllowed(request, env)) return fail.origin()
+
+  let raw
+  try { raw = await request.text() } catch { return fail.invalid() }
+  if (raw.length > LIMITS.body) return fail.tooLarge()
 
   let body
-  try {
-    body = await request.json()
-  } catch {
-    return Response.json(
-      { error: 'Invalid JSON body.' },
-      { status: 400, headers: corsHeaders }
-    )
-  }
+  try { body = JSON.parse(raw) } catch { return fail.invalid('Invalid JSON body.') }
 
-  const { name, email, type, message } = body || {}
+  const checked = validateSubmission(body)
+  if (checked.error) return fail.invalid(checked.error)
+  const submission = checked.value
 
-  if (![name, email, message].every(value => typeof value === 'string' && value.trim())) {
-    return Response.json(
-      { error: 'Name, email, and message are required.' },
-      { status: 400, headers: corsHeaders }
-    )
-  }
-
-  if (type != null && typeof type !== 'string') {
-    return Response.json({ error: 'Invalid inquiry type.' }, { status: 400, headers: corsHeaders })
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(email)) {
-    return Response.json(
-      { error: 'Invalid email address.' },
-      { status: 400, headers: corsHeaders }
-    )
-  }
+  // Honeypot: a field people never see or fill. Answer as if accepted so automated senders learn nothing.
+  if (submission.honeypot) return reply({ success: true }, 200)
 
   const apiKey = env?.RESEND_API_KEY
   if (!apiKey) {
     console.error('RESEND_API_KEY environment variable is not set.')
-    return Response.json(
-      { error: 'Email service is not configured. Please contact us directly.' },
-      { status: 503, headers: corsHeaders }
-    )
+    return reply({ error: 'Email service is not configured. Please contact us directly.' }, 503)
+  }
+
+  if (env?.TURNSTILE_SECRET_KEY) {
+    const verdict = await verifyTurnstile(submission.turnstileToken, request, env)
+    if (verdict === 'unavailable') return fail.unavailable()
+    if (verdict !== 'ok') return fail.verify()
   }
 
   const toEmail = env?.TO_EMAIL || 'info@tarvico.com'
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+  // Resend keeps idempotency keys for 24 hours, so a retried or double-sent form sends one email.
+  if (submission.submissionId) headers['Idempotency-Key'] = `tarvico-contact-${submission.submissionId}`
 
   const resendPayload = {
     from: FROM_EMAIL,
     to: [toEmail],
-    reply_to: email.trim(),
-    subject: `[${type || 'General'}] Inquiry from ${name.trim()} — Tarvico`,
-    html: buildEmailHtml({ name: name.trim(), email: email.trim(), type, message: message.trim() }),
+    reply_to: submission.email,
+    subject: singleLine(`[${submission.type || 'General'}] Inquiry from ${submission.name} — Tarvico`),
+    html: buildEmailHtml(submission),
   }
 
   let resendRes
   try {
     resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers,
       body: JSON.stringify(resendPayload),
     })
   } catch {
     console.error('Contact email provider request failed.')
-    return Response.json(
-      { error: 'Failed to reach email service. Please try again.' },
-      { status: 502, headers: corsHeaders }
-    )
+    return reply({ error: 'Failed to reach email service. Please try again.' }, 502)
   }
 
   const receipt = resendRes.ok ? await resendRes.json().catch(() => null) : null
   if (!resendRes.ok || typeof receipt?.id !== 'string' || !receipt.id.trim()) {
     console.error('Contact email provider did not confirm acceptance.', resendRes.status)
-    return Response.json(
-      { error: 'Failed to send email. Please try again or contact us directly.' },
-      { status: 502, headers: corsHeaders }
-    )
+    return reply({ error: 'Failed to send email. Please try again or contact us directly.' }, 502)
   }
 
-  return Response.json({ success: true }, { status: 200, headers: corsHeaders })
+  return reply({ success: true }, 200)
 }
 
-export async function onRequestOptions(context) {
-  const origin = context.request.headers.get('origin') || ''
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  })
+// The site's own form is same-origin and never preflights. No Access-Control-Allow-Origin header is
+// sent, so other origins cannot read responses, and the origin check above refuses their POSTs.
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: { Allow: 'POST, OPTIONS', 'Cache-Control': 'no-store' } })
 }
