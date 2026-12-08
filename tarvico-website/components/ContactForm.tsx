@@ -62,32 +62,49 @@ export default function ContactForm() {
 
   useEffect(() => { if (sent) sentHeading.current?.focus() }, [sent])
 
+  // The widget follows the site theme. On a theme switch it is rendered again in the new theme,
+  // but only while it holds no token, so a completed challenge is never discarded.
+  const tokenHeld = useRef(false)
   useEffect(() => {
     if (!SITE_KEY || sent || !widgetBox.current) return
     let cancelled = false
-    loadTurnstile().then(ts => {
+    let shownTheme = ''
+    const mount = (ts: Turnstile) => {
       if (cancelled || !widgetBox.current) return
+      shownTheme = getAppearance()
       widgetId.current = ts.render(widgetBox.current, {
         sitekey: SITE_KEY,
         action: 'contact',
-        theme: getAppearance(),
+        theme: shownTheme,
         size: 'flexible',
         callback: (t: string) => {
+          tokenHeld.current = true
           setToken(t); setChallengeFailed(false)
           setError(e => (e === CHALLENGE_FAILED ? '' : e))
         },
-        'expired-callback': () => setToken(''),
-        'error-callback': () => { setToken(''); setChallengeFailed(true); setError(CHALLENGE_FAILED) },
+        'expired-callback': () => { tokenHeld.current = false; setToken('') },
+        'error-callback': () => { tokenHeld.current = false; setToken(''); setChallengeFailed(true); setError(CHALLENGE_FAILED) },
       })
-    }).catch(() => { if (!cancelled) { setChallengeFailed(true); setError(CHALLENGE_FAILED) } })
+    }
+    loadTurnstile().then(mount).catch(() => { if (!cancelled) { setChallengeFailed(true); setError(CHALLENGE_FAILED) } })
+    const themeWatch = new MutationObserver(() => {
+      const ts = window.turnstile
+      if (!ts || !widgetId.current || tokenHeld.current || getAppearance() === shownTheme) return
+      ts.remove(widgetId.current); widgetId.current = null
+      mount(ts)
+    })
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     return () => {
       cancelled = true
+      themeWatch.disconnect()
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current)
       widgetId.current = null
+      tokenHeld.current = false
     }
   }, [sent])
 
   const resetChallenge = () => {
+    tokenHeld.current = false
     setToken('')
     if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current)
   }
