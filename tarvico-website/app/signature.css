@@ -175,7 +175,7 @@ html.js-motion [data-reveal] .k-maturity { transition: font-stretch 1.3s var(--e
 .home-hero .home-title .k-line { transform: translate3d(0, calc(var(--x, 0) * -9vh), 0); will-change: transform; }
 .home-hero .home-title .k-line + .k-line { transform: translate3d(0, calc(var(--x, 0) * -17vh), 0); }
 .home-hero .home-title { opacity: calc(1 - var(--x, 0) * 1.35); }
-.home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations) { opacity: calc(1 - var(--x, 0) * 2.2); }
+.home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations, .home-scrollcue) { opacity: calc(1 - var(--x, 0) * 2.2); }
 
 /* 5 · press */
 .pf-name h3, .k-next-title { transition: font-weight var(--d-base) var(--ease-arrive), letter-spacing var(--d-base) var(--ease-arrive), color var(--d-base), transform var(--d-base) var(--ease-arrive); }
@@ -186,7 +186,7 @@ html.js-motion [data-reveal] .k-maturity { transition: font-stretch 1.3s var(--e
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero .home-title .k-line, .home-hero .home-title .k-line + .k-line { transform: none; }
-  .home-hero .home-title, .home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations) { opacity: 1; }
+  .home-hero .home-title, .home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations, .home-scrollcue) { opacity: 1; }
 }
 
 /* Newsreader's ascenders and italic swashes rise above a tight line box: the
