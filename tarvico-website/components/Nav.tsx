@@ -64,7 +64,7 @@ export default function Nav() {
         </div>
         <div className="site-nav-controls">
           <button className="site-nav-control" type="button" aria-label="Dark appearance" aria-pressed={dark} onClick={toggleAppearance}
-            title={dark ? 'Switch reading pages to paper' : 'Switch reading pages to dark'}>
+            title={dark ? 'Switch to light appearance' : 'Switch to dark appearance'}>
             <svg className="theme-icon--sun" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <circle cx="8" cy="8" r="3.45" />
               <path d="M8 .5v2.8m0 9.4v2.8M.5 8h2.8m9.4 0h2.8M2.7 2.7l2 2m6.6 6.6 2 2m0-10.6-2 2m-6.6 6.6-2 2" fill="none" stroke="currentColor" strokeWidth=".9" />
