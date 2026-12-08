@@ -16,7 +16,7 @@ const nodes: Record<string, Node[]> = {
     { name: 'Lagos AI campus', tier: 'long-term', label: 'Proposed concept', note: 'Modular computing, power, cooling and connectivity. Site, permits, financing and construction unconfirmed.', href: '/vision#lagos-campus' },
   ],
   mobility: [
-    { name: 'Escazo', tier: escazo.maturity, label: 'Operating travel platform', note: 'Travel platform today; the foundation for a future intelligent-mobility business.', href: escazo.url },
+    { name: 'Escazo', tier: escazo.maturity, label: 'Operating travel platform', note: 'An operating travel platform that monitors trips and helps travelers respond to disruptions. Premium transportation remains a future ambition.', href: escazo.url },
     { name: 'Vytreon V7', tier: 'long-term', label: 'Design concept', note: 'An electric SUV design concept with no announced production availability.', href: '/vision#vytreon' },
   ],
 }

@@ -106,7 +106,7 @@ export default function HomePage() {
         <div className="k-wrap">
           <Chapter n="03" label="The ecosystem" />
           <SectionHead id="eco-title" title="One parent company. Every venture at its true stage.">
-            <p>Product brands sit within Tarvico Inc. unless otherwise disclosed. Each carries its verified maturity: solid when operating, half in public beta, outline in development, dotted for long-term concepts.</p>
+            <p>Our product brands operate within Tarvico Inc. unless otherwise disclosed. Each venture is presented at its current stage of development, from operating products and public beta to emerging technologies and long-term concepts.</p>
             <div style={{ marginTop: '1.6rem' }}><MaturityLegend /></div>
           </SectionHead>
           <EcosystemLattice />
@@ -174,7 +174,6 @@ export default function HomePage() {
             <p className="k-lede" data-reveal="" style={{ ['--i' as string]: 1 }}>Tarvico Inc. is a member of NVIDIA Inception, a global program supporting technology startups through technical resources, industry expertise, and ecosystem opportunities.</p>
             <div data-reveal="" style={{ ['--i' as string]: 2 }}>
               <ArrowLink href={INCEPTION_URL}>About NVIDIA Inception</ArrowLink>
-              <p className="home-inception-note">A program membership. It is not an investment, endorsement, or commercial partnership.</p>
             </div>
           </div>
           <figure className="home-inception-figure">

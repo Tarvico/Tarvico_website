@@ -8,7 +8,7 @@ Tarvico Inc. is the member. Product pages and product cards do not carry the bad
 
 | Placement | Content |
 | --- | --- |
-| Homepage, last section before the closing scene and footer (`#ecosystem`) | Chapter 06 "Ecosystem membership": heading "Part of the NVIDIA Inception program.", one paragraph, a link to the NVIDIA Inception page, a one-line note that this is a program membership and not an investment, endorsement or commercial partnership, and the official badge inside hairline Keystone geometry |
+| Homepage, last section before the closing scene and footer (`#ecosystem`) | Chapter 06 "Ecosystem membership": heading "Part of the NVIDIA Inception program.", one paragraph, a link to the NVIDIA Inception page, and the official badge inside hairline Keystone geometry. The Legal page carries the clarification that the membership is not an investment, endorsement or commercial partnership |
 | About, "Innovation Ecosystem" section | Two paragraphs and the official badge |
 | About, Company Timeline | "November 2026 — Accepted into NVIDIA Inception" |
 | Global footer, every route except `/` | Official badge with "Member of NVIDIA Inception", together as one link to https://www.nvidia.com/en-us/startups/ (new tab, `rel="noopener noreferrer"`). Left out on `/` only, where the dedicated section sits directly above the footer, to avoid showing the badge twice in a row (`components/FooterInception.tsx`, rendered into the static HTML of each route) |
