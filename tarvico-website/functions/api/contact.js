@@ -248,7 +248,8 @@ export async function onRequestPost(context) {
   if (submission.honeypot) return reply({ success: true }, 200)
 
   // Fail closed: without the email key nothing is sent.
-  const apiKey = env?.RESEND_API_KEY
+  // Trimmed: a key saved with a stray space or line break would otherwise reach Resend as an invalid key (401).
+  const apiKey = typeof env?.RESEND_API_KEY === 'string' ? env.RESEND_API_KEY.trim() : ''
   if (!apiKey) {
     console.error('Contact endpoint is not configured: RESEND_API_KEY')
     return reply({ error: 'Email service is not configured. Please contact us directly.' }, 503)

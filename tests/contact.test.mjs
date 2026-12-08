@@ -244,3 +244,14 @@ test('Turnstile not configured: the other layers apply and one email is sent', a
   assert.equal((await post(json(submission), env)).status, 200)
   assert.deepEqual(calls, [RESEND])
 })
+
+test('the email key is sent without surrounding whitespace', async t => {
+  t.mock.method(console, 'error', () => {})
+  const auth = []
+  t.mock.method(globalThis, 'fetch', async (endpoint, init) => { auth.push(init.headers.Authorization); return Response.json({ id: 'local-test-receipt' }) })
+  assert.equal((await post(json(submission), { RESEND_API_KEY: ' local-test-only\n' })).status, 200)
+  assert.deepEqual(auth, ['Bearer local-test-only'])
+  // Whitespace only counts as not configured: nothing is sent.
+  assert.equal((await post(json(submission), { RESEND_API_KEY: ' \n' })).status, 503)
+  assert.equal(auth.length, 1)
+})
