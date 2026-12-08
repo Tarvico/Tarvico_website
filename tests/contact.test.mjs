@@ -121,6 +121,7 @@ test('valid submissions: Siteverify, then one provider call with an idempotency 
     keys.push(request.headers['Idempotency-Key'])
     const payload = JSON.parse(request.body)
     assert.deepEqual(payload.to, ['inbox@example.com'])
+    assert.equal(payload.from, 'Tarvico Contact <noreply@updates.tarvico.com>')
     assert.equal(payload.reply_to, submission.email)
     assert.equal(payload.subject, '[General] Inquiry from Test Bcc: x@y.com — Tarvico')
     assert.match(payload.html, /One &lt;two&gt;<br \/>Three/)

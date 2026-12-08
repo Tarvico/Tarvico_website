@@ -26,7 +26,8 @@
  * idempotency keys, both enforced by the providers across all instances.
  */
 
-const FROM_EMAIL = 'Tarvico Contact <noreply@tarvico.com>'
+// Sent from the updates.tarvico.com subdomain, the domain verified in Resend.
+const FROM_EMAIL = 'Tarvico Contact <noreply@updates.tarvico.com>'
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 const TURNSTILE_ACTION = 'contact'
 
