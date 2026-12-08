@@ -48,13 +48,13 @@ export default function Footer() {
         <svg className="k-finale-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <pattern id="finale-lattice" width="80" height="138.56" patternUnits="userSpaceOnUse">
-              <path d="M0 0h80M0 69.28h80M0 138.56h80M0 0l40 69.28L80 0M0 138.56l40-69.28 40 69.28" fill="none" stroke="rgba(236,224,200,.06)" />
+              <path d="M0 0h80M0 69.28h80M0 138.56h80M0 0l40 69.28L80 0M0 138.56l40-69.28 40 69.28" fill="none" className="k-finale-lattice" />
             </pattern>
             <radialGradient id="finale-glow" cx="50%" cy="100%" r="60%">
               <stop offset="0" stopColor="rgba(201,164,71,.22)" /><stop offset="1" stopColor="rgba(201,164,71,0)" />
             </radialGradient>
             <linearGradient id="finale-fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#070707" /><stop offset=".35" stopColor="#070707" stopOpacity="0" />
+              <stop offset="0" className="k-finale-fade-stop" /><stop offset=".35" className="k-finale-fade-stop" stopOpacity="0" />
             </linearGradient>
           </defs>
           <rect width="1600" height="900" fill="url(#finale-lattice)" />

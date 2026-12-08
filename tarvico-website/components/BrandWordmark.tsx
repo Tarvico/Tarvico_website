@@ -11,17 +11,19 @@ function WordmarkImage({ variant, footer }: { variant: 'black' | 'white'; footer
     <picture className={dark ? 'brand-wordmark-dark' : 'brand-wordmark-light'}>
       <source type="image/webp" srcSet={srcSet} sizes={footer ? '160px' : 'clamp(122px, 10vw, 158px)'} />
       <Image src={`${file}-384.webp`} width={width} height={height} alt=""
-        loading={footer ? 'lazy' : 'eager'} fetchPriority="low" />
+        loading={footer || !dark ? 'lazy' : 'eager'} fetchPriority="low" />
     </picture>
   )
 }
 
-// The header and footer sit on the always-dark stage, so they carry the light
-// wordmark only; `adaptive` also ships the dark-ink version for paper surfaces.
-export default function BrandWordmark({ footer = false, adaptive = false }: { footer?: boolean; adaptive?: boolean }) {
+// Both official wordmarks ship; CSS shows the white one in the dark theme and
+// the black one in the light theme, so the header and footer follow the theme.
+// The black one is lazy: a hidden lazy image is not fetched, so the default dark
+// theme does not pay for it.
+export default function BrandWordmark({ footer = false }: { footer?: boolean }) {
   return (
     <span className="brand-wordmark" role="img" aria-label="Tarvico Inc.">
-      {adaptive && <WordmarkImage variant="black" footer={footer} />}
+      <WordmarkImage variant="black" footer={footer} />
       <WordmarkImage variant="white" footer={footer} />
     </span>
   )

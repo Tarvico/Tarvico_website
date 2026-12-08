@@ -5,6 +5,8 @@
 // is fetched on idle, shaders link off the main thread, and the canvas fades in
 // over the poster only once its first frame exists. Low-power devices, Save-Data,
 // missing WebGL2 and software rasterisers keep the poster (or a rendered still).
+// The stage follows the site theme: the engine switches material with a uniform
+// (no new context) and the poster takes its graphite or bone colours from CSS.
 
 import { useEffect, useRef, useState } from 'react'
 import { CHEVRON, CORE } from './KeystoneMark'
@@ -41,7 +43,9 @@ export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], fra
     const decline = () => { if (still) setFallback(true) }
     if (nav.connection?.saveData || (nav.deviceMemory && nav.deviceMemory < 4)) return decline()
 
-    let engine: { setScroll(v: number): void; setFrame(x: number, y: number, z?: number): void; destroy(): void } | null = null
+    let engine: { setScroll(v: number): void; setFrame(x: number, y: number, z?: number): void; setTheme(v: number): void; destroy(): void } | null = null
+    const themeOf = () => (document.documentElement.dataset.theme === 'light' ? 1 : 0)
+    const themeWatch = new MutationObserver(() => engine?.setTheme(themeOf()))
     let dead = false
     const mobile = matchMedia('(max-width: 767px)')
     const pick = () => (mobile.matches && frameMobile ? frameMobile : frame)
@@ -57,8 +61,9 @@ export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], fra
       try {
         const { createKeystone } = await import('@/lib/keystone/engine.js')
         if (dead) return
-        engine = createKeystone(cv, { scene, frame: pick(), scroll, tier, onReady: () => { el.dataset.ready = '' } })
+        engine = createKeystone(cv, { scene, frame: pick(), scroll, tier, theme: themeOf(), onReady: () => { el.dataset.ready = '' } })
         if (!engine) return decline()
+        themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
         if (scrollLinked) { addEventListener('scroll', onScroll, { passive: true }); onScroll() }
         mobile.addEventListener('change', onMedia)
       } catch { decline() }
@@ -69,6 +74,7 @@ export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], fra
 
     return () => {
       dead = true
+      themeWatch.disconnect()
       removeEventListener('load', start); removeEventListener('scroll', onScroll); mobile.removeEventListener('change', onMedia)
       engine?.destroy()
     }

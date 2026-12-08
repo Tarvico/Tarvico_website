@@ -10,6 +10,10 @@
 //   horizon  – Meridian: the mark drawn in light above a horizon, the gold core
 //              rising as a shaft of light (editorial pages)
 //
+// Two materials share the geometry: the dark stage (bone and gold in a void)
+// and the ivory stage (graphite and gold under architectural light), switched
+// by uTheme without recreating the context.
+//
 // Dependency-free WebGL2, written as a plain ES module.
 //
 // Provenance: original Tarvico implementation. Lifecycle patterns studied in
@@ -37,6 +41,11 @@ out vec4 fragColor;
 
 const vec3 GOLD = vec3(1.0, 0.63, 0.22);
 const vec3 BONE = vec3(0.80, 0.77, 0.72);
+// Ivory stage: chosen so that after the tone curve and gamma below it lands on
+// the light theme's --stage (#f1ebdf), so the canvas meets the page without a seam.
+const vec3 PAPER = vec3(1.566, 1.173, 0.776);
+const vec3 GRAPHITE = vec3(0.105, 0.098, 0.092);
+vec3 aces(vec3 c){ return c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); }
 
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -103,14 +112,18 @@ float lattice(vec2 uv, float k){
 }
 
 vec3 stage(vec2 uv, float s, out vec3 bgOut){
-  vec3 dark = vec3(.0032, .0031, .0036), paper = vec3(.90, .895, .87);
-  vec3 bg = mix(dark, paper, uTheme);
   float halo = exp(-3.2 * length(uv - vec2(0., -.02)));
-  bg += mix(vec3(.030, .019, .007), vec3(-.05, -.055, -.065), uTheme) * halo * uIntro;
   float lat = lattice(uv + vec2(0., uTime * .004), 5.5) * (1. - smoothstep(.2, 1.05, length(uv)));
-  bg = mix(bg, mix(vec3(.020, .016, .010), vec3(.70, .68, .63), uTheme), lat * .55 * uIntro);
   float hz = smoothstep(.0025, 0., abs(uv.y + .47 + s * .2)) * smoothstep(.95, .1, abs(uv.x)) * uIntro;
-  bg += mix(vec3(.42, .24, .06), vec3(-.5, -.52, -.55), uTheme) * hz * .6;
+  // dark stage: a near-black void with a warm halo, a faint lattice and a gold horizon
+  vec3 d = vec3(.0032, .0031, .0036) + vec3(.030, .019, .007) * halo * uIntro;
+  d = mix(d, vec3(.020, .016, .010), lat * .55 * uIntro);
+  d += vec3(.42, .24, .06) * hz * .6;
+  // ivory stage: a pool of architectural light, a drafting lattice, a gold-ink horizon
+  vec3 l = PAPER * (.955 + .075 * halo * uIntro);
+  l = mix(l, PAPER * .8, lat * .3 * uIntro);
+  l = mix(l, vec3(.30, .19, .05), hz * .55);
+  vec3 bg = mix(d, l, uTheme);
   bgOut = bg;
   return bg;
 }
@@ -133,7 +146,14 @@ vec3 horizon(vec2 suv){
   float line = smoothstep(.0028, 0., abs(d)) + smoothstep(.06, 0., abs(d)) * .22;
   c += vec3(.95, .62, .22) * line * smoothstep(1.3, 0., abs(p.x)) * .9;
   c += vec3(.45, .26, .08) * smoothstep(0., -.35, d) * smoothstep(.3, 0., abs(p.x)) * .1 * (1. + noise(vec2(p.x * 30., d * 80. + uTime)) * .8);
-  return c;
+  // ivory: the same drawing in ink and metallic gold on the lit stage
+  vec3 L = PAPER * mix(1., .92, smoothstep(.7, -.25, d) * step(0., d) + step(d, 0.) * .5);
+  L = mix(L, vec3(.05, .045, .04), edge * .6 * uIntro);
+  L = mix(L, PAPER * vec3(1., .9, .72), shaft * .22);
+  L = mix(L, GOLD * .48, smoothstep(.004, -.004, core) * .92);
+  L = mix(L, GOLD * .3, smoothstep(.006, 0., abs(core)) * .7);
+  L = mix(L, vec3(.30, .19, .05), line * smoothstep(1.3, 0., abs(p.x)) * .85);
+  return mix(c, L, uTheme);
 }
 
 void main(){
@@ -164,7 +184,7 @@ void main(){
       float occ = ao(p, n);
       float dif = max(dot(n, normalize(vec3(-.5, .7, .6))), 0.);
       if (h.y < 1.5) {
-        vec3 base = mix(BONE, vec3(.10, .10, .11), uTheme * .92);
+        vec3 base = mix(BONE, GRAPHITE, uTheme);
         // satin sheen with fine brushed variation along the surface
         float brush = .85 + .15 * noise(vec2(dot(p.xy, vec2(.5, .866)) * 140., p.z * 6.));
         vec3 sheen = env(normalize(mix(r, n, .35))) * brush;
@@ -177,9 +197,9 @@ void main(){
     }
     col += GOLD * exp(-gGlow * 14.) * (.22 + s * .3) * uIntro * mix(.35, .12, uTheme);
     col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14);
-    col *= mix(1., 1. - .45 * dot(uv, uv), 1. - uTheme);
-    col = mix(col, mix(vec3(.0032), vec3(.90, .895, .87), uTheme), smoothstep(.82, 1., uScroll));
-    col = mix(bg, col, smoothstep(0., .35, uIntro));
+    col *= mix(1. - .45 * dot(uv, uv), 1. - .05 * dot(uv, uv), uTheme);
+    col = mix(col, mix(vec3(.0032), aces(PAPER), uTheme), smoothstep(.82, 1., uScroll));
+    col = mix(mix(bg, aces(bg), uTheme), col, smoothstep(0., .35, uIntro));
   }
   if (uScene == 2) col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14);
   col = pow(max(col, 0.), vec3(.4545));
@@ -306,7 +326,7 @@ export function createKeystone(canvas, opts = {}) {
   return {
     setScroll(v) { state.scroll = Math.min(1, Math.max(0, v)); if (reduced) redraw() },
     setFrame(x, y, z = 1) { state.frame = [x, y, z]; redraw() },
-    setTheme(v) { state.theme = v; redraw() },
+    setTheme(v) { if (state.theme !== v) { state.theme = v; redraw() } },
     get scale() { return state.scale },
     destroy() {
       stop(); cancelAnimationFrame(pending); io.disconnect()
