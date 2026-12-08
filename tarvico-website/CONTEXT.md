@@ -21,23 +21,15 @@ Tarvico is a private AI holding company that builds and incubates AI-native comp
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 14 (App Router) — static export (`output: 'export'`) |
-| Language | TypeScript 5 |
-| Styling | Tailwind CSS 3.4 + CSS custom properties (inline `style` objects dominant) |
-| Animation | CSS keyframes only — Framer Motion is installed but **not in use** |
-| Fonts | Cormorant Garamond (headings), DM Sans (body) — loaded via Google Fonts in globals.css |
-| Backend | None — static site, no server |
-| Database | None |
-| Cache | None |
-| Queue | None |
-| AI | Anthropic SDK — Claude claude-sonnet-4-6 (primary, future integration) |
-| Auth | None |
-| Payments | None |
-| File Storage | None |
-| Email | Resend (RESEND_API_KEY — contact form, pending wiring) |
-| Cloud / Deployment | Cloudflare Pages (via Wrangler) |
-| Functions | None (static export only) |
-| CI/CD | GitHub Actions (implied via branch workflow) |
+| Framework | Next.js 14.2 (App Router), static export (`output: 'export'`) |
+| Language | TypeScript 5 (`allowJs` for the Keystone engine module) |
+| Styling | Keystone design system in `app/globals.css` (tokens + `k-*` classes); Tailwind 3.4 utilities available |
+| Motion | Native: CSS transitions, IntersectionObserver, one rAF scroll loop, View Transitions API. No animation library (framer-motion was removed after the motion system was complete) |
+| 3D / signature | `lib/keystone/engine.js`: dependency-free WebGL2 SDF raymarcher, lazy-loaded after `load` + idle |
+| Fonts (next/font, local files, all SIL OFL) | Space Grotesk (display), IBM Plex Sans 400/600 (body) and IBM Plex Mono 500 (eyebrows) are preloaded on every page. Fraunces (editorial serif) is preloaded only on `/vision`, `/newsroom` (italic) and `/founder` (both faces, see `lib/fonts*.ts`); elsewhere it switches on after load (`html.fonts-late`) |
+| Backend | Cloudflare Pages Function `functions/api/contact.js` (contact form via Resend) |
+| Cloud / Deployment | Cloudflare Pages (`wrangler.toml` at repo root, output `tarvico-website/out`) |
+| Tests | `node --test tests/*.test.mjs` from the repo root |
 
 ---
 
@@ -46,114 +38,64 @@ Tarvico is a private AI holding company that builds and incubates AI-native comp
 ```
 tarvico-website/
 ├── app/
-│   ├── layout.tsx              Root layout — metadata, font links, Nav + Footer wrappers
-│   ├── globals.css             All CSS custom properties, keyframes, base resets
-│   ├── page.tsx                Homepage — hero, portfolio grid, philosophy, founder quote, CTA
-│   ├── about/page.tsx          Timeline, leadership card, corporate structure
-│   ├── portfolio/page.tsx      Flagship Vytre card + 4 incubation cards + Urs79 affiliated
-│   ├── investors/page.tsx      Market stats, investment thesis cards, governance section
-│   ├── vision/page.tsx         Full founder letter (18 paragraphs) + signature
-│   ├── careers/page.tsx        6 culture value cards + 5 open role listings
-│   ├── newsroom/page.tsx       Featured story card + 4 news items
-│   ├── contact/page.tsx        4 email channels + contact form with sent state
-│   ├── legal/page.tsx          Legal notices
-│   ├── privacy/page.tsx        Privacy policy
-│   ├── terms/page.tsx          Terms of service
-│   ├── manifest.ts             Web app manifest
-│   ├── opengraph-image.tsx     OG image generation
-│   ├── robots.ts               robots.txt
-│   └── sitemap.ts              sitemap.xml
+│   ├── layout.tsx              Root layout: metadata, fonts, appearance + motion bootstraps, Nav, Footer, MotionRuntime
+│   ├── globals.css             Keystone design system: tokens, type, header, hero, motion, shared + per-route compositions
+│   ├── home.css                Homepage-only compositions (imported by app/page.tsx)
+│   ├── demo.css                ProductDemo styles (imported by components/ProductDemo.tsx)
+│   ├── page.tsx                Home: Keystone object hero, thesis, ventures, ecosystem, vision, company
+│   ├── <route>/page.tsx        20 further routes, each with its own composition (metadata lives in <route>/layout.tsx)
+│   └── not-found.tsx           404 ("Outside the frame.")
 ├── components/
-│   ├── Nav.tsx                 Fixed top nav — scroll-aware bg, mobile hamburger, active route
-│   ├── Footer.tsx              4-column link grid, brand section, dynamic copyright year
-│   └── ui/index.tsx            Shared component library: Button, SectionLabel, PageHero, Divider,
-│                               FadeUp, AnimatedBar, AnimatedNumber
-├── public/                     Favicons, logos, OG image assets
-├── tailwind.config.ts          Custom colors, font families, letter-spacing, animation names
-├── next.config.mjs             output: 'export', images.unoptimized: true
-├── wrangler.toml               Cloudflare Pages config (pages_build_output_dir: out)
-└── postcss.config.js
+│   ├── Nav.tsx, Footer.tsx     Header (stage glass, hide on scroll, full-screen mobile menu); footer finale scene
+│   ├── Masthead.tsx            Route hero: layouts left | center | split | index; heights tall | mid | short
+│   ├── keystone/               KeystoneMark (SVG mark), KeystoneStage (WebGL + poster), LatticeField (canvas 2D)
+│   ├── motion/MotionRuntime.tsx  Reveal/iris/draw observer, scroll-linked --p, header state, magnetic, view transitions
+│   ├── ui/index.tsx            Lines, Illuminate, Reveal, Button, ArrowLink, Eyebrow, Chapter, SectionHead, Maturity*
+│   ├── Venture, EcosystemLattice, Roadmap, Quote, LegalDocument, ContactForm, ProductDemo
+├── lib/
+│   ├── keystone/engine.js      createKeystone(canvas, opts) → { setScroll, setFrame, setTheme, scale, destroy } | null
+│   ├── motion.ts               motionBootstrap (inline, sets html.js-motion)
+│   ├── appearance.ts           Theme bootstrap (dark default; saved "light" honoured)
+│   └── businesses.ts           Single source of truth for ventures, maturity and provenance
+├── public/keystone/renders/    Static Keystone stills (WebP 800/1600) for posters and fallbacks
+└── next.config.mjs             output: 'export', images.unoptimized: true
 ```
 
 ---
 
-## Design System
+## Design System: Keystone
 
-These are laws, not suggestions. Never invent values outside this set.
+Approved direction: **Keystone** (Direction A), with Lattice maturity glyphs and 60° geometry, and Meridian editorial pacing.
 
-### Colors (CSS custom properties)
+### Environments
+- `.k-stage`: always dark, cinematic (heroes, ventures, finale). `--bg #070707`, `--text #ece8df`.
+- `.k-read`: reading surface that follows the theme. Dark by default, paper (`#f4f2ed`) when the visitor chooses light.
 
-**Backgrounds**
-```
---bg:        #070707   ← page default
---bg-raised: #0C0C0B   ← footer, elevated surfaces
---bg-card:   #111110   ← cards
---bg-deep:   #181817   ← nested / inset areas
-```
+### Tokens (never hardcode outside these)
+- Gold `--gold #c9a447`, `--gold-hi #e3c479`, `--gold-ink` (contrast-safe gold for text per environment)
+- Type scale `--t-display` … `--t-lede`; spacing `--gutter`, `--band`, `--wrap`; `--header-h` 72px (64px < 1024px)
+- Motion `--ease-arrive`, `--ease-shift`, `--ease-press`; `--d-quick`, `--d-base`, `--d-slow`, `--d-scene`; `--stagger`
 
-**Gold (primary accent — used sparingly)**
-```
---gold:        #C9A447
---gold-light:  #D4B55A
---gold-dim:    rgba(201, 164, 71, 0.6)
---gold-glow:   rgba(201, 164, 71, 0.07)
---gold-border: rgba(201, 164, 71, 0.12)
-```
+### Motion signatures (data attributes, handled by MotionRuntime)
+| Attribute | Effect |
+|---|---|
+| `Lines` (CSS only) | Masked line rise for hero titles; visible without JS |
+| `data-reveal` | Fade + rise on entry |
+| `data-iris` | Children open through a triangular aperture (observe the container, clip the children) |
+| `data-draw` | `.k-draw` paths with `pathLength=1` stroke-draw on entry |
+| `data-illuminate` | Words brighten with scroll (`--p`, `--wi`) |
+| `data-dolly` | Scroll-linked image push (`--p`) |
 
-**Text**
-```
---text:   #EDE9E0   ← primary
---text-2: #7A776F   ← secondary / muted
---text-3: #3A3834   ← tertiary / very muted
-```
+Content is never hidden behind JavaScript: hidden states apply only under `html.js-motion`, and a 2.5 s CSS failsafe reveals everything if the runtime never starts. Reduced motion drops durations to 1 ms and the Keystone renders one still frame.
 
-**Borders**
-```
---border-w: rgba(240, 237, 230, 0.07)   ← subtle white separator
-```
-
-### Typography
-
-| Role | Font | Weight |
-|---|---|---|
-| Display / hero headline | Cormorant Garamond | 300 |
-| Section headings | Cormorant Garamond | 300–400 |
-| Body copy | DM Sans | 300 |
-| UI labels, buttons | DM Sans | 400–500 |
-
-Fluid sizing pattern: `clamp(2.2rem, 4vw, 3.5rem)` — always use clamp for display text.
-Letter spacing for labels: use `widest2` (0.25em) or `widest3` (0.3em) Tailwind extensions.
-
-### Spacing
-
-- Page max-width: **1200px**
-- Page horizontal padding: **3rem** (left and right)
-- Standard section padding: **6–8rem** vertical
-- Grid gaps used as visual separators: **1.5px** with `background: var(--border-w)`
-
-### Animations
-
-| Name | Duration | Trigger |
-|---|---|---|
-| `fade-up` | 0.7s ease forwards | Hero elements, staggered with `.delay-100/250/400/550` |
-| `pulse-slow` | 3s ease-in-out infinite | Background glows |
-| `scroll-line` | 2s ease-in-out infinite | Scroll indicator |
-| `grid-drift` | 20s linear infinite | Animated hero grid background |
+### Maturity glyphs
+Solid = operating, half = public beta, outline = in development, dotted = concept. Use `MaturityTag`/`MaturityGlyph`; tiers come from `lib/businesses.ts`.
 
 ---
 
-## Portfolio Companies (single source of truth)
+## Portfolio Companies
 
-| Company | Status | Category | Market |
-|---|---|---|---|
-| Vytre AWOS | **Flagship** | AI Workforce Infrastructure | Enterprise / SaaS |
-| SireIQ | Incubation | AI Assistant | SMB / Consumer |
-| SEOAgentPro | Incubation | AI Search | Agencies / Growth |
-| Fycra | Stealth | Developer Tools / Code Platform | Developers |
-| Fycera | Stealth | AI Creative / Content | Creators / Media |
-| Urs79 | Affiliated | (venture, not incubated) | — |
-
-Status badge colors: Flagship = gold. Incubation = muted gold border. Stealth = `--text-3`. Affiliated = separate label treatment.
+`lib/businesses.ts` is the single source of truth (names, pillar, maturity, visibility, provenance). Never restate maturity elsewhere by hand and never upgrade a stage without a verified source. Concepts (Lagos AI campus, Vytreon V7) must stay labelled as concepts.
 
 ---
 
@@ -169,20 +111,23 @@ Copy reads like it was written once and never needs to change.
 
 ## Critical Conventions
 
-- Design tokens: use `var(--bg-raised)`, `var(--text-primary)` — no hardcoded colors
-- Inline styles are correct — this project uses inline `style` objects with CSS vars extensively; don't refactor to Tailwind classes
-- Server components by default — don't add `'use client'` unless the component needs browser APIs or event handlers
-- LLM provider priority (future): Tarvico → anthropic → openai → nemotron → deepseek → llama
-- Contact form is intentionally fake (sets `sent` state locally) — don't wire up an API without explicit instruction
+- Tokens only: `var(--gold)`, `var(--text)`, etc. Compose with `k-*` classes before adding new CSS
+- Server components by default. Client components are limited to Nav, MotionRuntime, KeystoneStage, LatticeField, ContactForm, ProductDemo and ResponsiveImagePreload (the theme toggle lives in Nav)
+- Route metadata lives in `app/<route>/layout.tsx`; pages stay server components
+- Contact form posts to `/api/contact` and shows success only when `data.success === true`; keep that contract
+- The Keystone engine must stay dependency-free, lazy-loaded, and must decline software renderers, Save-Data and low-memory devices (the SVG poster stays)
+- Every hero must keep its `h1` id (`page-title`) and real text in the HTML
 
 ---
 
 ## Environment Variables
 
-> Names only — never values.
+> Names only, never values.
 
 ```
 RESEND_API_KEY
+FROM_EMAIL
+TO_EMAIL
 ANTHROPIC_API_KEY
 ```
 
@@ -190,18 +135,20 @@ ANTHROPIC_API_KEY
 
 ## Do NOT
 
-- Use `<img>` tags — use Next.js `<Image>` if images are needed
-- Use `localStorage` — no client-side persistence
-- Use `position: fixed` on anything other than Nav — it already handles fixed positioning
-- Introduce new color values — only `var(--token)` or Tailwind mapped equivalents
-- Import Framer Motion — animations are CSS-only
-- Add new fonts — Cormorant Garamond and DM Sans only
-- Write comments in JSX — the code is self-documenting
-- Wire up a backend without explicit instruction
-- Add cloud-provider-specific SDKs without approval (keep infra swappable)
-- Push to any branch other than the designated feature branch
+- Hide essential content behind JavaScript or make it depend on WebGL
+- Import an animation library without measured need
+- Introduce colors, easings or durations outside the tokens
+- Add fonts beyond Space Grotesk, IBM Plex Sans/Mono and Fraunces, or set new text in a face that is not preloaded above the fold (a font discovered only through CSS delays first paint)
+- Invent achievements, metrics, partnerships, financials or maturity
+- Use `position: fixed` except for the header, mobile menu and skip link
+- Put `content-visibility` on a `display: contents` element (the font wrappers in the `vision`, `founder` and `newsroom` layouts). Chrome then paints nothing inside it after a client-side navigation. The render-budget rule in `globals.css` targets `section`/`article` only
+- Give two landmarks the same accessible name (axe `landmark-unique`), or put anything but `dt`/`dd` groups inside a `<dl>`
+- Wire up new backends or cloud SDKs without explicit instruction
+- Push, merge or deploy without explicit authorization
 
 ---
+- Do NOT recolour, crop, redraw, filter, animate or put a shader on the NVIDIA Inception badge, and do not describe the membership as an investment, endorsement, certification or partnership. Use `components/InceptionBadge.tsx` only.
+- Do NOT add a route-level `localFont` for a Fraunces face that the root `serif` declaration also serves on that page. Next emits the preloaded and non-preloaded declarations as separate files, so the face downloads twice. Scope the page's serif to the route family instead (`.k-serif-scope`, `.k-serif-italic-scope`).
 
 ## Session Workflow
 
@@ -263,4 +210,4 @@ Never skip step 3. Never write code before step 4.
 
 ## Last Updated
 
-2026-05-22 — Merged project-specific CONTEXT with general template; added stack details (Cloudflare Pages, Resend, static export), discovered pages (legal/privacy/terms), environment variables, and deferred items backlog.
+2026-12-07: Keystone redesign. Replaced stack, paths, design system, conventions and Do NOT sections. NVIDIA Inception membership (PR #85) kept in the new design: homepage `#ecosystem` section, footer link on every route except `/`, About timeline and ecosystem section, Legal clause (see `docs/brand/nvidia-inception-membership.md`). Each Fraunces face is downloaded once per page (route font scope).

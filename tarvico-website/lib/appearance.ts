@@ -1,7 +1,6 @@
 type Appearance = 'light' | 'dark'
 
 const storageKey = 'tarvico-appearance'
-const systemQuery = '(prefers-color-scheme: dark)'
 const changeEvent = 'tarvico-appearance-change'
 let sessionPreference: Appearance | null = null
 
@@ -10,12 +9,12 @@ function isAppearance(value: unknown): value is Appearance {
 }
 
 // Resolve the first paint before React hydrates the static page.
+// The Keystone identity is a dark cinematic stage, so dark is the default for
+// every visitor; a saved choice of the light reading environment wins.
 export const appearanceBootstrap = `(() => {
   let saved;
   try { saved = localStorage.getItem(${JSON.stringify(storageKey)}); } catch {}
-  document.documentElement.dataset.theme =
-    saved === 'dark' || saved === 'light' ? saved :
-    matchMedia(${JSON.stringify(systemQuery)}).matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
 })();`
 
 export function getAppearance(): Appearance {
@@ -23,16 +22,15 @@ export function getAppearance(): Appearance {
 }
 
 export function getServerAppearance(): Appearance {
-  return 'light'
+  return 'dark'
 }
 
 export function subscribeToAppearance(listener: () => void) {
-  const system = window.matchMedia(systemQuery)
   const sync = () => {
     let saved: string | null = null
     try { saved = localStorage.getItem(storageKey) } catch {}
     document.documentElement.dataset.theme = sessionPreference ??
-      (isAppearance(saved) ? saved : system.matches ? 'dark' : 'light')
+      (isAppearance(saved) ? saved : 'dark')
     listener()
   }
   const onStorage = (event: StorageEvent) => {
@@ -41,12 +39,10 @@ export function subscribeToAppearance(listener: () => void) {
     sync()
   }
 
-  system.addEventListener('change', sync)
   window.addEventListener('storage', onStorage)
   window.addEventListener(changeEvent, listener)
   sync()
   return () => {
-    system.removeEventListener('change', sync)
     window.removeEventListener('storage', onStorage)
     window.removeEventListener(changeEvent, listener)
   }

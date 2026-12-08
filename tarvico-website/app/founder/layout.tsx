@@ -1,3 +1,4 @@
+import { heroSerifBoth } from '@/lib/fonts-founder'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -88,7 +89,7 @@ export default function FounderLayout({ children }: { children: React.ReactNode 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }} />
-      {children}
+      <div className={`${heroSerifBoth.variable} k-serif-scope`} style={{ display: 'contents' }}>{children}</div>
     </>
   )
 }

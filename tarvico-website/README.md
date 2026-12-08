@@ -1,108 +1,51 @@
 # Tarvico Inc. — Official Website
 
-World-class corporate holding company website for Tarvico Inc.
+The corporate site for Tarvico Inc., built around the **Keystone** identity: the Tarvico chevron rendered as a live, light-carrying object, set in a dark cinematic stage with editorial reading chapters.
 
-## Tech Stack
+Read `CONTEXT.md` before changing anything.
 
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS**
-- **Framer Motion** (available for enhanced animations)
-- **DM Sans** + **Cormorant Garamond** (Google Fonts)
+## Stack
 
-## Pages
+- **Next.js 14** (App Router), static export to `out/`
+- **TypeScript**, Tailwind 3.4, and the Keystone design system in `app/globals.css`
+- **Keystone engine** (`lib/keystone/engine.js`): dependency-free WebGL2 raymarcher, loaded after page load, with an SVG poster that is always present
+- **Native motion**: CSS, IntersectionObserver, one scroll loop and the View Transitions API (`components/motion/MotionRuntime.tsx`). No animation library is imported
+- **Fonts** via `next/font`: Space Grotesk, IBM Plex Sans, IBM Plex Mono, Fraunces
+- **Cloudflare Pages** hosting, with a Pages Function for the contact form
 
-| Route | Description |
+## Routes
+
+| Route | Composition |
 |-------|-------------|
-| `/` | Homepage — hero, overview, flagship, portfolio preview, philosophy, founder letter CTA |
-| `/portfolio` | Full portfolio of all 5 ventures + Urs79 |
-| `/about` | Mission, leadership, timeline, corporate structure |
-| `/investors` | Investor relations, market stats, thesis, governance |
-| `/vision` | Full founder letter by Jeff Honforloco |
-| `/careers` | Culture, values, open positions |
-| `/newsroom` | Announcements, product updates, press |
-| `/contact` | Contact form + email channels |
+| `/` | Keystone object hero (scroll dolly), thesis, ventures, ecosystem, vision, company |
+| `/products` | Product index over the Keystone aperture |
+| `/vytre`, `/maeyen` | Product chapters: problem, capabilities, roadmap |
+| `/portfolio` | Maturity ledger, ecosystem lattice, long-term concepts |
+| `/about` | Mission, leadership, timeline, structure, FAQ |
+| `/vision`, `/founder` | Meridian horizon chapters; the full founder letter |
+| `/investors` | Evidence-first investor relations |
+| `/careers`, `/newsroom`, `/contact` | Values reel, dated news, contact channels and form |
+| `/engineering`, `/research` | Spec sheet and research index |
+| `/legal`, `/privacy`, `/terms` | Legal documents with a sticky table of contents |
 
-## Getting Started
+## Develop
 
 ```bash
-# Install dependencies
 npm install
-
-# Start dev server
-npm run dev
+npm run dev          # http://localhost:3000
+npm run build        # static export to out/
+npm run preview      # Cloudflare Pages emulation of out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-## Build for Production
+Tests run from the repository root:
 
 ```bash
-npm run build
-npm start
+node --test tests/*.test.mjs
 ```
 
-## Adding Your Logo Images
+## Principles
 
-Place your logo files in `/public/`:
-- `/public/tarvico-logo.png` — horizontal wordmark
-- `/public/tarvico-icon.png` — golden T mark
-
-Then update `components/Nav.tsx` to use `<Image>` from `next/image`:
-
-```tsx
-import Image from 'next/image'
-// Replace the inline SVG with:
-<Image src="/tarvico-icon.png" width={28} height={28} alt="Tarvico" />
-```
-
-## Design System
-
-All design tokens live in `app/globals.css` as CSS variables:
-
-```css
---gold:        #C9A447   /* Primary accent — matches logo triangle */
---gold-light:  #D4B55A
---bg:          #070707   /* Near-black background */
---bg-raised:   #0C0C0B
---text:        #EDE9E0   /* Warm white */
---text-2:      #7A776F   /* Secondary text */
-```
-
-## Deploying
-
-### Vercel (recommended)
-```bash
-npx vercel
-```
-
-### Netlify
-```bash
-npm run build
-# Upload the .next folder or connect your repo
-```
-
-## Extending with Framer Motion
-
-For animated page transitions, install and wrap the layout:
-
-```tsx
-// app/layout.tsx
-import { AnimatePresence, motion } from 'framer-motion'
-
-// Wrap children in:
-<AnimatePresence mode="wait">
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -8 }}
-    transition={{ duration: 0.4 }}
-  >
-    {children}
-  </motion.div>
-</AnimatePresence>
-```
-
----
-
-**Tarvico Inc.** — Building the infrastructure layer for the AI era.
+- Content is in the HTML. Motion and WebGL only enhance it, and everything stays readable without JavaScript.
+- `prefers-reduced-motion` is honoured everywhere. The Keystone renders a single still frame.
+- Venture maturity comes only from `lib/businesses.ts`. Concepts stay labelled as concepts.
+- Deployment to production requires explicit authorization.

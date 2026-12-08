@@ -1,11 +1,12 @@
-'use client'
-
-import { companyFaq } from '@/lib/company-faq'
 import Link from 'next/link'
-import { CSSProperties } from 'react'
-import { PageHero, MaturityTag, Eyebrow, Button, FONT } from '@/components/ui'
-import { publicBusinesses } from '@/lib/businesses'
+import { companyFaq } from '@/lib/company-faq'
+import KeystoneStage from '@/components/keystone/KeystoneStage'
+import KeystoneMark from '@/components/keystone/KeystoneMark'
+import Masthead from '@/components/Masthead'
+import Quote from '@/components/Quote'
 import InceptionBadge from '@/components/InceptionBadge'
+import { ArrowLink, Button, Chapter, MaturityTag, Reveal } from '@/components/ui'
+import { publicBusinesses } from '@/lib/businesses'
 
 const timeline = [
   { year: '2025', title: 'Early Product Work', desc: 'Initial product development begins. SireIQ is built and becomes publicly available as an AI assistant, and SEOAgentPro enters active development.', accent: false },
@@ -28,140 +29,124 @@ const principles = [
   { t: 'Accessible innovation', d: 'The future belongs to builders of all backgrounds. We are proof that ambition and persistence can open doors that once felt impossible.' },
 ]
 
-const WRAP: CSSProperties = { maxWidth: 1640, margin: '0 auto', padding: '7rem max(1.5rem, 4vw)' }
-
+// About: the aperture. The camera holds at the mark's opening (pointer-led),
+// then the company is read as mission → leadership → timeline → structure.
 export default function AboutPage() {
   return (
     <>
-      <PageHero layout="profile"
-        title="About Tarvico"
-        subtitle="Tarvico Inc. is a privately held technology company incorporated in Delaware. It builds and operates AI and digital products."
-      />
+      <Masthead layout="left" height="tall" className="about-hero" eyebrow="Company"
+        visual={<KeystoneStage scene="object" scroll={0.4} frame={[0.85, -0.5, 1.5]} frameMobile={[0.2, 0.75, 1.1]} />}
+        title={['About', 'Tarvico']}
+        lede="Tarvico Inc. is a privately held technology company incorporated in Delaware. It builds and operates AI and digital products." />
 
-      {/* 01 · MISSION — mineral editorial band */}
-      <section className="keystone-paper company-mission">
-        <div className="mob-p" style={WRAP}>
-          <Eyebrow label="Mission & Philosophy" />
-          <blockquote style={{ fontFamily: FONT.serif, fontWeight: 500, fontSize: 'clamp(1.6rem, 3.4vw, 2.7rem)', lineHeight: 1.26, letterSpacing: '-0.015em', color: 'var(--paper-ink)', maxWidth: 940, marginBottom: '4rem', textWrap: 'balance' }}>
-            <span style={{ color: 'var(--paper-ink)', fontStyle: 'italic' }}>“</span>We exist to build companies and systems that give people and organizations more leverage over their work, creativity, and potential — at any scale, in any domain.<span style={{ color: 'var(--paper-ink)', fontStyle: 'italic' }}>”</span>
-          </blockquote>
-          <div className="mob-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4.5rem', alignItems: 'start' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
-              {mission.map((p, i) => (
-                <p key={i} style={{ fontSize: '1.02rem', color: 'var(--paper-muted)', lineHeight: 1.75, maxWidth: '56ch' }}>{p}</p>
-              ))}
+      <section className="k-read k-seam k-band" aria-labelledby="about-mission">
+        <div className="k-wrap">
+          <Chapter n="01" label="Mission & philosophy" />
+          <h2 id="about-mission" className="k-sr">Mission and philosophy</h2>
+          <Quote text="We exist to build companies and systems that give people and organizations more leverage over their work, creativity, and potential — at any scale, in any domain." />
+          <div className="about-mission">
+            <div className="k-body" data-reveal="">
+              {mission.map((p, i) => <p key={i}>{p}</p>)}
             </div>
-            <div>
+            <ol className="about-principles">
               {principles.map((p, i) => (
-                <div key={p.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '1.4rem', padding: '1.5rem 0', borderTop: '1px solid var(--paper-line)' }}>
-                  <span style={{ fontFamily: FONT.mono, fontSize: '0.7rem', letterSpacing: '0.1em', color: 'var(--paper-ink)', paddingTop: 4 }}>{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <div style={{ fontFamily: FONT.display, fontSize: '1.02rem', fontWeight: 700, color: 'var(--paper-ink)', letterSpacing: '-0.01em', marginBottom: '0.35rem' }}>{p.t}</div>
-                    <div style={{ fontSize: '0.88rem', color: 'var(--paper-muted)', lineHeight: 1.6 }}>{p.d}</div>
-                  </div>
-                </div>
+                <Reveal as="li" i={i} key={p.t}>
+                  <span className="k-index">{String(i + 1).padStart(2, '0')}</span>
+                  <div><h3 className="k-h3">{p.t}</h3><p>{p.d}</p></div>
+                </Reveal>
               ))}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* 02 · LEADERSHIP — graphite */}
-      <section style={{ background: 'var(--bg)', borderTop: '1px solid var(--border-w)' }}>
-        <div className="mob-p" style={WRAP}>
-          <Eyebrow label="Leadership" />
-          <div className="mob-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
-            <div style={{ border: '1px solid var(--border-w)', background: 'var(--bg-card)', borderTop: '2px solid var(--text)', borderRadius: 'var(--radius-lg)', padding: '2.5rem', boxShadow: 'var(--shadow-sm)' }}>
-              <div style={{ width: 60, height: 60, background: 'var(--accent-soft)', border: '1px solid var(--accent-line)', borderRadius: 'var(--radius)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT.display, fontSize: '1.4rem', fontWeight: 800, color: 'var(--text)', marginBottom: '1.5rem' }}>JH</div>
-              <div style={{ fontFamily: FONT.display, fontSize: '1.15rem', color: 'var(--text)', marginBottom: '0.35rem', fontWeight: 700, letterSpacing: '-0.02em' }}>Jeff Honforloco</div>
-              <div style={{ fontFamily: FONT.mono, fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text)', marginBottom: '1rem', fontWeight: 500 }}>Founder &amp; Chief Executive Officer</div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-2)', lineHeight: 1.7 }}>
+      <section className="k-stage k-band about-lead" aria-labelledby="about-leadership">
+        <div className="k-wrap about-lead-grid">
+          <div>
+            <Chapter n="02" label="Leadership" />
+            <h2 id="about-leadership" className="k-sr">Leadership</h2>
+            <article className="about-profile" data-reveal="">
+              <div className="about-monogram" aria-hidden="true"><KeystoneMark variant="outline" /><span>JH</span></div>
+              <h3 className="k-h2">Jeff Honforloco</h3>
+              <p className="k-mono k-gold">Founder &amp; Chief Executive Officer</p>
+              <p className="k-body">
                 Founder of Tarvico Inc. Began as a professional photographer, developed a passion for software, AI, and systems thinking. Self-taught builder who believes creative thinking and technological persistence can open any door. Leads vision, strategy, and product direction across the entire portfolio.
               </p>
-              <Link href="/founder" style={{ display: 'inline-block', marginTop: '1.5rem', fontFamily: FONT.mono, fontSize: '0.66rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text)', fontWeight: 500, textDecoration: 'none', borderBottom: '1px solid var(--accent-line)', paddingBottom: 4 }}>
-                Full founder profile →
-              </Link>
-            </div>
-            <blockquote style={{ fontFamily: FONT.serif, fontWeight: 500, fontSize: 'clamp(1.4rem, 2.6vw, 2.1rem)', lineHeight: 1.32, color: 'var(--text)', letterSpacing: '-0.015em' }}>
-              <span style={{ color: 'var(--text)', fontStyle: 'italic' }}>“</span>Creative thinking and technological persistence can open any door.<span style={{ color: 'var(--text)', fontStyle: 'italic' }}>”</span>
-            </blockquote>
+              <ArrowLink href="/founder">Full founder profile</ArrowLink>
+            </article>
           </div>
+          <Quote text="Creative thinking and technological persistence can open any door." />
         </div>
       </section>
 
-      {/* 03 · TIMELINE — mineral editorial band */}
-      <section className="keystone-paper">
-        <div className="mob-p" style={WRAP}>
-          <Eyebrow label="Company Timeline" />
-          <div style={{ borderTop: '1px solid var(--paper-line)' }}>
+      <section className="k-read k-band" aria-labelledby="about-timeline">
+        <div className="k-wrap">
+          <Chapter n="03" label="Company timeline" />
+          <h2 id="about-timeline" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Company timeline</h2>
+          <ol className="about-timeline">
             {timeline.map((item, i) => (
-              <div key={i} className="mob-stack" style={{ display: 'grid', gridTemplateColumns: '210px 1fr', gap: '2.5rem', padding: '2.25rem 0', borderBottom: '1px solid var(--paper-line)', alignItems: 'start' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                  <span style={{ fontFamily: FONT.display, fontSize: '1.4rem', fontWeight: 800, letterSpacing: '-0.02em', color: item.accent ? 'var(--paper-ink)' : 'var(--paper-muted)' }}>{item.year}</span>
-                  {item.accent && <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--paper-ink)' }} />}
-                </div>
-                <div>
-                  <div style={{ fontFamily: FONT.display, fontSize: '1.05rem', color: 'var(--paper-ink)', marginBottom: '0.5rem', fontWeight: 700, letterSpacing: '-0.01em' }}>{item.title}</div>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--paper-muted)', lineHeight: 1.65, maxWidth: '62ch' }}>{item.desc}</p>
-                </div>
-              </div>
+              <Reveal as="li" i={i} key={i} className={item.accent ? 'is-accent' : undefined}>
+                <span className="about-year">{item.year}</span>
+                <div><h3 className="k-h3">{item.title}</h3><p>{item.desc}</p></div>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section style={{ background: 'var(--bg)', borderTop: '1px solid var(--border-w)' }}>
-        <div className="mob-p" style={WRAP}>
-          <Eyebrow label="Innovation Ecosystem" />
-          <div className="company-ecosystem">
-            <div>
+      <section className="k-read k-seam k-band--tight" aria-labelledby="about-ecosystem">
+        <div className="k-wrap about-ecosystem">
+          <div>
+            <p className="k-eyebrow" data-reveal="">Innovation ecosystem</p>
+            <h2 id="about-ecosystem" className="k-h3" data-reveal="" style={{ marginTop: '1rem' }}>Member of NVIDIA Inception</h2>
+            <div className="k-body" data-reveal="" style={{ ['--i' as string]: 1, marginTop: '1.2rem' }}>
               <p>Tarvico Inc. is a member of NVIDIA Inception, a global program supporting technology startups as they develop and scale innovative solutions.</p>
               <p>This membership complements our long-term vision of building technologies across artificial intelligence, advanced computing, energy, and intelligent mobility.</p>
             </div>
-            <InceptionBadge />
           </div>
+          <InceptionBadge />
         </div>
       </section>
 
-      {/* 04 · BUSINESSES — graphite */}
-      <section style={{ background: 'var(--bg)', borderTop: '1px solid var(--border-w)' }}>
-        <div className="mob-p" style={WRAP}>
-          <Eyebrow label="Businesses We Build & Operate" />
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-2)', lineHeight: 1.75, maxWidth: 620, marginBottom: '2.5rem' }}>
+      <section className="k-stage k-band" aria-labelledby="about-businesses">
+        <div className="k-wrap">
+          <Chapter n="04" label="Businesses we build & operate" />
+          <h2 id="about-businesses" className="k-h2" data-reveal="">Businesses we build &amp; operate</h2>
+          <p className="k-body" data-reveal="" style={{ margin: '1.4rem 0 2.5rem' }}>
             Tarvico Inc. is the U.S. parent company, incorporated in Delaware. It builds and operates the products and businesses below — these are products and initiatives Tarvico develops, not separately incorporated public companies. Each carries an honest maturity label.
           </p>
-          <div style={{ border: '1px solid var(--border-w)', background: 'var(--bg-card)', overflow: 'hidden', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-            <div style={{ padding: '1.4rem 2rem', borderBottom: '1px solid var(--border-w)', background: 'var(--bg-raised)', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--text)' }} />
-              <span style={{ fontFamily: FONT.display, fontSize: '0.95rem', color: 'var(--text)', fontWeight: 700, letterSpacing: '-0.01em' }}>Tarvico Inc.</span>
-              <span style={{ fontFamily: FONT.mono, fontSize: '0.56rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-3)', marginLeft: 'auto' }}>U.S. Parent Company · Delaware</span>
+          <div className="about-tree" data-reveal="">
+            <div className="about-tree-root">
+              <span className="k-h3">Tarvico Inc.</span>
+              <span className="k-mono">U.S. Parent Company · Delaware</span>
             </div>
-            {publicBusinesses().map((b, i, arr) => (
-              <div key={b.name} style={{ padding: '1.3rem 2rem 1.3rem 3rem', borderBottom: i < arr.length - 1 ? '1px solid var(--border-w)' : 'none', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', transition: 'background 0.2s' }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-raised)' }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}>
-                <span style={{ fontFamily: FONT.mono, fontSize: '0.7rem', color: 'var(--text)' }}>{String(i + 1).padStart(2, '0')}</span>
-                {b.internal
-                  ? <Link href={b.internal} style={{ fontFamily: FONT.display, fontSize: '1rem', color: 'var(--text)', fontWeight: 700, textDecoration: 'none', letterSpacing: '-0.01em' }}>{b.name}</Link>
-                  : <span style={{ fontFamily: FONT.display, fontSize: '1rem', color: 'var(--text)', fontWeight: 700, letterSpacing: '-0.01em' }}>{b.name}</span>}
-                <span style={{ fontSize: '0.82rem', color: 'var(--text-3)' }}>— {b.tagline}</span>
-                <span style={{ marginLeft: 'auto' }}><MaturityTag tier={b.maturity} /></span>
-              </div>
-            ))}
+            <ol>
+              {publicBusinesses().map((b, i) => (
+                <li key={b.name}>
+                  <span className="k-index">{String(i + 1).padStart(2, '0')}</span>
+                  {b.internal ? <Link href={b.internal} className="about-tree-name">{b.name}</Link> : <span className="about-tree-name">{b.name}</span>}
+                  <span className="about-tree-tag">— {b.tagline}</span>
+                  <MaturityTag tier={b.maturity} />
+                </li>
+              ))}
+            </ol>
           </div>
-          <div style={{ marginTop: '3rem' }}>
-            <Button href="/portfolio" variant="secondary">All businesses →</Button>
-          </div>
+          <div className="k-actions" style={{ marginTop: '2.5rem' }}><Button href="/portfolio" magnetic>All businesses</Button></div>
         </div>
       </section>
-      <section className="keystone-shell keystone-band company-questions" aria-labelledby="company-questions">
-        <h2 className="corporate-section-title" id="company-questions">Common questions</h2>
-        {companyFaq.mainEntity.map(question => (
-          <details key={question.name}>
-            <summary>{question.name}</summary>
-            <p>{question.acceptedAnswer.text}</p>
-          </details>
-        ))}
+
+      <section className="k-read k-seam k-band" aria-labelledby="company-questions">
+        <div className="k-wrap about-faq">
+          <h2 className="k-h2" id="company-questions" data-reveal="">Common questions</h2>
+          <div>
+            {companyFaq.mainEntity.map(question => (
+              <details className="k-details" key={question.name}>
+                <summary>{question.name}</summary>
+                <p>{question.acceptedAnswer.text}</p>
+              </details>
+            ))}
+          </div>
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(companyFaq) }} />
       </section>
     </>
