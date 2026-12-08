@@ -773,6 +773,8 @@ html.js-motion .k-finale-horizon { stroke-dasharray: 1600; stroke-dashoffset: 16
 .contact-form { display: grid; gap: 1.6rem; }
 .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .contact-error { padding: .85rem 1rem; border: 1px solid var(--gold); color: var(--text); font-size: .9rem; }
+.contact-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-challenge { min-height: 65px; }
 .contact-submit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .4rem; }
 .contact-submit .k-mono { color: var(--text-3); }
 .contact-sent { display: grid; gap: 1rem; justify-items: start; padding: clamp(1rem, 3vw, 2rem) 0; }
