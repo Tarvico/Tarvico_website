@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next'
 
+// Next.js 15: metadata routes are generated at build time only with an explicit static setting (output: 'export').
+export const dynamic = 'force-static'
+
 const BASE = 'https://www.tarvico.com'
 
 type Route = {
