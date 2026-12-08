@@ -55,6 +55,9 @@ const fail = {
   invalid: (msg = GENERIC_INVALID) => reply({ error: msg }, 400),
   verify: () => reply({ error: 'We could not verify this submission. Please complete the check and try again.' }, 400),
   unavailable: () => reply({ error: 'The contact service is temporarily unavailable. Please use one of the direct contact options.' }, 503),
+  // 503, not 502: on the zone, Cloudflare replaces a 502 from the site with its own HTML error page,
+  // which hides this message from the form. `code` carries only the provider's HTTP status.
+  provider: code => reply({ error: 'Your message could not be sent. Please try again or use one of the direct contact options.', code }, 503),
 }
 
 function escapeHtml(str) {
@@ -278,15 +281,18 @@ export async function onRequestPost(context) {
       headers,
       body: JSON.stringify(resendPayload),
     })
-  } catch {
-    console.error('Contact email provider request failed.')
-    return reply({ error: 'Failed to reach email service. Please try again.' }, 502)
+  } catch (err) {
+    console.error('Contact email provider request failed.', err?.name || 'Error')
+    return fail.provider('provider_unreachable')
   }
 
-  const receipt = resendRes.ok ? await resendRes.json().catch(() => null) : null
+  const receipt = await resendRes.json().catch(() => null)
   if (!resendRes.ok || typeof receipt?.id !== 'string' || !receipt.id.trim()) {
-    console.error('Contact email provider did not confirm acceptance.', resendRes.status)
-    return reply({ error: 'Failed to send email. Please try again or contact us directly.' }, 502)
+    // Resend's error name is a fixed identifier such as "validation_error"; its message can echo
+    // submitted data, so only the status and the name are logged.
+    const name = typeof receipt?.name === 'string' && /^[a-z_]{1,64}$/.test(receipt.name) ? receipt.name : 'unknown'
+    console.error('Contact email provider did not confirm acceptance.', resendRes.status, name)
+    return fail.provider(`provider_${resendRes.status}`)
   }
 
   return reply({ success: true }, 200)

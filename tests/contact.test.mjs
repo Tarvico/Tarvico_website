@@ -146,14 +146,22 @@ test('valid submissions: Siteverify, then one provider call with an idempotency 
   ]) {
     fetch.mock.mockImplementation(async (endpoint, init) => (endpoint === SITEVERIFY ? siteverify(init.body) : providerResponse))
     const failure = await post(body, env)
-    assert.equal(failure.status, 502)
-    const message = (await failure.json()).error
-    assert.match(message, /Please try again/)
-    assert.doesNotMatch(message, /Sensitive/)
+    // Never 502: Cloudflare would replace the JSON with its own error page on the zone.
+    assert.equal(failure.status, 503)
+    const result = await failure.json()
+    assert.match(result.error, /Please try again/)
+    assert.equal(result.code, `provider_${providerResponse.status}`)
+    assert.doesNotMatch(JSON.stringify(result), /Sensitive/)
   }
+  // Resend's error name (a fixed identifier) is logged; its free-text message is not.
+  fetch.mock.mockImplementation(async (endpoint, init) => (endpoint === SITEVERIFY ? siteverify(init.body) : Response.json({ statusCode: 403, name: 'validation_error', message: 'Sensitive test@example.com' }, { status: 403 })))
+  assert.deepEqual(await (await post(body, env)).json(), { error: 'Your message could not be sent. Please try again or use one of the direct contact options.', code: 'provider_403' })
+  assert.deepEqual(logs.mock.calls.at(-1).arguments.slice(1), [403, 'validation_error'])
   fetch.mock.mockImplementation(async (endpoint, init) => { if (endpoint === SITEVERIFY) return siteverify(init.body); throw new Error('Sensitive exception') })
-  assert.equal((await post(body, env)).status, 502)
-  assert.equal(logs.mock.callCount(), 4)
+  const unreachable = await post(body, env)
+  assert.equal(unreachable.status, 503)
+  assert.equal((await unreachable.json()).code, 'provider_unreachable')
+  assert.equal(logs.mock.callCount(), 5)
   assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(call => call.arguments)), /Sensitive|test@example\.com|local-test-only|DUMMY/)
 })
 
