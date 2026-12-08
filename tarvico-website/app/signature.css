@@ -212,8 +212,9 @@ html.js-motion [data-reveal] .k-maturity { transition: font-stretch 1.3s var(--e
    by the same amount on phones so the copy stays clear of the Keystone. */
 @media (max-width: 767px) { .home-hero.k-hero--tall { min-height: max(100svh, 940px); } }
 @media (max-width: 359px) { .home-hero.k-hero--tall { min-height: max(100svh, 990px); } }
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   .home-register { grid-template-columns: repeat(3, minmax(0, auto)); }
+  .home-register dt { white-space: nowrap; }
   .home-register > div { padding-right: .55rem; }
   .home-register > div + div { padding-left: .55rem; }
   .home-register dt { font-size: .84rem; }
