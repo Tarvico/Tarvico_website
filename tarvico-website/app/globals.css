@@ -639,12 +639,9 @@ html.js-motion .k-finale-horizon { stroke-dasharray: 1600; stroke-dashoffset: 16
 /* investors */
 .inv-hero { background: #070707; }
 .inv-hero .k-hero-inner { align-items: center; }
-.inv-still { margin: 0; position: relative; }
-.inv-still { width: min(100%, 520px); justify-self: end; aspect-ratio: 100 / 86.6; }
-.inv-still picture { position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.inv-still img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
-.inv-still-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.inv-still-edge path { fill: none; stroke: var(--gold); stroke-opacity: .55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* The full mark in a contained frame: the engine paints its own stage, so the
+   frame's edges are feathered into the hero instead of showing a box. */
+.inv-keystone { position: relative; width: min(100%, 600px); aspect-ratio: 23 / 20; justify-self: end; margin-inline-end: -3%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 18%, #000 80%, transparent 97%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 18%, #000 80%, transparent 97%); mask-composite: intersect; }
 .inv-head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .inv-head .k-chapter { margin-bottom: 0; }
 .inv-evidence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--text); }
@@ -1044,7 +1041,13 @@ html.js-motion .k-finale-horizon { stroke-dasharray: 1600; stroke-dashoffset: 16
 .k-next-link:hover .k-next-tri, .k-next-link:focus-visible .k-next-tri { fill: var(--gold); stroke: var(--gold); }
 .k-next-link:hover .k-next-chev, .k-next-link:focus-visible .k-next-chev { stroke: #0a0a0a; transform: translateX(3px); }
 @media (max-width: 767px) { .k-next-link { grid-template-columns: 1fr auto; } .k-next-index { grid-column: 1 / -1; padding: 0; } }
-@media (max-width: 767px) { .inv-still { width: 72%; justify-self: center; } }
+/* Vector poster (first paint, and the fallback when WebGL is declined) in the
+   mark's own bone and gold, so the still reads as the logo, not a shadow of it. */
+.inv-keystone .k-poster stop:nth-child(1) { stop-color: #d9d3c7; }
+.inv-keystone .k-poster stop:nth-child(2) { stop-color: #a49e92; }
+.inv-keystone .k-poster stop:nth-child(3) { stop-color: #5d5850; }
+.inv-keystone .k-poster path + path { fill: #c9a447; }
+@media (max-width: 900px) { .inv-keystone { width: min(100%, 480px); justify-self: center; margin-inline-end: 0; } }
 
 /* Editorial serif: below-the-fold quotes and pull lines switch to Fraunces once
    the page has loaded; routes whose hero is set in Fraunces preload it and use it at once. */

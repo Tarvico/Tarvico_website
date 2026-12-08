@@ -23,9 +23,13 @@ type Props = {
   scrollLinked?: boolean
   /** rendered still used when WebGL is declined */
   still?: string
+  /** render quality; defaults to the engine's choice (lower on touch devices).
+   *  A small contained stage can afford 'high': the engine still steps its
+   *  resolution down if frames run long. */
+  tier?: 'low' | 'mid' | 'high'
 }
 
-export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], frameMobile, scroll = 0, scrollLinked, still }: Props) {
+export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], frameMobile, scroll = 0, scrollLinked, still, tier }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [fallback, setFallback] = useState(false)
@@ -53,7 +57,7 @@ export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], fra
       try {
         const { createKeystone } = await import('@/lib/keystone/engine.js')
         if (dead) return
-        engine = createKeystone(cv, { scene, frame: pick(), scroll, onReady: () => { el.dataset.ready = '' } })
+        engine = createKeystone(cv, { scene, frame: pick(), scroll, tier, onReady: () => { el.dataset.ready = '' } })
         if (!engine) return decline()
         if (scrollLinked) { addEventListener('scroll', onScroll, { passive: true }); onScroll() }
         mobile.addEventListener('change', onMedia)
@@ -69,7 +73,7 @@ export default function KeystoneStage({ scene = 'object', frame = [0, 0, 1], fra
       engine?.destroy()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, frame.join(), frameMobile?.join(), scroll, scrollLinked, still])
+  }, [scene, frame.join(), frameMobile?.join(), scroll, scrollLinked, still, tier])
 
   const [x, y, z] = frame
   const [mx, my, mz] = frameMobile ?? frame

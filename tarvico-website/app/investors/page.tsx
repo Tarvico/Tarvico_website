@@ -1,3 +1,4 @@
+import KeystoneStage from '@/components/keystone/KeystoneStage'
 import Masthead from '@/components/Masthead'
 import Quote from '@/components/Quote'
 import { Button, Chapter, Reveal } from '@/components/ui'
@@ -34,8 +35,10 @@ const governance = [
   { label: 'Long-Term Ownership', desc: 'Built to hold, not to sell. Our products are designed to compound over decades.' },
 ]
 
-// Investors: clarity first. A still Keystone (no live rendering), then the
-// reading environment carries the evidence with restrained motion.
+// Investors: clarity first. The whole Keystone, rendered by the same engine as
+// the homepage but held in a contained frame beside the copy (vector poster
+// until the first frame, a still frame under reduced motion), then the reading
+// environment carries the evidence with restrained motion.
 export default function InvestorsPage() {
   return (
     <>
@@ -43,15 +46,7 @@ export default function InvestorsPage() {
         title={['Investor', 'relations']}
         lede="Company information, operating progress and investor contact for privately held Tarvico Inc."
         actions={<Button href="mailto:info@tarvico.com" variant="primary" magnetic>info@tarvico.com</Button>}
-        aside={
-          <figure className="inv-still">
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/keystone/renders/keystone-fragment-800.webp" />
-              <img src="/keystone/renders/keystone-fragment-1600.webp" width={1600} height={900} alt="" decoding="async" />
-            </picture>
-            <svg className="inv-still-edge" viewBox="0 0 100 86.6" preserveAspectRatio="none" aria-hidden="true"><path d="M50 .5 99.5 86.1H.5Z" /></svg>
-          </figure>
-        } />
+        aside={<div className="inv-keystone"><KeystoneStage scene="object" frame={[0, -0.02, 0.74]} tier="high" /></div>} />
 
       <section className="k-read k-band" aria-labelledby="inv-progress">
         <div className="k-wrap">
