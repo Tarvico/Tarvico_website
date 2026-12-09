@@ -40,7 +40,7 @@ export default function MaeyenPage() {
             <Illuminate className="maeyen-lead" text="Across much of Africa, the single biggest barrier to online commerce is not payments or logistics — it is trust." />
             <div className="k-body" data-reveal="" style={{ marginTop: '2.2rem', fontSize: '1.08rem' }}>
               <p>Buyers hesitate to pay people they cannot verify, and sellers cannot prove they are legitimate. Every transaction carries the risk that the other side will not hold up their end.</p>
-              <p>That missing trust suppresses enormous economic activity. Markets exist, demand exists — but the confidence to transact with strangers online does not.</p>
+              <p>Without that trust, many online sales do not happen, even where demand exists.</p>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function MaeyenPage() {
         <div className="k-wrap">
           <Chapter n="03" label="The vision" />
           <h2 id="maeyen-vision" className="k-sr">The vision</h2>
-          <Quote center text="When trust is built into commerce, entire economies open up. Maeyen exists to make verified, protected trade the default across Africa — starting with a single market and the people ready to build on it." />
+          <Quote center text="Maeyen’s aim is verified, protected trade as the default for online commerce in Africa, starting in Nigeria." />
         </div>
       </section>
 

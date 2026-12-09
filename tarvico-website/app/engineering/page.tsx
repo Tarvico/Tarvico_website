@@ -6,7 +6,7 @@ const topics = [
   { t: 'Artificial Intelligence', d: 'Applied AI, model behavior, evaluation, and the systems that put intelligence into production.' },
   { t: 'Agent Systems', d: 'Orchestration, coordination, tool use, and the architecture of reliable multi-agent workflows.' },
   { t: 'Infrastructure', d: 'The platforms, pipelines, and primitives that AI-native software is built on.' },
-  { t: 'Cloud & Architecture', d: 'System design decisions, trade-offs, and the shape of software built to scale.' },
+  { t: 'Cloud & Architecture', d: 'System design decisions and their trade-offs.' },
   { t: 'Security', d: 'Threat modeling, safe defaults, and building trust into systems from the ground up.' },
   { t: 'Scaling & Backend', d: 'Performance, reliability, and the engineering behind systems that grow.' },
 ]

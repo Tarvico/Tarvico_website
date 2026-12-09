@@ -9,24 +9,24 @@ import { ArrowLink, Button, Chapter, MaturityTag, Reveal } from '@/components/ui
 import { publicBusinesses } from '@/lib/businesses'
 
 const timeline = [
-  { year: '2025', title: 'Early Product Work', desc: 'Initial product development begins. SireIQ is built and becomes publicly available as an AI assistant, and SEOAgentPro enters active development.', accent: false },
-  { year: '2026', title: 'Tarvico Inc. Founded', desc: 'Tarvico Inc. is established as a privately held U.S. technology company, incorporated in Delaware. Its initial products are defined, and development of the flagship product begins in earnest.', accent: true },
-  { year: '2026', title: 'Vytre AWOS Enters Public Beta', desc: 'The flagship AI Workforce Operating System reaches public beta. Architecture design, core agent orchestration engine, and enterprise integration framework are underway.', accent: true },
+  { year: '2025', title: 'Early product work', desc: 'Initial product development begins. SireIQ is built and becomes publicly available as an AI assistant, and SEOAgentPro enters active development.', accent: false },
+  { year: '2026', title: 'Tarvico Inc. founded', desc: 'Tarvico Inc. is established as a privately held U.S. technology company, incorporated in Delaware. Its initial products are defined, and development of the flagship product begins in earnest.', accent: true },
+  { year: '2026', title: 'Vytre AWOS enters public beta', desc: 'The flagship AI Workforce Operating System reaches public beta. Architecture design, core agent orchestration engine, and enterprise integration framework are underway.', accent: true },
   { year: 'November 2026', title: 'Accepted into NVIDIA Inception', desc: 'Tarvico Inc. is accepted into NVIDIA Inception, a global program supporting technology startups.', accent: true },
-  { year: '2026+', title: 'Launch · Growth Phase', desc: 'Vytre AWOS targets broader enterprise availability. Products across the portfolio advance from early development toward market entry and scale.', accent: false },
+  { year: '2026+', title: 'Launch and growth', desc: 'Vytre AWOS targets broader enterprise availability. Products across the portfolio advance from early development toward market entry and scale.', accent: false },
 ]
 
 const mission = [
-  'Tarvico was founded on a simple thesis: the next wave of transformative companies will be built by small, focused teams who combine creativity with technological leverage to accomplish what once required enormous organizations.',
-  'We build products and platforms where intelligence is the fundamental operating layer — not a feature bolted on, but the architecture underneath. Every workflow, every product decision, every company we launch is designed around this principle.',
-  'Our ambition is to become a diversified, enduring technology company that develops products, platforms, and tools that people and businesses genuinely rely on — built for the long term, designed with care, operated with discipline.',
+  'Tarvico’s founding thesis: small, focused teams with the right tools can now build what once took large organizations.',
+  'Products are designed with AI in the architecture from the start. Workflows, product decisions and new launches all begin from that assumption.',
+  'The aim is a diversified technology company whose products people and businesses rely on every day, held for the long term and run with discipline.',
 ]
 
 const principles = [
-  { t: 'Visionary but disciplined', d: 'We think decades ahead but execute with quarterly precision. Vision without discipline is speculation.' },
-  { t: 'Human-centered technology', d: 'Technology should genuinely improve how people work and live — not merely impress them. Every product is evaluated on real human value.' },
-  { t: 'Creativity meets systems thinking', d: 'Our founder comes from a creative background. We believe the best technology products combine aesthetic intelligence with systems rigor.' },
-  { t: 'Accessible innovation', d: 'The future belongs to builders of all backgrounds. We are proof that ambition and persistence can open doors that once felt impossible.' },
+  { t: 'Long plans, short cycles', d: 'Plans cover decades. Work ships in short, regular cycles.' },
+  { t: 'Useful before impressive', d: 'A product earns its place by improving how someone works or lives. Each one is held to that test.' },
+  { t: 'Design and systems', d: 'Our founder began as a photographer. Products are judged on how they look and feel and on how they are built.' },
+  { t: 'Open to every background', d: 'Tarvico was started without a traditional technical background.' },
 ]
 
 // About: the aperture. The camera holds at the mark's opening (pointer-led),
@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="k-wrap">
           <Chapter n="01" label="Mission & philosophy" />
           <h2 id="about-mission" className="k-sr">Mission and philosophy</h2>
-          <Quote text="We exist to build companies and systems that give people and organizations more leverage over their work, creativity, and potential — at any scale, in any domain." />
+          <Quote text="We build products that give people and organizations more control over their work and their time." />
           <div className="about-mission">
             <div className="k-body" data-reveal="">
               {mission.map((p, i) => <p key={i}>{p}</p>)}
@@ -101,7 +101,7 @@ export default function AboutPage() {
             <h2 id="about-ecosystem" className="k-h3" data-reveal="" style={{ marginTop: '1rem' }}>Member of NVIDIA Inception</h2>
             <div className="k-body" data-reveal="" style={{ ['--i' as string]: 1, marginTop: '1.2rem' }}>
               <p>Tarvico Inc. is a member of NVIDIA Inception, a global program supporting technology startups as they develop and scale innovative solutions.</p>
-              <p>This membership complements our long-term vision of building technologies across artificial intelligence, advanced computing, energy, and intelligent mobility.</p>
+              <p>Tarvico’s current work is in AI products. Its long-term interests include advanced computing, energy and intelligent mobility.</p>
             </div>
           </div>
           <InceptionBadge />

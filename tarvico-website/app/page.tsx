@@ -46,8 +46,8 @@ export default function HomePage() {
               Tarvico Inc. is a U.S.-incorporated technology company that builds and operates AI and digital products.
             </p>
             <div className="k-actions k-fade-in" style={{ ['--i' as string]: 3 }}>
-              <Button href="#products" variant="primary" magnetic>Explore our products</Button>
-              <Button href="/vision" magnetic>Our long-term vision</Button>
+              <Button href="#products" variant="primary" magnetic>View products</Button>
+              <Button href="/vision" magnetic>Read the long-term plan</Button>
             </div>
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function HomePage() {
       <section id="products" className="k-stage k-band home-ventures" aria-labelledby="products-title">
         <div className="k-wrap">
           <Chapter n="02" label="Flagship ventures" />
-          <Lines as="h2" id="products-title" className="k-h1 home-section-title" lines={['Our products,', 'in public.']} reveal />
+          <Lines as="h2" id="products-title" className="k-h1 home-section-title" lines={['Publicly', 'available today']} reveal />
           <Venture id="sireiq" index="2.1" kicker="Artificial intelligence" name="SireIQ" tier="operational"
             actions={<ArrowLink href="https://sireiq.com">Visit SireIQ</ArrowLink>}
             visual={
@@ -104,7 +104,7 @@ export default function HomePage() {
       <section id="portfolio" className="k-stage k-band home-eco" aria-labelledby="eco-title">
         <div className="home-eco-bg" aria-hidden="true" />
         <div className="k-wrap">
-          <Chapter n="03" label="The ecosystem" />
+          <Chapter n="03" label="Company structure" />
           <SectionHead id="eco-title" title="One parent company. Every venture at its true stage.">
             <p>Our product brands operate within Tarvico Inc. unless otherwise disclosed. Each venture is presented at its current stage of development, from operating products and public beta to emerging technologies and long-term concepts.</p>
             <div style={{ marginTop: '1.6rem' }}><MaturityLegend /></div>
@@ -118,7 +118,7 @@ export default function HomePage() {
         <div className="k-wrap home-vision-head">
           <Chapter n="04" label="Long-term vision" />
           <Lines as="h2" id="vision-title" className="k-h1" lines={['Our long-term', <em key="v" className="k-serif">vision</em>]} reveal />
-          <p className="k-lede" data-reveal="">Tarvico is exploring the future of AI infrastructure, energy and intelligent mobility.</p>
+          <p className="k-lede" data-reveal="">Long-term interests: AI infrastructure, energy and intelligent mobility.</p>
         </div>
         <article className="home-campus" aria-labelledby="campus-title">
           <div className="home-campus-media" data-dolly="">
@@ -169,7 +169,7 @@ export default function HomePage() {
       <section id="ecosystem" className="k-read k-band home-inception" aria-labelledby="inception-title">
         <div className="k-wrap home-inception-grid">
           <div className="home-inception-copy">
-            <Chapter n="06" label="Ecosystem membership" />
+            <Chapter n="06" label="Programs" />
             <h2 id="inception-title" className="k-h2" data-reveal="">Part of the NVIDIA Inception program.</h2>
             <p className="k-lede" data-reveal="" style={{ ['--i' as string]: 1 }}>Tarvico Inc. is a member of NVIDIA Inception, a global program supporting technology startups through technical resources, industry expertise, and ecosystem opportunities.</p>
             <div data-reveal="" style={{ ['--i' as string]: 2 }}>

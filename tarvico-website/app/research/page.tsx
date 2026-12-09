@@ -3,7 +3,7 @@ import Masthead from '@/components/Masthead'
 import { Button, Chapter, Reveal } from '@/components/ui'
 
 const areas = [
-  { t: 'AI Research', d: 'Applied work on intelligence in production — how AI systems behave, coordinate, and create leverage inside real organizations.' },
+  { t: 'AI Research', d: 'How AI systems behave and coordinate inside real organizations once they are in production.' },
   { t: 'Commerce Research', d: 'Trust, verification, and the mechanics of commerce in emerging markets — the questions behind infrastructure like Maeyen.' },
   { t: 'White Papers', d: 'Longer-form technical documents on the systems, standards, and ideas Tarvico is building around.' },
   { t: 'Technical Documents', d: 'Reference material and analysis intended to be durable and citable over time.' },

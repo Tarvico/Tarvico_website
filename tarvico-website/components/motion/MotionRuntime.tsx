@@ -89,7 +89,7 @@ export default function MotionRuntime() {
     }
   }, [pathname])
 
-  // editorial serif: switch below-the-fold Fraunces on once the page has loaded,
+  // editorial serif: switch below-the-fold Newsreader on once the page has loaded,
   // so its download never competes with first paint (see --font-serif-live)
   useEffect(() => {
     const root = document.documentElement

@@ -10,7 +10,7 @@ Read `CONTEXT.md` before changing anything.
 - **TypeScript**, Tailwind 3.4, and the Keystone design system in `app/globals.css`
 - **Keystone engine** (`lib/keystone/engine.js`): dependency-free WebGL2 raymarcher, loaded after page load, with an SVG poster that is always present
 - **Native motion**: CSS, IntersectionObserver, one scroll loop and the View Transitions API (`components/motion/MotionRuntime.tsx`). No animation library is imported
-- **Fonts** via `next/font`: Space Grotesk, IBM Plex Sans, IBM Plex Mono, Fraunces
+- **Fonts** via `next/font`: Big Shoulders, Schibsted Grotesk, Anybody, Newsreader (TARVICO Signature, all SIL OFL 1.1)
 - **Cloudflare Pages** hosting, with a Pages Function for the contact form
 
 ## Routes

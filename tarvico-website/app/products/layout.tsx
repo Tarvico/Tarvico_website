@@ -58,7 +58,7 @@ const collectionSchema = {
           name: 'Vytre AWOS',
           applicationCategory: 'BusinessApplication',
           url: 'https://www.tarvico.com/vytre',
-          description: 'An AI Workforce Operating System — the enterprise control plane to deploy, coordinate, and govern AI workers at scale.',
+          description: 'An AI Workforce Operating System: the enterprise control plane to deploy, coordinate and govern AI workers.',
         },
       },
       {

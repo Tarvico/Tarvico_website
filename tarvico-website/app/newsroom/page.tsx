@@ -46,7 +46,7 @@ const news = [
   {
     category: 'Founder · Letter',
     title: 'Founder Letter: Building for the Next Era',
-    excerpt: 'Tarvico Founder & CEO Jeff Honforloco publishes the inaugural founder letter — outlining the vision, philosophy, and long-term ambitions behind Tarvico Inc.',
+    excerpt: 'Jeff Honforloco, Founder & CEO, publishes Tarvico’s first founder letter: where the company came from and what it plans to build.',
     date: 'Q4 2025',
     readTime: '8 min read',
     href: '/vision',

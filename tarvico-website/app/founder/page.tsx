@@ -6,19 +6,19 @@ import { Button, Chapter, Reveal } from '@/components/ui'
 const principles = [
   {
     t: 'Long-term conviction',
-    d: 'Tarvico is built to compound over decades, not quarters. The companies worth building are the ones still creating value long after the initial excitement has passed.',
+    d: 'Tarvico is planned over decades. A product is worth building if it is still useful long after launch.',
   },
   {
     t: 'Human-centered technology',
-    d: 'Technology should genuinely improve how people work, create, and live — not merely impress them. Every product is measured by the real leverage it gives people over their time and potential.',
+    d: 'Technology should improve how people work, create and live. Each product is measured by the time and control it gives back.',
   },
   {
     t: 'Creativity meets systems',
-    d: 'A background in visual storytelling shapes how Tarvico builds: the best technology pairs aesthetic intelligence and attention to detail with the rigor of systems thinking.',
+    d: 'A background in photography shapes how Tarvico builds: attention to detail on the surface, rigor in the system underneath.',
   },
   {
-    t: 'Accessible ambition',
-    d: 'Ambitious ideas should not be limited by background, geography, or a conventional path. What matters is vision, persistence, and the willingness to keep building when the outcome is uncertain.',
+    t: 'Open to every path',
+    d: 'Background, geography and a conventional route should not decide who builds. Persistence should, and the willingness to keep going when the outcome is uncertain.',
   },
 ]
 
@@ -37,8 +37,8 @@ const story = [
 
 const why = [
   'Tarvico was created from a simple belief: the next generation of great companies will not just build software — they will build systems that improve how people operate, create, communicate, and solve problems in everyday life.',
-  'Rather than a single product, Tarvico is structured to build and operate enduring, AI-native products over the long term. Its flagship product, Vytre AWOS, is an AI Workforce Operating System for the enterprise; Maeyen is building commerce trust infrastructure. Future products will grow within the same ecosystem.',
-  'The work ahead will take years, with challenges, experimentation, and growth along the way. It is being built with the conviction that the technology created today can shape how people and businesses operate for decades to come.',
+  'Tarvico is set up to build and operate several AI products over the long term. Its flagship, Vytre AWOS, is an AI Workforce Operating System for the enterprise; Maeyen is building commerce trust infrastructure. Future products will be built within the same company.',
+  'The work will take years, with setbacks and experiments along the way. The aim is technology that people and businesses still rely on decades from now.',
 ]
 
 // Founder (Meridian profile): the horizon held low and to the right, the name

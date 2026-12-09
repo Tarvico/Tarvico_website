@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   TARVICO Signature · typography only: fonts, weights, case and tracking.
+   Layout, structure and motion are production's and are not changed here.
+   Loaded after globals.css. Four roles (see the tokens in globals.css):
+
+     architecture  Big Shoulders      capitals for titles, venture names and
+                                      numerals of scale; never for reading
+     statement     Schibsted Grotesk  reading text, h2/h3, navigation, buttons
+     editorial     Newsreader         long-form, quotations, the founder's voice
+     register      Anybody            metadata, maturity, dates, indices; set
+                                      in sentence case, width carries meaning
+
+   One rule holds the system together: capitals belong to architecture only.
+   Every label is in sentence case; tracking is never used to shout.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --t-display: clamp(3.6rem, 11.2vw, 10.6rem);
+  --t-h1: clamp(3rem, 8.6vw, 7.6rem);
+  /* register widths (Anybody wdth): the label set, the index set, the figure set */
+  --w-label: 87.5%;
+  --w-index: 75%;
+  --w-figure: 68%;
+}
+
+/* ── architecture ────────────────────────────────────────────────────────── */
+.k-display, .k-h1, .k-finale-title, .k-venture-name, .pf-name h3, .k-next-title, .careers-reel, .site-nav-mobile a {
+  font-family: var(--font-arch); text-transform: uppercase; font-optical-sizing: auto;
+}
+.k-finale-title { font-weight: 780; font-size: clamp(3rem, 8.6vw, 8.8rem); line-height: .86; letter-spacing: .004em; }
+.k-venture-name { font-weight: 780; font-size: clamp(3.4rem, 8.8vw, 9.6rem); line-height: .84; letter-spacing: .004em; }
+.pf-name h3 { font-weight: 760; font-size: clamp(2.5rem, 5.4vw, 5.6rem); line-height: .86; letter-spacing: .008em; }
+.k-next-title { font-weight: 760; font-size: clamp(2.4rem, 6.4vw, 6.2rem); line-height: .88; letter-spacing: .008em; }
+.careers-reel { font-weight: 700; letter-spacing: .01em; }
+.site-nav-mobile a { font-weight: 740; font-size: clamp(2.4rem, 11vw, 3.8rem); line-height: .95; letter-spacing: .01em; }
+/* the masthead and display lines: a little air between condensed capitals */
+.k-masthead-title.k-h1 { letter-spacing: .006em; }
+
+/* numerals of scale: architecture at its lightest, lining and tabular */
+.maeyen-step-n, .careers-value-n, .res-n {
+  font-family: var(--font-arch); font-weight: 300; letter-spacing: 0; font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── statement ───────────────────────────────────────────────────────────── */
+.k-h2 { text-wrap: balance; }
+.k-h3, h3, h4 { letter-spacing: -.008em; }
+.site-nav-desktop a { font-weight: 520; }
+.vytre-problem-lead, .maeyen-lead { font-weight: 500; letter-spacing: -.018em; line-height: 1.18; }
+
+/* ── register ────────────────────────────────────────────────────────────── */
+.k-mono, .k-eyebrow, .k-maturity, .k-index, .k-dl dt, .k-quote-cite, .k-figure figcaption, .k-field label,
+.k-footer-grid h2, .founder-facts dt, .legal-item h3, .home-annotations {
+  font-family: var(--font-mono); font-stretch: var(--w-label); font-variant-numeric: tabular-nums lining-nums;
+  text-transform: none;
+}
+.k-index { font-stretch: var(--w-index); font-weight: 600; letter-spacing: .02em; }
+.home-hero .k-eyebrow { letter-spacing: .005em; }
+
+/* Maturity: the width of the label follows the stage, the venture name never
+   does. Operating products set widest, long-term concepts narrowest, so a row
+   of tags reads as a scale without making any one venture louder. */
+.k-maturity[data-stage="operational"] { font-stretch: 108%; }
+.k-maturity[data-stage="public-beta"] { font-stretch: 98%; }
+.k-maturity[data-stage="in-development"] { font-stretch: 88%; }
+.k-maturity[data-stage="long-term"] { font-stretch: 78%; }
+
+/* register figures: dates, years and ordered numbers set narrow and firm */
+.about-year { font: 640 clamp(1.7rem, 2.8vw, 2.6rem)/1 var(--font-mono); font-stretch: var(--w-figure); letter-spacing: .01em; font-variant-numeric: tabular-nums lining-nums; }
+.inv-priority-n { font: 560 1.5rem/1 var(--font-mono); font-stretch: var(--w-figure); letter-spacing: .01em; color: var(--gold-ink); font-variant-numeric: tabular-nums lining-nums; }
+
+/* ── editorial ───────────────────────────────────────────────────────────── */
+.k-serif { font-optical-sizing: auto; }
+.k-quote { font-weight: 340; font-style: italic; letter-spacing: -.01em; line-height: 1.2; font-optical-sizing: auto; }
+.k-quote-mark { font-weight: 300; }
+.home-thesis-text { font-family: var(--font-serif); font-weight: 360; letter-spacing: -.014em; font-optical-sizing: auto; }
+
+/* long-form: the letter and the founder's story are read in Newsreader */
+.vision-letter-body { font-family: var(--font-serif); letter-spacing: -.003em; font-optical-sizing: auto; }
+.vision-letter-lead { font-weight: 400; letter-spacing: -.01em; }
+.vision-letter-pull { font-weight: 380; letter-spacing: -.008em; }
+.founder-story-text { font-family: var(--font-serif); letter-spacing: -.003em; font-optical-sizing: auto; }
+.founder-story-text p:first-child { font-weight: 400; letter-spacing: -.01em; }
+/* hanging punctuation where supported; elsewhere the quote mark sits outside */
+.k-quote, .vision-letter-body, .founder-story-text { hanging-punctuation: first last; }
+
+
+/* ── light theme: gold numerals use the ink tone ───────────────────────── */
+[data-theme="light"] .inv-priority-n { color: var(--gold-ink); }
+
+/* Newsreader's ascenders and italic swashes rise above a tight line box: the
+   rise mask gets head-room on serif titles so nothing is cut at rest */
+:is(.vision-hero, .founder-hero, .news-plate) .k-lines .k-line,
+:is(.k-display, .k-h1) .k-line:has(em) { padding-top: .16em; margin-top: -.16em; padding-bottom: .14em; margin-bottom: -.14em; }
+

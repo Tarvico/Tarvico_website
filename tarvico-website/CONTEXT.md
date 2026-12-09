@@ -26,7 +26,7 @@ Tarvico is a private AI holding company that builds and incubates AI-native comp
 | Styling | Keystone design system in `app/globals.css` (tokens + `k-*` classes); Tailwind 3.4 utilities available |
 | Motion | Native: CSS transitions, IntersectionObserver, one rAF scroll loop, View Transitions API. No animation library (framer-motion was removed after the motion system was complete) |
 | 3D / signature | `lib/keystone/engine.js`: dependency-free WebGL2 SDF raymarcher, lazy-loaded after `load` + idle |
-| Fonts (next/font, local files, all SIL OFL) | Space Grotesk (display), IBM Plex Sans 400/600 (body) and IBM Plex Mono 500 (eyebrows) are preloaded on every page. Fraunces (editorial serif) is preloaded only on `/vision`, `/newsroom` (italic) and `/founder` (both faces, see `lib/fonts*.ts`); elsewhere it switches on after load (`html.fonts-late`) |
+| Fonts (next/font, local variable files, all SIL OFL) | TARVICO Signature, four roles: Big Shoulders (architecture: display titles and venture names, capitals), Schibsted Grotesk (statement: body and headings), Anybody (register: labels, maturity, figures, width axis) are preloaded on every page. Newsreader (editorial serif) is preloaded only on `/vision`, `/newsroom` (italic) and `/founder` (both faces, see `lib/fonts*.ts`); elsewhere it switches on after load (`html.fonts-late`). Roles, scale and motion live in `app/signature.css` |
 | Backend | Cloudflare Pages Function `functions/api/contact.js` (contact form via Resend) |
 | Cloud / Deployment | Cloudflare Pages (`wrangler.toml` at repo root, output `tarvico-website/out`) |
 | Tests | `node --test tests/*.test.mjs` from the repo root |
@@ -138,7 +138,9 @@ ANTHROPIC_API_KEY
 - Hide essential content behind JavaScript or make it depend on WebGL
 - Import an animation library without measured need
 - Introduce colors, easings or durations outside the tokens
-- Add fonts beyond Space Grotesk, IBM Plex Sans/Mono and Fraunces, or set new text in a face that is not preloaded above the fold (a font discovered only through CSS delays first paint)
+- Add fonts beyond Big Shoulders, Schibsted Grotesk, Anybody and Newsreader, or set new text in a face that is not preloaded above the fold (a font discovered only through CSS delays first paint)
+- Set anything but architectural titles and names in capitals, or track labels out in uppercase: labels are sentence case in the register face
+- Vary a venture name's size or weight by its maturity; the stage label's width carries the stage
 - Invent achievements, metrics, partnerships, financials or maturity
 - Use `position: fixed` except for the header, mobile menu and skip link
 - Put `content-visibility` on a `display: contents` element (the font wrappers in the `vision`, `founder` and `newsroom` layouts). Chrome then paints nothing inside it after a client-side navigation. The render-budget rule in `globals.css` targets `section`/`article` only
@@ -148,7 +150,7 @@ ANTHROPIC_API_KEY
 
 ---
 - Do NOT recolour, crop, redraw, filter, animate or put a shader on the NVIDIA Inception badge, and do not describe the membership as an investment, endorsement, certification or partnership. Use `components/InceptionBadge.tsx` only.
-- Do NOT add a route-level `localFont` for a Fraunces face that the root `serif` declaration also serves on that page. Next emits the preloaded and non-preloaded declarations as separate files, so the face downloads twice. Scope the page's serif to the route family instead (`.k-serif-scope`, `.k-serif-italic-scope`).
+- Do NOT add a route-level `localFont` for a Newsreader face that the root `serif` declaration also serves on that page. Next emits the preloaded and non-preloaded declarations as separate files, so the face downloads twice. Scope the page's serif to the route family instead (`.k-serif-scope`, `.k-serif-italic-scope`).
 
 ## Session Workflow
 
@@ -210,4 +212,5 @@ Never skip step 3. Never write code before step 4.
 
 ## Last Updated
 
+2026-12-08: TARVICO Signature typography and editorial system (fonts, roles, chapter running heads, status and investor registers, type motion incl. `[data-exit]`).
 2026-12-07: Keystone redesign. Replaced stack, paths, design system, conventions and Do NOT sections. NVIDIA Inception membership (PR #85) kept in the new design: homepage `#ecosystem` section, footer link on every route except `/`, About timeline and ecosystem section, Legal clause (see `docs/brand/nvidia-inception-membership.md`). Each Fraunces face is downloaded once per page (route font scope).
