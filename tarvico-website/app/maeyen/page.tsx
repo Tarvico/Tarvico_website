@@ -48,7 +48,7 @@ export default function MaeyenPage() {
 
       <section className="k-read k-seam k-band" aria-labelledby="maeyen-how">
         <div className="k-wrap">
-          <Chapter n="02" />
+          <Chapter n="02" label="How it would work" />
           <h2 id="maeyen-how" className="k-h2" data-reveal="" style={{ maxWidth: '18ch' }}>How it would work</h2>
           <p className="k-lede" data-reveal="" style={{ ['--i' as string]: 1, maxWidth: '56ch', margin: '1.4rem 0 clamp(2.5rem, 5vw, 4rem)' }}>
             Maeyen is designed to help buyers and sellers verify who they are dealing with and complete protected transactions. The following steps describe the proposed workflow.

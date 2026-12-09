@@ -61,17 +61,8 @@ export function Eyebrow({ children, as: Tag = 'p', className }: { children: Reac
   return <Tag className={`k-eyebrow ${className ?? ''}`}>{children}</Tag>
 }
 
-// Running head: a ruled line in the manner of an annual report. The rule draws
-// first, then the number and the label set on it. When the heading below says
-// the same thing, the label is left out and the number stands alone.
-export function Chapter({ n, label }: { n: string; label?: string }) {
-  return (
-    <p className="k-chapter" data-reveal="chapter">
-      <span className="k-index">{n}</span>
-      {label && <span className="k-chapter-label">{label}</span>}
-      <span className="k-chapter-rule" aria-hidden="true" />
-    </p>
-  )
+export function Chapter({ n, label }: { n: string; label: string }) {
+  return <p className="k-chapter"><span className="k-index">{n}</span><span className="k-eyebrow">{label}</span></p>
 }
 
 export function SectionHead({ eyebrow, title, children, id }: { eyebrow?: string; title: ReactNode; children?: ReactNode; id?: string }) {

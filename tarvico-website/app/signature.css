@@ -1,5 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   TARVICO Signature · typography, editorial composition and type motion
+   TARVICO Signature · typography only: fonts, weights, case and tracking.
+   Layout, structure and motion are production's and are not changed here.
    Loaded after globals.css. Four roles (see the tokens in globals.css):
 
      architecture  Big Shoulders      capitals for titles, venture names and
@@ -16,20 +17,17 @@
 :root {
   --t-display: clamp(3.6rem, 11.2vw, 10.6rem);
   --t-h1: clamp(3rem, 8.6vw, 7.6rem);
-  --t-h2: clamp(2rem, 4.1vw, 3.9rem);
-  --t-h3: clamp(1.15rem, 1.6vw, 1.5rem);
   /* register widths (Anybody wdth): the label set, the index set, the figure set */
   --w-label: 87.5%;
   --w-index: 75%;
   --w-figure: 68%;
 }
-body { font-size: 1.0625rem; }
 
 /* ── architecture ────────────────────────────────────────────────────────── */
 .k-display, .k-h1, .k-finale-title, .k-venture-name, .pf-name h3, .k-next-title, .careers-reel, .site-nav-mobile a {
   font-family: var(--font-arch); text-transform: uppercase; font-optical-sizing: auto;
 }
-.k-finale-title { font-weight: 780; font-size: clamp(3rem, 8.6vw, 8.8rem); line-height: .86; letter-spacing: .004em; max-width: 12ch; }
+.k-finale-title { font-weight: 780; font-size: clamp(3rem, 8.6vw, 8.8rem); line-height: .86; letter-spacing: .004em; }
 .k-venture-name { font-weight: 780; font-size: clamp(3.4rem, 8.8vw, 9.6rem); line-height: .84; letter-spacing: .004em; }
 .pf-name h3 { font-weight: 760; font-size: clamp(2.5rem, 5.4vw, 5.6rem); line-height: .86; letter-spacing: .008em; }
 .k-next-title { font-weight: 760; font-size: clamp(2.4rem, 6.4vw, 6.2rem); line-height: .88; letter-spacing: .008em; }
@@ -49,7 +47,6 @@ body { font-size: 1.0625rem; }
 .k-h3, h3, h4 { letter-spacing: -.008em; }
 .site-nav-desktop a { font-weight: 520; }
 .vytre-problem-lead, .maeyen-lead { font-weight: 500; letter-spacing: -.018em; line-height: 1.18; }
-.k-lede { line-height: 1.46; max-width: 44ch; }
 
 /* ── register ────────────────────────────────────────────────────────────── */
 .k-mono, .k-eyebrow, .k-maturity, .k-index, .k-dl dt, .k-quote-cite, .k-figure figcaption, .k-field label,
@@ -59,8 +56,6 @@ body { font-size: 1.0625rem; }
 }
 .k-index { font-stretch: var(--w-index); font-weight: 600; letter-spacing: .02em; }
 .home-hero .k-eyebrow { letter-spacing: .005em; }
-/* The eyebrow keeps the Keystone's triangle as its only ornament */
-.k-eyebrow::before { width: .56rem; height: .48rem; }
 
 /* Maturity: the width of the label follows the stage, the venture name never
    does. Operating products set widest, long-term concepts narrowest, so a row
@@ -72,151 +67,29 @@ body { font-size: 1.0625rem; }
 
 /* register figures: dates, years and ordered numbers set narrow and firm */
 .about-year { font: 640 clamp(1.7rem, 2.8vw, 2.6rem)/1 var(--font-mono); font-stretch: var(--w-figure); letter-spacing: .01em; font-variant-numeric: tabular-nums lining-nums; }
-.inv-priority-n, .inv-thesis-n { font: 560 1.5rem/1 var(--font-mono); font-stretch: var(--w-figure); letter-spacing: .01em; color: var(--gold-ink); font-variant-numeric: tabular-nums lining-nums; }
+.inv-priority-n { font: 560 1.5rem/1 var(--font-mono); font-stretch: var(--w-figure); letter-spacing: .01em; color: var(--gold-ink); font-variant-numeric: tabular-nums lining-nums; }
 
 /* ── editorial ───────────────────────────────────────────────────────────── */
 .k-serif { font-optical-sizing: auto; }
 .k-quote { font-weight: 340; font-style: italic; letter-spacing: -.01em; line-height: 1.2; font-optical-sizing: auto; }
 .k-quote-mark { font-weight: 300; }
-.home-thesis-text { font: 360 clamp(1.8rem, 3.9vw, 3.9rem)/1.14 var(--font-serif); letter-spacing: -.014em; max-width: 25ch; font-optical-sizing: auto; }
+.home-thesis-text { font-family: var(--font-serif); font-weight: 360; letter-spacing: -.014em; font-optical-sizing: auto; }
 
 /* long-form: the letter and the founder's story are read in Newsreader */
-.vision-letter-body { font: 400 1.2rem/1.72 var(--font-serif); color: var(--text-2); letter-spacing: -.003em; max-width: 36rem; font-optical-sizing: auto; }
+.vision-letter-body { font-family: var(--font-serif); letter-spacing: -.003em; font-optical-sizing: auto; }
 .vision-letter-lead { font-weight: 400; letter-spacing: -.01em; }
-/* raised initial: the first letter stands on the first line, nothing floats */
-.vision-letter-lead::first-letter { float: none; font-size: 2.3em; line-height: .5; padding: 0 .04em 0 0; font-weight: 500; color: var(--gold-ink); }
-.vision-letter-pull { font-weight: 380; letter-spacing: -.008em; border-left: 1px solid var(--gold); padding: .2rem 0 .2rem 1.4rem; margin-inline-start: -1.45rem; }
-.founder-story-text { font: 400 1.18rem/1.72 var(--font-serif); letter-spacing: -.003em; max-width: 38rem; font-optical-sizing: auto; }
+.vision-letter-pull { font-weight: 380; letter-spacing: -.008em; }
+.founder-story-text { font-family: var(--font-serif); letter-spacing: -.003em; font-optical-sizing: auto; }
 .founder-story-text p:first-child { font-weight: 400; letter-spacing: -.01em; }
 /* hanging punctuation where supported; elsewhere the quote mark sits outside */
 .k-quote, .vision-letter-body, .founder-story-text { hanging-punctuation: first last; }
-@media (max-width: 767px) { .vision-letter-pull { margin-inline-start: 0; } }
 
-/* ── composition · chapter running head ──────────────────────────────────── */
-/* A rule across the column, then the number and the label set beneath it:
-   the annual-report running head, used on every page instead of a badge. */
-.k-chapter { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: .85rem; margin-bottom: clamp(1.4rem, 2.4vw, 2rem); }
-.k-chapter-rule { order: -1; flex: 1 0 100%; height: 1px; background: var(--line-2); transform-origin: 0 50%; }
-.k-chapter .k-index { font-size: .84rem; color: var(--gold-ink); }
-.k-stage .k-chapter .k-index { color: var(--gold); }
-.k-chapter-label { font: 520 .84rem/1.3 var(--font-mono); font-stretch: var(--w-label); color: var(--text-2); letter-spacing: .005em; }
-.inv-head .k-chapter, .k-section-head .k-chapter { margin-bottom: 0; }
-
-/* ── composition · home ─────────────────────────────────────────────────── */
-.home-title { font-weight: 800; }
-.home-hero .k-hero-meta { gap: 1.6rem; }
-.home-register { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top: 1px solid var(--line-2); max-width: 36rem; }
-.home-register > div { display: grid; gap: .35rem; padding: .85rem 1.6rem .2rem 0; }
-.home-register > div + div { padding-left: 1.4rem; border-left: 1px solid var(--line); }
-.home-register dt { font: 620 1rem/1.2 var(--font-body); letter-spacing: -.006em; color: var(--text); }
-.home-register dd { color: var(--text-2); }
-.home-section-title { max-width: 12ch; }
-
-/* ── composition · investors: a numbered register, not a grid of cards ───── */
-.inv-thesis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); border-top: 2px solid var(--text); counter-reset: none; }
-.inv-thesis li { grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 1.2rem; row-gap: .45rem; padding: 1.6rem 0 1.9rem; border-bottom: 1px solid var(--line); }
-.inv-thesis li > :not(.inv-thesis-n) { grid-column: 2; }
-.inv-thesis-n { grid-row: 1 / span 2; padding-top: .1em; }
-.inv-thesis p { color: var(--text-2); max-width: 52ch; }
-.inv-governance li { background: transparent; border: 0; border-top: 1px solid var(--line); border-left: 0; padding: 1.2rem 0 1.3rem; }
-.inv-governance li:hover { transform: none; }
-.inv-governance h3::before { content: ''; display: inline-block; width: .5rem; height: .43rem; margin-right: .7rem; background: var(--gold); clip-path: polygon(50% 0, 100% 100%, 0 100%); vertical-align: .08em; }
-@media (max-width: 1100px) { .inv-thesis { grid-template-columns: minmax(0, 1fr); } }
-
-/* ── composition · about: the chronology set as a ledger of years ───────── */
-@media (min-width: 901px) { .about-timeline li { grid-template-columns: 11rem minmax(0, 1fr); } }
-.about-timeline li.is-accent .about-year { color: var(--gold-ink); }
 
 /* ── light theme: gold numerals use the ink tone ───────────────────────── */
-[data-theme="light"] :is(.inv-thesis-n, .inv-priority-n, .k-chapter .k-index) { color: var(--gold-ink); }
-
-/* ══════════════════════════════════════════════════════════════════════════
-   Motion · the TARVICO typographic language
-   1 settle   architectural lines rise through their mask and settle from a
-              lighter weight into their final one
-   2 rule     a running head draws its rule, then the number and label set
-   3 unfold   register labels open from narrow to their stage width
-   4 recede   the home headline lifts away line by line with the Keystone
-   5 press    names under the pointer lighten and open, like a stamp lifting
-   Reduced motion keeps every element in its final state (see globals.css).
-   ══════════════════════════════════════════════════════════════════════════ */
-
-/* 1 · settle */
-@keyframes k-settle { from { font-weight: 560; } }
-.k-lines:is(.k-display, .k-h1, .k-venture-name, .k-finale-title):not([data-reveal]) .k-line > span {
-  animation: k-rise var(--d-scene) var(--ease-arrive) both, k-settle 1.7s var(--ease-arrive) both;
-  animation-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms + 120ms);
-}
-:is(.k-masthead--center, .vision-hero, .founder-hero, .news-plate) .k-lines .k-line > span { animation-name: k-rise; }
-html.js-motion [data-reveal="lines"]:is(.k-display, .k-h1) .k-line > span {
-  font-weight: 560;
-  transition: transform var(--d-scene) var(--ease-arrive), font-weight 1.7s var(--ease-arrive);
-  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms + 120ms);
-}
-html.js-motion [data-reveal="lines"].is-in:is(.k-display, .k-h1) .k-line > span { font-weight: inherit; }
-
-/* 2 · rule */
-html.js-motion [data-reveal="chapter"] { opacity: 1; transform: none; }
-html.js-motion [data-reveal="chapter"] .k-chapter-rule { transform: scaleX(0); transition: transform 1.1s var(--ease-arrive); }
-html.js-motion [data-reveal="chapter"] > :not(.k-chapter-rule) { opacity: 0; transform: translate3d(0, .5em, 0); transition: opacity var(--d-slow) var(--ease-arrive) .32s, transform var(--d-slow) var(--ease-arrive) .32s; }
-html.js-motion [data-reveal="chapter"] .k-chapter-label { transition-delay: .42s; }
-html.js-motion [data-reveal="chapter"].is-in .k-chapter-rule, html.js-motion [data-reveal="chapter"].is-in > * { transform: none; opacity: 1; }
-html.js-motion:not(.motion-ready) [data-reveal="chapter"] > * { animation: k-failsafe 1ms 2.5s forwards; }
-
-/* 3 · unfold */
-@keyframes k-unfold { from { font-stretch: 62%; opacity: .2; } }
-.home-register .k-maturity { animation: k-unfold 1.3s var(--ease-arrive) both; animation-delay: calc(var(--i, 3) * 90ms + 520ms); }
-.home-register > div:nth-child(2) .k-maturity { animation-delay: 700ms; }
-.home-register > div:nth-child(3) .k-maturity { animation-delay: 790ms; }
-html.js-motion [data-reveal]:not(.is-in) .k-maturity { font-stretch: 62%; }
-html.js-motion [data-reveal] .k-maturity { transition: font-stretch 1.3s var(--ease-arrive) .25s; }
-
-/* 4 · recede (the runtime writes --x on [data-exit] while it scrolls away) */
-.home-hero .home-title .k-line { transform: translate3d(0, calc(var(--x, 0) * -9vh), 0); will-change: transform; }
-.home-hero .home-title .k-line + .k-line { transform: translate3d(0, calc(var(--x, 0) * -17vh), 0); }
-.home-hero .home-title { opacity: calc(1 - var(--x, 0) * 1.35); }
-.home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations, .home-scrollcue) { opacity: calc(1 - var(--x, 0) * 2.2); }
-
-/* 5 · press */
-.pf-name h3, .k-next-title { transition: font-weight var(--d-base) var(--ease-arrive), letter-spacing var(--d-base) var(--ease-arrive), color var(--d-base), transform var(--d-base) var(--ease-arrive); }
-.pf-row:hover .pf-name h3 { font-weight: 600; letter-spacing: .03em; }
-.k-next-link:hover .k-next-title, .k-next-link:focus-visible .k-next-title { font-weight: 620; letter-spacing: .03em; }
-.k-masthead-index a { transition: padding var(--d-base) var(--ease-arrive), color var(--d-base), letter-spacing var(--d-base) var(--ease-arrive); }
-.k-masthead-index a:hover { letter-spacing: .004em; }
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero .home-title .k-line, .home-hero .home-title .k-line + .k-line { transform: none; }
-  .home-hero .home-title, .home-hero :is(.k-hero-meta, .k-eyebrow, .home-annotations, .home-scrollcue) { opacity: 1; }
-}
+[data-theme="light"] .inv-priority-n { color: var(--gold-ink); }
 
 /* Newsreader's ascenders and italic swashes rise above a tight line box: the
    rise mask gets head-room on serif titles so nothing is cut at rest */
 :is(.vision-hero, .founder-hero, .news-plate) .k-lines .k-line,
 :is(.k-display, .k-h1) .k-line:has(em) { padding-top: .16em; margin-top: -.16em; padding-bottom: .14em; margin-bottom: -.14em; }
 
-/* phones: the status register runs as one compact row; the scroll cue gives
-   way to the actions it would otherwise sit on */
-@media (max-width: 560px) {
-  .home-register { grid-template-columns: repeat(3, auto); justify-content: start; }
-  .home-register > div { display: grid; grid-template-columns: none; gap: .3rem; padding: .7rem .9rem .1rem 0; border-bottom: 0; }
-  .home-register > div + div { padding-left: .9rem; border-left: 1px solid var(--line); }
-  .home-register dt { font-size: .92rem; }
-  .home-register .k-maturity { font-size: .72rem; }
-  .home-scrollcue { display: none; }
-  .home-hero-inner { padding-bottom: 2.6rem; }
-  .home-hero .k-hero-meta { gap: 1.25rem; }
-  .home-hero .k-eyebrow { text-shadow: 0 0 14px rgb(var(--stage-rgb) / .95), 0 0 4px rgb(var(--stage-rgb) / .9); }
-}
-
-/* The Signature hero copy carries the status register (+~80px): the hero grows
-   by the same amount on phones so the copy stays clear of the Keystone. */
-@media (max-width: 767px) { .home-hero.k-hero--tall { min-height: max(100svh, 940px); } }
-@media (max-width: 359px) { .home-hero.k-hero--tall { min-height: max(100svh, 990px); } }
-@media (max-width: 389px) {
-  .home-register { grid-template-columns: repeat(3, minmax(0, auto)); }
-  .home-register dt { white-space: nowrap; }
-  .home-register > div { padding-right: .55rem; }
-  .home-register > div + div { padding-left: .55rem; }
-  .home-register dt { font-size: .84rem; }
-  .home-register .k-maturity { font-size: .66rem; gap: .4rem; }
-}

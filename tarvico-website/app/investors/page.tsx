@@ -13,12 +13,12 @@ const evidence = [
 ]
 
 const thesis = [
-  { title: 'A focused portfolio', desc: 'A small set of AI products in workforce infrastructure, commerce trust, productivity and search. They share one engineering and operations base.' },
-  { title: 'Shared foundations', desc: 'Every product runs on one engineering base. Work done for one product, from models and integrations to operations, is reused by the rest.' },
-  { title: 'Capital discipline', desc: 'Lean operations, careful unit economics and patient reinvestment.' },
-  { title: 'Built in-house', desc: 'Products are developed in-house, not acquired. That keeps the cost per product low, each product close to its market and ownership clear.' },
-  { title: 'Founder-led, with controls', desc: 'The founder and CEO sets long-term direction. Governance adds operational accountability and financial discipline.' },
-  { title: 'A small team, several products', desc: 'AI-assisted operations let a small team build and support several products, without costs rising in step with each new one.' },
+  { icon: '◈', title: 'A focused portfolio', desc: 'A small set of AI products in workforce infrastructure, commerce trust, productivity and search. They share one engineering and operations base.' },
+  { icon: '◎', title: 'Shared foundations', desc: 'Every product runs on one engineering base. Work done for one product, from models and integrations to operations, is reused by the rest.' },
+  { icon: '⬡', title: 'Capital discipline', desc: 'Lean operations, careful unit economics and patient reinvestment.' },
+  { icon: '◻', title: 'Built in-house', desc: 'Products are developed in-house, not acquired. That keeps the cost per product low, each product close to its market and ownership clear.' },
+  { icon: '△', title: 'Founder-led, with controls', desc: 'The founder and CEO sets long-term direction. Governance adds operational accountability and financial discipline.' },
+  { icon: '○', title: 'A small team, several products', desc: 'AI-assisted operations let a small team build and support several products, without costs rising in step with each new one.' },
 ]
 
 const capital = [
@@ -51,7 +51,7 @@ export default function InvestorsPage() {
       <section className="k-read k-band" aria-labelledby="inv-progress">
         <div className="k-wrap">
           <div className="inv-head">
-            <Chapter n="01" />
+            <Chapter n="01" label="Operating progress" />
             <h2 id="inv-progress" className="k-h2">Operating progress</h2>
             <p className="k-body">Current products, Vytre’s public beta and an openly published model.</p>
           </div>
@@ -79,8 +79,8 @@ export default function InvestorsPage() {
           </div>
           <ol className="inv-thesis">
             {thesis.map((t, i) => (
-              <Reveal as="li" i={i % 3} key={t.title}>
-                <span className="inv-thesis-n k-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <Reveal as="li" i={i % 3} key={t.title} className="k-card">
+                <svg className="inv-thesis-glyph" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z" /><text x="12" y="16.5">{i + 1}</text></svg>
                 <h3 className="k-h3">{t.title}</h3>
                 <p>{t.desc}</p>
               </Reveal>

@@ -96,7 +96,7 @@ export default function NewsroomPage() {
 
       <section className="k-read k-seam k-band" aria-labelledby="news-all">
         <div className="k-wrap">
-          <Chapter n="02" />
+          <Chapter n="02" label="All stories" />
           <h2 id="news-all" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>All stories</h2>
           <ol className="news-list">
             {rest.map((item, i) => (

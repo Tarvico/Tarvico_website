@@ -81,7 +81,7 @@ export default function AboutPage() {
 
       <section className="k-read k-band" aria-labelledby="about-timeline">
         <div className="k-wrap">
-          <Chapter n="03" />
+          <Chapter n="03" label="Company timeline" />
           <h2 id="about-timeline" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Company timeline</h2>
           <ol className="about-timeline">
             {timeline.map((item, i) => (
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
       <section className="k-stage k-band" aria-labelledby="about-businesses">
         <div className="k-wrap">
-          <Chapter n="04" />
+          <Chapter n="04" label="Businesses we build & operate" />
           <h2 id="about-businesses" className="k-h2" data-reveal="">Businesses we build &amp; operate</h2>
           <p className="k-body" data-reveal="" style={{ margin: '1.4rem 0 2.5rem' }}>
             Tarvico Inc. is the U.S. parent company, incorporated in Delaware. It builds and operates the products and businesses below — these are products and initiatives Tarvico develops, not separately incorporated public companies. Each carries an honest maturity label.

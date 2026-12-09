@@ -679,6 +679,9 @@ html.js-motion .k-finale-horizon { stroke-dasharray: 1600; stroke-dashoffset: 16
 .inv-thesis li { display: grid; gap: .7rem; align-content: start; }
 .inv-capital { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .inv-priorities li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.inv-thesis-glyph { width: 32px; height: 28px; margin-bottom: .8rem; overflow: visible; }
+.inv-thesis-glyph path { fill: none; stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.inv-thesis-glyph text { font: 600 8px var(--font-display); fill: var(--text); text-anchor: middle; }
 .inv-priority-n { font: 600 1.6rem/1 var(--font-display); letter-spacing: -.008em; color: var(--gold-ink); }
 .inv-priorities h3, .inv-governance h3 { font: 600 1.05rem/1.3 var(--font-display); letter-spacing: -.008em; margin-bottom: .3rem; }
 .inv-priorities p, .inv-governance p { color: var(--text-2); font-size: .92rem; }

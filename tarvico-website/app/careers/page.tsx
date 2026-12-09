@@ -46,7 +46,7 @@ export default function CareersPage() {
 
       <section className="k-stage k-band" aria-labelledby="careers-values">
         <div className="k-wrap">
-          <Chapter n="01" />
+          <Chapter n="01" label="Culture & values" />
           <h2 id="careers-values" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Culture &amp; values</h2>
           <ol className="careers-values">
             {values.map((v, i) => (
@@ -63,7 +63,7 @@ export default function CareersPage() {
       <section className="k-read k-seam k-band" aria-labelledby="careers-roles">
         <div className="k-wrap careers-roles-grid">
           <div>
-            <Chapter n="02" />
+            <Chapter n="02" label="Roles we hire for" />
             <h2 id="careers-roles" className="k-h2" data-reveal="">Roles we hire for</h2>
             <p className="k-body" data-reveal="" style={{ marginTop: '1.4rem' }}>
               We are a small team growing thoughtfully, and we may not always have a live opening. These are the areas we build teams around as we grow — we welcome applications year-round and evaluate everyone on what they have built, regardless of background or location.
@@ -93,7 +93,7 @@ export default function CareersPage() {
 
       <section className="k-stage k-band" aria-labelledby="careers-why">
         <div className="k-wrap">
-          <Chapter n="03" />
+          <Chapter n="03" label="Why Tarvico" />
           <h2 id="careers-why" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>Why Tarvico</h2>
           <div className="careers-why">
             {why.map((item, i) => (

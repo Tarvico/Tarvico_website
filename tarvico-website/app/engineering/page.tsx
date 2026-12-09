@@ -23,7 +23,7 @@ export default function EngineeringPage() {
 
       <section className="k-stage k-band" aria-labelledby="eng-topics">
         <div className="k-wrap">
-          <Chapter n="01" />
+          <Chapter n="01" label="What we write about" />
           <h2 id="eng-topics" className="k-h2" data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}>What we write about</h2>
           <ol className="eng-sheet">
             {topics.map((topic, i) => (

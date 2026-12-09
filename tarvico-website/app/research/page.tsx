@@ -22,7 +22,7 @@ export default function ResearchPage() {
       <section className="k-stage k-band" aria-labelledby="res-areas">
         <div className="k-wrap res-grid">
           <div>
-            <Chapter n="01" />
+            <Chapter n="01" label="Research areas" />
             <h2 id="res-areas" className="k-h2" data-reveal="">Research areas</h2>
           </div>
           <ol className="res-index">

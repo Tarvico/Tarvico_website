@@ -60,7 +60,7 @@ export default function ProductsPage() {
       <section id="maeyen" className="k-read k-seam k-band" aria-labelledby="developing-products">
         <div className="k-wrap products-dev">
           <div>
-            <Chapter n="02" />
+            <Chapter n="02" label="In development" />
             <h2 id="developing-products" className="k-h2" data-reveal="">In development</h2>
           </div>
           <article className="k-card" data-reveal="" style={{ ['--i' as string]: 1 }}>

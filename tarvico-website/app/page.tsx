@@ -34,7 +34,7 @@ export async function generateMetadata(
 export default function HomePage() {
   return (
     <>
-      <section className="k-stage k-hero k-hero--tall home-hero" aria-labelledby="hero-title" data-exit="">
+      <section className="k-stage k-hero k-hero--tall home-hero" aria-labelledby="hero-title">
         <div className="k-hero-visual">
           <KeystoneStage scene="object" frame={[0.42, 0.0, 0.8]} frameMobile={[0, 0.27, 0.46]} scrollLinked />
         </div>
@@ -45,18 +45,13 @@ export default function HomePage() {
             <p className="k-lede k-fade-in" style={{ ['--i' as string]: 2 }}>
               Tarvico Inc. is a U.S.-incorporated technology company that builds and operates AI and digital products.
             </p>
-            <dl className="home-register k-fade-in" style={{ ['--i' as string]: 3 }} aria-label="Products and their current stage">
-              <div><dt>SireIQ</dt><dd><MaturityTag tier="operational" label="Operating" /></dd></div>
-              <div><dt>Escazo</dt><dd><MaturityTag tier="operational" label="Operating" /></dd></div>
-              <div><dt>Vytre AWOS</dt><dd><MaturityTag tier="public-beta" label="Public beta" /></dd></div>
-            </dl>
-            <div className="k-actions k-fade-in" style={{ ['--i' as string]: 4 }}>
+            <div className="k-actions k-fade-in" style={{ ['--i' as string]: 3 }}>
               <Button href="#products" variant="primary" magnetic>View products</Button>
-              <ArrowLink href="/vision">Read the long-term plan</ArrowLink>
+              <Button href="/vision" magnetic>Read the long-term plan</Button>
             </div>
           </div>
         </div>
-        <ol className="home-annotations k-fade-in" style={{ ['--i' as string]: 5 }} aria-label="Strategic directions">
+        <ol className="home-annotations k-fade-in" style={{ ['--i' as string]: 4 }} aria-label="Strategic directions">
           <li><span className="k-index">01</span> Artificial intelligence</li>
           <li><span className="k-index">02</span> Infrastructure &amp; energy</li>
           <li><span className="k-index">03</span> Intelligent mobility</li>

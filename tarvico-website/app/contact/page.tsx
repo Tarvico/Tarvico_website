@@ -44,7 +44,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="contact-form-panel" data-reveal="" style={{ ['--i' as string]: 1 }}>
-            <Chapter n="02" />
+            <Chapter n="02" label="Send a message" />
             <h2 className="k-h2" style={{ marginBottom: '2rem' }}>Send a message</h2>
             <ContactForm />
           </div>

@@ -86,7 +86,7 @@ export default function FounderPage() {
       <section className="k-stage k-band founder-why" aria-labelledby="founder-why">
         <div className="k-wrap founder-why-grid">
           <div>
-            <Chapter n="03" />
+            <Chapter n="03" label="Why Tarvico exists" />
             <h2 id="founder-why" className="k-h2" data-reveal="">Why Tarvico exists</h2>
           </div>
           <div>

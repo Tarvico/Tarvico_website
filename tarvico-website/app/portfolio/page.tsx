@@ -119,7 +119,7 @@ export default function BusinessesPage() {
           <ProductRow n="01" product={featured[0]} study="sireiq" />
           <ProductRow n="02" product={vytre} study="vytre" />
           <ProductRow n="03" product={escazo} label="Operating travel platform" />
-          <Chapter n="02" />
+          <Chapter n="02" label="Stage · In development" />
           <h2 className="k-h2 pf-group" data-reveal="">In development</h2>
           <ProductRow n="04" product={featured[1]} />
           {additional.map((product, i) => <ProductRow key={product.name} n={`0${5 + i}`} product={product} />)}
