@@ -93,3 +93,21 @@
 :is(.vision-hero, .founder-hero, .news-plate) .k-lines .k-line,
 :is(.k-display, .k-h1) .k-line:has(em) { padding-top: .16em; margin-top: -.16em; padding-bottom: .14em; margin-bottom: -.14em; }
 
+
+/* SireIQ focus: shared corporate/product rhythm, using the established brand tokens. */
+.focus-section-head { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(2rem,5vw,6rem); align-items:start; margin-block:2rem 3rem; }
+.focus-section-head .k-body { max-width:58ch; }
+.focus-product-screen { margin:2rem 0; border:1px solid var(--line-2); overflow:hidden; border-radius:2px; background:var(--bg-card); }
+.focus-product-screen picture, .focus-product-screen img { display:block; width:100%; height:auto; }
+.focus-product-screen figcaption { padding:1rem 1.25rem; color:var(--text-2); }
+.focus-product-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; margin-top:2rem; }
+.focus-capability-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.3rem,3vw,3rem); list-style:none; padding:0; margin:3rem 0 0; }
+.focus-capability-grid > li { border-top:1px solid var(--line-2); padding-top:1.5rem; min-width:0; }
+.focus-capability-grid .k-maturity { display:flex; width:fit-content; margin:1rem 0; }
+.focus-capability-grid .k-h3 { margin:1.3rem 0 1rem; overflow-wrap:anywhere; }
+.focus-capability-grid .k-body { font-size:1rem; }
+.focus-capability-grid--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:1000px) { .focus-capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .focus-section-head { grid-template-columns:1fr; gap:1.5rem; } .focus-capability-grid { grid-template-columns:1fr; gap:2rem; } .focus-product-foot { align-items:flex-start; flex-direction:column; } }
+
+.focus-hero-object { position:relative; width:100%; aspect-ratio:1; overflow:hidden; }

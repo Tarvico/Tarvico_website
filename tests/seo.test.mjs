@@ -10,6 +10,8 @@ const routes = [
   '/legal', '/maeyen', '/newsroom', '/portfolio', '/privacy', '/products',
   '/research', '/terms', '/vision', '/vytre',
 ]
+const legacyRoutes = ['/maeyen', '/vytre']
+const indexedRoutes = routes.filter(route => !legacyRoutes.includes(route))
 const exportDir = new URL('../tarvico-website/out/', import.meta.url)
 const baseline = process.env.SEO_BASELINE_URL
 const previewUrls = [process.env.SEO_BRANCH_PREVIEW_URL, process.env.SEO_COMMIT_PREVIEW_URL]
@@ -56,10 +58,10 @@ test('export allows rendering assets and excludes the API from crawling', async 
   }
 })
 
-test('export sitemap contains exactly the 17 preferred URLs', async () => {
+test('export sitemap contains exactly the 15 active preferred URLs', async () => {
   const xml = await readExport('sitemap.xml')
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
-  assert.deepEqual(urls.sort(), routes.map(canonicalUrl).sort())
+  assert.deepEqual(urls.sort(), indexedRoutes.map(canonicalUrl).sort())
 })
 
 test('all exported pages preserve preferred canonicals and search and sharing metadata', async () => {
@@ -70,7 +72,7 @@ test('all exported pages preserve preferred canonicals and search and sharing me
     const actual = metadata(html)
     assert.deepEqual(actual.canonicals, [canonicalUrl(path)], path)
     assert.ok(actual.title, path)
-    assert.equal(actual.tags.robots, 'index, follow', path)
+    assert.equal(actual.tags.robots, legacyRoutes.includes(path) ? 'noindex, follow' : 'index, follow', path)
     for (const name of ['description', 'og:title', 'og:description', 'og:url', 'og:image',
       'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
       assert.ok(actual.tags[name], `${path} ${name}`)
@@ -128,4 +130,33 @@ test('branch and commit previews remain reachable and carry noindex', {
     assert.equal(robots.status, 200)
     checkRobots(await robots.text())
   }
+})
+
+
+test('public pages feature only SireIQ and preserve corporate identity and disclosures', async () => {
+  for (const route of routes) {
+    const html = await readExport(route === '/' ? 'index.html' : `${route.slice(1)}.html`)
+    // Inspect visible markup and structured data, not historical implementation strings in hydration scripts.
+    const { default: { parse } } = await import('../tarvico-website/node_modules/next/dist/compiled/node-html-parser/index.js')
+    const document = parse(html)
+    for (const script of document.querySelectorAll('script')) {
+      if (script.getAttribute('type') !== 'application/ld+json') {
+        script.remove()
+      }
+    }
+    const publicContent = document.textContent
+    assert.doesNotMatch(publicContent, /Vytre|Maeyen|Escazo|Racym|SEOAgentPro|Fycra|MedAxle|Lagos|AI campus|intelligent mobility/i, route)
+    assert.doesNotMatch(html, /href="(?:https?:\/\/(?:www\.)?(?:vytre|maeyen|escazo|racym|seoagentpro)\.com|\/(?:vytre|maeyen)(?:"|#))/i, route)
+    assert.match(html, /logo-(?:full|icon)|logo-whitegold|tarvico-logo/i, route)
+  }
+  const home = await readExport('index.html')
+  const products = await readExport('products.html')
+  for (const html of [home, products]) {
+    for (const capability of ['Chat', 'IQ Live', 'Ọgbọ́n', 'Platform direction']) assert.ok(html.includes(capability), capability)
+    assert.match(html, /https:\/\/sireiq\.com/)
+    assert.match(html, /NVIDIA Inception/)
+  }
+  assert.match(home, /Build what/)
+  assert.match(home, /Privately held/)
+  assert.match(await readExport('legal.html'), /endorsement/)
 })

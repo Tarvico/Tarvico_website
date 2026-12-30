@@ -15,11 +15,9 @@ const cols = [
     { href: '/vision', label: 'Vision' },
     { href: '/careers', label: 'Careers' },
   ] },
-  { title: 'Products', links: [
-    { href: '/products', label: 'Products' },
-    { href: '/vytre', label: 'Vytre AWOS' },
-    { href: '/maeyen', label: 'Maeyen' },
-    { href: '/portfolio', label: 'Portfolio' },
+  { title: 'SireIQ', links: [
+    { href: '/products', label: 'Explore SireIQ' },
+    { href: '/portfolio', label: 'Our focus' },
   ] },
   { title: 'Resources', links: [
     { href: '/engineering', label: 'Engineering' },
@@ -79,7 +77,7 @@ export default function Footer() {
           <div>
             <div style={{ width: 150, marginBottom: '1.4rem' }}><BrandWordmark footer /></div>
             <p className="k-body" style={{ fontSize: '.88rem', maxWidth: '34ch' }}>
-              A privately held U.S. technology company building artificial intelligence, digital platforms, and emerging technology businesses for global markets.
+              A privately held U.S. technology company. Our current focus is SireIQ.
             </p>
             <address style={{ fontStyle: 'normal', marginTop: '1.6rem', color: 'var(--text-2)', fontSize: '.84rem', lineHeight: 1.7 }}>
               <span className="k-mono" style={{ display: 'block', color: 'var(--text-3)', marginBottom: '.5rem' }}>Registered office</span>

@@ -11,17 +11,17 @@ const values = [
 ]
 
 const roles = [
-  { title: 'Senior Full-Stack Engineer', team: 'Vytre AWOS', location: 'Remote', type: 'Full-time', priority: true },
-  { title: 'AI/ML Engineer — Agent Systems', team: 'Tarvico Core', location: 'Remote', type: 'Full-time', priority: true },
-  { title: 'Product Designer — Enterprise UX', team: 'Vytre AWOS', location: 'Remote', type: 'Full-time', priority: false },
-  { title: 'Head of Growth & Marketing', team: 'Tarvico Core', location: 'Remote', type: 'Full-time', priority: false },
-  { title: 'Enterprise Sales Lead', team: 'Vytre AWOS', location: 'Remote / US', type: 'Full-time', priority: false },
+  { title: 'Senior Full-Stack Engineer', team: 'SireIQ', location: 'Remote', type: 'Area of interest', priority: true },
+  { title: 'AI/ML Engineer — Agent Systems', team: 'Tarvico Core', location: 'Remote', type: 'Area of interest', priority: true },
+  { title: 'Product Designer', team: 'SireIQ', location: 'Remote', type: 'Area of interest', priority: false },
+  { title: 'Head of Growth & Marketing', team: 'Tarvico Core', location: 'Remote', type: 'Area of interest', priority: false },
+  { title: 'Commercial Development', team: 'SireIQ', location: 'Remote / US', type: 'Area of interest', priority: false },
 ]
 
 const why = [
-  { t: 'Real problems', d: 'We build software that organizations use to run AI work, starting with Vytre AWOS, now in public beta with early users.' },
+  { t: 'Real problems', d: 'Our current work centers on SireIQ and the practical ways intelligent software can help people.' },
   { t: 'Room to decide', d: 'You own your area and make decisions with full context. Little process, clear responsibility.' },
-  { t: 'AI in the daily work', d: 'Every team member has access to the company’s full set of AI tools and infrastructure.' },
+  { t: 'AI in the daily work', d: 'We use appropriate AI tools in development, with human review and clear responsibility.' },
   { t: 'Join early', d: 'Tarvico is a small, early-stage company. Early employees set the standards, the culture and often the leadership that follow.' },
 ]
 
@@ -42,7 +42,7 @@ export default function CareersPage() {
           </div>
         }
         title={['Careers']}
-        lede="Explore the roles Tarvico builds around and how to apply." />
+        lede="Explore our working principles and ways to contribute to SireIQ." />
 
       <section className="k-stage k-band" aria-labelledby="careers-values">
         <div className="k-wrap">
@@ -63,10 +63,10 @@ export default function CareersPage() {
       <section className="k-read k-seam k-band" aria-labelledby="careers-roles">
         <div className="k-wrap careers-roles-grid">
           <div>
-            <Chapter n="02" label="Roles we hire for" />
-            <h2 id="careers-roles" className="k-h2" data-reveal="">Roles we hire for</h2>
+            <Chapter n="02" label="Areas of interest" />
+            <h2 id="careers-roles" className="k-h2" data-reveal="">Areas of interest</h2>
             <p className="k-body" data-reveal="" style={{ marginTop: '1.4rem' }}>
-              We are a small team growing thoughtfully, and we may not always have a live opening. These are the areas we build teams around as we grow — we welcome applications year-round and evaluate everyone on what they have built, regardless of background or location.
+              These areas describe the skills relevant to our work, not confirmed job vacancies. Contact us to discuss current availability, role scope and working arrangements.
             </p>
           </div>
           <div>

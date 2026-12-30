@@ -2,44 +2,12 @@ import { heroSerifItalic } from '@/lib/fonts'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Newsroom — Tarvico Inc. | Latest News & Announcements',
-  description:
-    'Latest news, announcements, and press coverage from Tarvico Inc. — portfolio milestones, product launches, company updates, and press releases from a privately held U.S. technology company. Press contact: press@tarvico.com.',
-  keywords: [
-    'Tarvico news',
-    'Tarvico newsroom',
-    'Tarvico press releases',
-    'AI company news 2026',
-    'Vytre AWOS announcement',
-    'U.S. technology company updates',
-    'Tarvico announcements',
-    'AI startup news',
-    'press@tarvico.com',
-  ],
-  openGraph: {
-    title: 'Newsroom — Tarvico Inc. | Latest News & Announcements',
-    description:
-      'Latest news, announcements, and press coverage from Tarvico Inc. — portfolio milestones, product launches, and company updates. Press contact: press@tarvico.com.',
-    url: 'https://www.tarvico.com/newsroom',
-    images: [
-      {
-        url: 'https://www.tarvico.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Tarvico Inc. logo, white chevron and gold triangle on black',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tarvico Inc. Newsroom',
-    description:
-      'Latest news, portfolio milestones, and company announcements from Tarvico Inc. Press: press@tarvico.com.',
-    images: ['https://www.tarvico.com/og-image.png'],
-  },
-  alternates: {
-    canonical: 'https://www.tarvico.com/newsroom',
-  },
+  title: "Newsroom",
+  description: "Company information from Tarvico Inc., including NVIDIA Inception membership, its current SireIQ focus and corporate contact for press inquiries.",
+  keywords: ['Tarvico Inc.', 'SireIQ', "Newsroom"],
+  alternates: { canonical: 'https://www.tarvico.com/newsroom' },
+  openGraph: { title: "Newsroom | Tarvico Inc.", description: "Company information from Tarvico Inc., including NVIDIA Inception membership, its current SireIQ focus and corporate contact for press inquiries.", url: 'https://www.tarvico.com/newsroom', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. official logo' }] },
+  twitter: { card: 'summary_large_image', title: "Newsroom | Tarvico Inc.", description: "Company information from Tarvico Inc., including NVIDIA Inception membership, its current SireIQ focus and corporate contact for press inquiries.", images: ['/og-image.png'] },
 }
 
 const breadcrumbSchema = {

@@ -26,18 +26,18 @@ const facts = [
   { k: 'Role', v: 'Founder & Chief Executive Officer' },
   { k: 'Company', v: 'Tarvico Inc. — a privately held U.S. technology company' },
   { k: 'Founded', v: '2026 · Delaware, United States' },
-  { k: 'Focus', v: 'AI-native software, workforce infrastructure, and long-term company building' },
+  { k: 'Focus', v: 'SireIQ, accessible technology and long-term company building' },
 ]
 
 const story = [
-  'Jeff Honforloco is the founder and chief executive officer of Tarvico Inc. He leads the vision, strategy, and product direction across the company’s portfolio of AI-native products.',
+  'Jeff Honforloco is the founder and chief executive officer of Tarvico Inc. He leads the vision, strategy, and product direction with a current focus on SireIQ.',
   'His path into technology was not conventional. He began as a professional photographer, drawn to people, storytelling, design, and the way technology shapes human experience. That work trained an eye for detail and a habit of seeing possibility where others might not.',
   'Over time, curiosity expanded from creative work into software, systems, automation, and artificial intelligence. Without a traditional technical background, he taught himself to build using modern AI tools — experimenting constantly, learning through iteration, and turning ideas into working products. That journey became the foundation for Tarvico.',
 ]
 
 const why = [
   'Tarvico was created from a simple belief: the next generation of great companies will not just build software — they will build systems that improve how people operate, create, communicate, and solve problems in everyday life.',
-  'Tarvico is set up to build and operate several AI products over the long term. Its flagship, Vytre AWOS, is an AI Workforce Operating System for the enterprise; Maeyen is building commerce trust infrastructure. Future products will be built within the same company.',
+  'Tarvico remains a privately held technology company. Its current engineering, research and commercial resources are concentrated on SireIQ, its flagship AI platform.',
   'The work will take years, with setbacks and experiments along the way. The aim is technology that people and businesses still rely on decades from now.',
 ]
 
@@ -95,7 +95,7 @@ export default function FounderPage() {
             </div>
             <div className="k-actions" style={{ marginTop: '2.5rem' }}>
               <Button href="/vision#founder-letter" variant="primary" magnetic>Read the founder letter</Button>
-              <Button href="/portfolio" magnetic>Explore the portfolio</Button>
+              <Button href="/portfolio" magnetic>Explore our focus</Button>
               <Button href="/contact" magnetic>Contact</Button>
             </div>
           </div>

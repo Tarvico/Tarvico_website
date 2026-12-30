@@ -1,31 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Research & White Papers',
-  description:
-    'The Tarvico research library — white papers, AI research, commerce research, and technical documents from Tarvico Inc., intended to be durable and citable over time.',
-  keywords: [
-    'Tarvico research',
-    'Tarvico white papers',
-    'AI research',
-    'commerce research',
-    'technical documents',
-    'Tarvico publications',
-  ],
-  openGraph: {
-    title: 'Research & White Papers — Tarvico Inc.',
-    description:
-      'White papers, AI and commerce research, and technical documents from Tarvico Inc.',
-    url: 'https://www.tarvico.com/research',
-    images: [{ url: 'https://www.tarvico.com/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. logo, white chevron and gold triangle on black' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Research & White Papers — Tarvico Inc.',
-    description: 'White papers, AI and commerce research, and technical documents.',
-    images: ['https://www.tarvico.com/og-image.png'],
-  },
+  title: "Research directions",
+  description: "Explore Tarvico’s applied research directions for SireIQ, including reasoning, natural interaction, accessibility and responsible action. No papers published here yet.",
+  keywords: ['Tarvico Inc.', 'SireIQ', "Research directions"],
   alternates: { canonical: 'https://www.tarvico.com/research' },
+  openGraph: { title: "Research directions | Tarvico Inc.", description: "Explore Tarvico’s applied research directions for SireIQ, including reasoning, natural interaction, accessibility and responsible action. No papers published here yet.", url: 'https://www.tarvico.com/research', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. official logo' }] },
+  twitter: { card: 'summary_large_image', title: "Research directions | Tarvico Inc.", description: "Explore Tarvico’s applied research directions for SireIQ, including reasoning, natural interaction, accessibility and responsible action. No papers published here yet.", images: ['/og-image.png'] },
 }
 
 const breadcrumbSchema = {
@@ -42,8 +23,8 @@ const collectionSchema = {
   '@type': 'CollectionPage',
   '@id': 'https://www.tarvico.com/research#webpage',
   url: 'https://www.tarvico.com/research',
-  name: 'Research & White Papers — Tarvico Inc.',
-  description: 'The Tarvico research library — white papers, AI research, commerce research, and technical documents.',
+  name: 'Research directions — Tarvico Inc.',
+  description: 'Applied research directions supporting SireIQ. No research papers are published here yet.',
   isPartOf: { '@id': 'https://www.tarvico.com/#website' },
   about: { '@id': 'https://www.tarvico.com/#organization' },
   inLanguage: 'en-US',

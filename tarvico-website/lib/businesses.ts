@@ -17,12 +17,12 @@ export const IDENTITY = {
   legalName: 'Tarvico Inc.',
   shortName: 'Tarvico',
   // Approved positioning (management-approved starting point).
-  tagline: 'Building Technology for a Connected World',
+  tagline: 'Build what comes next.',
   positioning:
-    'Tarvico Inc. is a privately held U.S. technology company, incorporated in Delaware, building artificial intelligence, digital platforms, and emerging technology businesses — with a long-term vision spanning global technology, intelligent mobility, computing infrastructure, and sustainable energy.',
+    'Tarvico Inc. is a privately held U.S. technology company, incorporated in Delaware, developing intelligent, accessible technology. Our current focus is SireIQ.',
   // Current reality vs future ambition — kept explicit per corporate-identity rules.
   currentReality: 'Incorporated in Delaware and operating from the United States.',
-  globalLine: 'Founded in the United States. Building for global markets. Planning for international expansion.',
+  globalLine: 'Founded in the United States. Building technology for people around the world.',
   registeredOffice: '8 The Green, #5275, Dover, DE 19901, United States', // registered office, not a staffed HQ
 } as const
 
@@ -50,7 +50,7 @@ export const BUSINESSES: Business[] = [
     tagline: 'An AI Workforce Operating System for coordinating AI workers with human approvals.',
     pillar: 'ai',
     maturity: 'public-beta',
-    visibility: 'featured',
+    visibility: 'private',
     url: 'https://www.vytre.com',
     internal: '/vytre',
     provenance: 'management-confirmed',
@@ -71,7 +71,7 @@ export const BUSINESSES: Business[] = [
     tagline: 'Commerce trust infrastructure for Africa, starting from Nigeria.',
     pillar: 'ai',
     maturity: 'in-development',
-    visibility: 'featured',
+    visibility: 'private',
     url: 'https://www.maeyen.com',
     internal: '/maeyen',
     provenance: 'unverified',
@@ -81,7 +81,7 @@ export const BUSINESSES: Business[] = [
     tagline: 'Autonomous SEO intelligence for content strategy and optimization.',
     pillar: 'ai',
     maturity: 'in-development',
-    visibility: 'public',
+    visibility: 'private',
     url: 'https://www.seoagentpro.com',
     provenance: 'unverified',
   },
@@ -90,7 +90,7 @@ export const BUSINESSES: Business[] = [
     tagline: 'A verified creative talent network — hiring on proven work, not follower count.',
     pillar: 'ai',
     maturity: 'in-development',
-    visibility: 'public',
+    visibility: 'private',
     url: 'https://www.racym.com',
     provenance: 'unverified',
   },
@@ -104,7 +104,7 @@ export const BUSINESSES: Business[] = [
     tagline: 'Travel platform today; the foundation for a future intelligent-mobility business.',
     pillar: 'mobility',
     maturity: 'operational', // the travel platform is live (management-confirmed)
-    visibility: 'strategy',
+    visibility: 'private',
     url: 'https://escazo.com',
     provenance: 'management-confirmed',
     note: 'escazo.com travel platform is live (management-confirmed). Premium transportation / broader mobility is Long-Term Vision — do not present as launched.',

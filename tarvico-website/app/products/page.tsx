@@ -1,79 +1,34 @@
 import KeystoneStage from '@/components/keystone/KeystoneStage'
 import Masthead from '@/components/Masthead'
-import Venture from '@/components/Venture'
 import ProductDemo from '@/components/ProductDemo'
 import ProductScreenshot from '@/components/ProductScreenshot'
-import { ArrowLink, Chapter, MaturityGlyph, MaturityTag } from '@/components/ui'
-import { BUSINESSES } from '@/lib/businesses'
+import SireIQCapabilities from '@/components/SireIQCapabilities'
+import { ArrowLink, Button, Chapter, Reveal } from '@/components/ui'
 
-// Products: an index composition over a fragment of the Keystone (the camera
-// held close to the gold core), then each product as its own scene.
+const uses = [
+  { title: 'Understand', text: 'Bring a question or an unfamiliar idea and work toward a clearer explanation.' },
+  { title: 'Research', text: 'Explore a topic, compare possibilities and develop the questions that matter.' },
+  { title: 'Create', text: 'Shape an idea, develop a draft and work through a creative problem.' },
+  { title: 'Plan', text: 'Organize your thinking and turn a broad objective into practical next steps.' },
+]
+
 export default function ProductsPage() {
-  const maeyen = BUSINESSES.find(business => business.name === 'Maeyen')!
-  const index = [
-    { href: '#sireiq', name: 'SireIQ', tier: 'operational' as const },
-    { href: '#vytre', name: 'Vytre AWOS', tier: 'public-beta' as const },
-    { href: '#maeyen', name: 'Maeyen', tier: maeyen.maturity },
-  ]
   return (
     <>
-      <Masthead layout="index" height="mid" className="prod-hero" eyebrow="Products"
-        visual={<KeystoneStage scene="aperture" scroll={0.85} frame={[0.3, 0, 1]} frameMobile={[0, 0, 1]} />}
-        title={['Products']}
-        lede="Explore the products Tarvico builds and operates."
-        aside={
-          <ol className="k-masthead-index" aria-label="Products on this page">
-            {index.map((p, i) => (
-              <li key={p.href}><a href={p.href}><span className="k-index">0{i + 1}</span>{p.name}<MaturityGlyph tier={p.tier} /></a></li>
-            ))}
-          </ol>
-        } />
-
-      <section className="k-stage k-band" aria-labelledby="products-live">
+      <Masthead layout="split" height="tall" eyebrow="SireIQ · A Tarvico platform" title={['More ways', 'to think.']}
+        lede="Intelligent assistance for understanding, research, creation and the work that comes next."
+        actions={<Button href="https://sireiq.com" variant="primary" magnetic>Open SireIQ</Button>}
+        aside={<div className="focus-hero-object"><KeystoneStage scene="aperture" scroll={0.85} frame={[0, 0, 0.8]} frameMobile={[0, 0, 0.7]} /></div>} />
+      <section className="k-read k-band" aria-labelledby="sireiq-purpose">
         <div className="k-wrap">
-          <Chapter n="01" label="Operating and in public beta" />
-          <h2 id="products-live" className="k-sr">Product demonstrations</h2>
-          <Venture id="sireiq" index="01" kicker="Artificial intelligence" name="SireIQ" tier="operational"
-            actions={<ArrowLink href="https://sireiq.com">Visit SireIQ</ArrowLink>}
-            visual={
-              <ProductDemo product="sireiq">
-                <div className="k-frame"><ProductScreenshot name="sireiqPrompt" sizes="(max-width: 900px) 90vw, 56vw" /></div>
-              </ProductDemo>
-            }>
-            <p>An AI platform for research, creation, understanding, planning and problem-solving.</p>
-          </Venture>
-          <Venture id="vytre" index="02" kicker="AI workforce systems" name="Vytre AWOS" tier="public-beta" flip
-            actions={<><ArrowLink href="https://www.vytre.com">Open Vytre public beta</ArrowLink><ArrowLink href="/vytre">Vytre overview</ArrowLink></>}
-            visual={
-              <ProductDemo product="vytre">
-                <figure className="k-figure">
-                  <div className="k-frame" style={{ maxHeight: 640, overflow: 'hidden' }}><ProductScreenshot name="vytre" sizes="(max-width: 900px) 90vw, 44vw" /></div>
-                  <figcaption><span>Vytre</span><span>Public product demo</span></figcaption>
-                </figure>
-              </ProductDemo>
-            }>
-            <p>An AI Workforce Operating System that coordinates AI executives, managers and workers, with people approving key decisions.</p>
-          </Venture>
+          <div className="focus-section-head"><div><Chapter n="01" label="The platform" /><h2 id="sireiq-purpose" className="k-h2" data-reveal="">Start with what<br />you want to do.</h2></div><p className="k-body" data-reveal="">SireIQ is Tarvico’s flagship AI platform. It is built around the things people want to understand, make and accomplish, with a unified direction spanning conversation, deeper work, live interaction and authorized actions.</p></div>
+          <div className="focus-product-screen"><ProductDemo product="sireiq"><figure className="k-figure"><ProductScreenshot name="sireiqPrompt" sizes="(max-width: 900px) 90vw, 84vw" /><figcaption><span>SireIQ</span><span>Authentic interface · prepared examples in the walkthrough</span></figcaption></figure></ProductDemo></div>
+          <div className="focus-product-foot"><p className="k-body">The public product is available at sireiq.com. Sign-in, plan and capability availability are handled there.</p><ArrowLink href="https://sireiq.com">Go to the product</ArrowLink></div>
         </div>
       </section>
-
-      <section id="maeyen" className="k-read k-seam k-band" aria-labelledby="developing-products">
-        <div className="k-wrap products-dev">
-          <div>
-            <Chapter n="02" label="In development" />
-            <h2 id="developing-products" className="k-h2" data-reveal="">In development</h2>
-          </div>
-          <article className="k-card" data-reveal="" style={{ ['--i' as string]: 1 }}>
-            <MaturityTag tier={maeyen.maturity} />
-            <h3 className="k-h2" style={{ margin: '1.2rem 0 .8rem' }}>{maeyen.name}</h3>
-            <p className="k-lede">{maeyen.tagline}</p>
-            <div className="k-actions" style={{ marginTop: '1.8rem' }}>
-              <ArrowLink href="/maeyen">Explore Maeyen</ArrowLink>
-              <ArrowLink href="/portfolio">View the full portfolio</ArrowLink>
-            </div>
-          </article>
-        </div>
-      </section>
+      <section className="k-stage k-band" aria-labelledby="sireiq-uses"><div className="k-wrap"><Chapter n="02" label="Everyday work" /><h2 id="sireiq-uses" className="k-h2" data-reveal="">A question. An idea.<br />A place to begin.</h2><ol className="focus-capability-grid">{uses.map((use, index) => <Reveal as="li" key={use.title} i={index}><span className="k-index">0{index + 1}</span><h3 className="k-h3">{use.title}</h3><p className="k-body">{use.text}</p></Reveal>)}</ol></div></section>
+      <SireIQCapabilities />
+      <section className="k-stage k-band" aria-labelledby="sireiq-responsibility"><div className="k-wrap focus-section-head"><h2 id="sireiq-responsibility" className="k-h2" data-reveal="">Built with<br />human judgment.</h2><div className="k-body" data-reveal=""><p>AI can make mistakes. Check important information, review generated work and use your own judgment for consequential decisions.</p><p>Our direction for action-oriented intelligence includes authorization, review and control over what tools may do. It is developed progressively rather than promised as universally available today.</p><Button href="https://sireiq.com" variant="primary" magnetic>Explore SireIQ</Button></div></div></section>
     </>
   )
 }

@@ -9,17 +9,16 @@ import { ArrowLink, Button, Chapter, MaturityTag, Reveal } from '@/components/ui
 import { publicBusinesses } from '@/lib/businesses'
 
 const timeline = [
-  { year: '2025', title: 'Early product work', desc: 'Initial product development begins. SireIQ is built and becomes publicly available as an AI assistant, and SEOAgentPro enters active development.', accent: false },
-  { year: '2026', title: 'Tarvico Inc. founded', desc: 'Tarvico Inc. is established as a privately held U.S. technology company, incorporated in Delaware. Its initial products are defined, and development of the flagship product begins in earnest.', accent: true },
-  { year: '2026', title: 'Vytre AWOS enters public beta', desc: 'The flagship AI Workforce Operating System reaches public beta. Architecture design, core agent orchestration engine, and enterprise integration framework are underway.', accent: true },
+  { year: '2025', title: 'Early product work', desc: 'Initial development of SireIQ begins.', accent: false },
+  { year: '2026', title: 'Tarvico Inc. founded', desc: 'Tarvico Inc. is established as a privately held U.S. technology company, incorporated in Delaware.', accent: true },
   { year: 'November 2026', title: 'Accepted into NVIDIA Inception', desc: 'Tarvico Inc. is accepted into NVIDIA Inception, a global program supporting technology startups.', accent: true },
-  { year: '2026+', title: 'Launch and growth', desc: 'Vytre AWOS targets broader enterprise availability. Products across the portfolio advance from early development toward market entry and scale.', accent: false },
+  { year: 'Today', title: 'Focused on SireIQ', desc: 'SireIQ is our sole publicly featured product and current development and commercial focus.', accent: true },
 ]
 
 const mission = [
   'Tarvico’s founding thesis: small, focused teams with the right tools can now build what once took large organizations.',
   'Products are designed with AI in the architecture from the start. Workflows, product decisions and new launches all begin from that assumption.',
-  'The aim is a diversified technology company whose products people and businesses rely on every day, held for the long term and run with discipline.',
+  'Our current resources are concentrated on SireIQ, with product quality, accessibility and responsible growth guiding the work.',
 ]
 
 const principles = [
@@ -37,7 +36,7 @@ export default function AboutPage() {
       <Masthead layout="left" height="tall" className="about-hero" eyebrow="Company"
         visual={<KeystoneStage scene="object" scroll={0.4} frame={[0.85, -0.5, 1.5]} frameMobile={[0.2, 0.75, 1.1]} />}
         title={['About', 'Tarvico']}
-        lede="Tarvico Inc. is a privately held technology company incorporated in Delaware. It builds and operates AI and digital products." />
+        lede="Tarvico Inc. is a privately held technology company incorporated in Delaware. Its current focus is SireIQ." />
 
       <section className="k-read k-seam k-band" aria-labelledby="about-mission">
         <div className="k-wrap">
@@ -70,7 +69,7 @@ export default function AboutPage() {
               <h3 className="k-h2">Jeff Honforloco</h3>
               <p className="k-mono k-gold">Founder &amp; Chief Executive Officer</p>
               <p className="k-body">
-                Founder of Tarvico Inc. Began as a professional photographer, developed a passion for software, AI, and systems thinking. Self-taught builder who believes creative thinking and technological persistence can open any door. Leads vision, strategy, and product direction across the entire portfolio.
+                Founder of Tarvico Inc. Began as a professional photographer, developed a passion for software, AI, and systems thinking. Self-taught builder who believes creative thinking and technological persistence can open any door. Leads vision, strategy, and product direction with a current focus on SireIQ.
               </p>
               <ArrowLink href="/founder">Full founder profile</ArrowLink>
             </article>
@@ -101,7 +100,7 @@ export default function AboutPage() {
             <h2 id="about-ecosystem" className="k-h3" data-reveal="" style={{ marginTop: '1rem' }}>Member of NVIDIA Inception</h2>
             <div className="k-body" data-reveal="" style={{ ['--i' as string]: 1, marginTop: '1.2rem' }}>
               <p>Tarvico Inc. is a member of NVIDIA Inception, a global program supporting technology startups as they develop and scale innovative solutions.</p>
-              <p>Tarvico’s current work is in AI products. Its long-term interests include advanced computing, energy and intelligent mobility.</p>
+              <p>Membership does not imply investment, endorsement, a commercial partnership or access to hosted computing.</p>
             </div>
           </div>
           <InceptionBadge />
@@ -110,10 +109,10 @@ export default function AboutPage() {
 
       <section className="k-stage k-band" aria-labelledby="about-businesses">
         <div className="k-wrap">
-          <Chapter n="04" label="Businesses we build & operate" />
-          <h2 id="about-businesses" className="k-h2" data-reveal="">Businesses we build &amp; operate</h2>
+          <Chapter n="04" label="Company & product" />
+          <h2 id="about-businesses" className="k-h2" data-reveal="">Company &amp; product</h2>
           <p className="k-body" data-reveal="" style={{ margin: '1.4rem 0 2.5rem' }}>
-            Tarvico Inc. is the U.S. parent company, incorporated in Delaware. It builds and operates the products and businesses below — these are products and initiatives Tarvico develops, not separately incorporated public companies. Each carries an honest maturity label.
+            Tarvico Inc. is the U.S. parent company, incorporated in Delaware. SireIQ is its flagship product and present commercial focus. It is a product of Tarvico, not a separately incorporated subsidiary.
           </p>
           <div className="about-tree" data-reveal="">
             <div className="about-tree-root">
@@ -131,7 +130,7 @@ export default function AboutPage() {
               ))}
             </ol>
           </div>
-          <div className="k-actions" style={{ marginTop: '2.5rem' }}><Button href="/portfolio" magnetic>All businesses</Button></div>
+          <div className="k-actions" style={{ marginTop: '2.5rem' }}><Button href="/portfolio" magnetic>Our focus</Button></div>
         </div>
       </section>
 

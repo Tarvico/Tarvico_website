@@ -6,33 +6,32 @@ import { Button, Chapter, Reveal } from '@/components/ui'
 // Verifiable execution signals only — no invented customers, revenue, metrics, or uptime.
 // Kept consistent with the homepage evidence block.
 const evidence = [
-  { t: 'SireIQ — publicly available', d: 'A live, usable AI assistant for chat, content creation, and workflow automation.', href: 'https://sireiq.com', cta: 'sireiq.com ↗' },
-  { t: 'Vytre AWOS — public beta', d: 'The AI Workforce Operating System is in public beta.', href: 'https://www.vytre.com', cta: 'vytre.com ↗' },
-  { t: 'Vytre Core — open model', d: 'A workforce-operations model published openly on Hugging Face.', href: 'https://huggingface.co/tarvico/vytre_core', cta: 'View on Hugging Face ↗' },
-  { t: 'Member, NVIDIA Developer Program', d: 'Participation in NVIDIA’s developer program. Not an investment, endorsement, or partnership.', href: undefined, cta: undefined },
+  { t: 'SireIQ — public product', d: 'Tarvico’s flagship AI platform. Current access and feature availability are shown in SireIQ.', href: 'https://sireiq.com', cta: 'sireiq.com ↗' },
+  { t: 'Focused development', d: 'Engineering, research and commercial resources are concentrated on SireIQ. No customer, revenue or funding metrics are published here.', href: undefined, cta: undefined },
+  { t: 'Member, NVIDIA Inception', d: 'Membership in NVIDIA’s startup program, not an investment, endorsement or commercial partnership.', href: undefined, cta: undefined },
 ]
 
 const thesis = [
-  { icon: '◈', title: 'A focused portfolio', desc: 'A small set of AI products in workforce infrastructure, commerce trust, productivity and search. They share one engineering and operations base.' },
-  { icon: '◎', title: 'Shared foundations', desc: 'Every product runs on one engineering base. Work done for one product, from models and integrations to operations, is reused by the rest.' },
-  { icon: '⬡', title: 'Capital discipline', desc: 'Lean operations, careful unit economics and patient reinvestment.' },
-  { icon: '◻', title: 'Built in-house', desc: 'Products are developed in-house, not acquired. That keeps the cost per product low, each product close to its market and ownership clear.' },
-  { icon: '△', title: 'Founder-led, with controls', desc: 'The founder and CEO sets long-term direction. Governance adds operational accountability and financial discipline.' },
-  { icon: '○', title: 'A small team, several products', desc: 'AI-assisted operations let a small team build and support several products, without costs rising in step with each new one.' },
+  { title: 'One product focus', desc: 'Concentrate resources on SireIQ instead of spreading execution across unrelated products.' },
+  { title: 'A practical problem', desc: 'Help people work through information, ideas and everyday questions in a clearer working context.' },
+  { title: 'Product quality', desc: 'Prioritize useful capabilities, dependable behavior and understandable experiences.' },
+  { title: 'Commercial validation', desc: 'Learn from customers and test real value before making claims about adoption or scale.' },
+  { title: 'Capital discipline', desc: 'Use milestones and careful spending to guide development. This is an operating principle, not a financial forecast.' },
+  { title: 'Founder leadership', desc: 'Jeff Honforloco leads corporate strategy and product direction.' },
 ]
 
 const capital = [
-  { label: 'Product development', desc: 'Our largest commitment — engineering, AI infrastructure, and the product teams building our core products.' },
+  { label: 'Product development', desc: 'Engineering, evaluation and product quality for SireIQ.' },
   { label: 'Market development', desc: 'Go-to-market execution, distribution, and the infrastructure that brings products to customers.' },
   { label: 'Operational resilience', desc: 'Disciplined runway, lean operations, and the optionality to move deliberately rather than reactively.' },
-  { label: 'Research and new products', desc: 'Limited investment to test new products before they are scaled.' },
+  { label: 'Applied research', desc: 'Experiments that can improve SireIQ, evaluated before wider release.' },
 ]
 
 const governance = [
-  { label: 'Founder alignment', desc: 'The founder and CEO holds majority ownership.' },
-  { label: 'Annual reporting', desc: 'Annual founder letters, portfolio reviews, and strategic updates for all investors.' },
+  { label: 'Founder alignment', desc: 'The founder and CEO leads corporate strategy and product direction.' },
+  { label: 'Direct communication', desc: 'Investor inquiries are handled through our corporate contact channels.' },
   { label: 'Capital discipline', desc: 'Sustainable spending and investment released against milestones.' },
-  { label: 'Long-term ownership', desc: 'Products are developed to be held and operated over the long term.' },
+  { label: 'Long-term ownership', desc: 'Develop useful technology with a patient, responsible approach.' },
 ]
 
 // Investors: clarity first. The whole Keystone, rendered by the same engine as
@@ -53,7 +52,7 @@ export default function InvestorsPage() {
           <div className="inv-head">
             <Chapter n="01" label="Operating progress" />
             <h2 id="inv-progress" className="k-h2">Operating progress</h2>
-            <p className="k-body">Current products, Vytre’s public beta and an openly published model.</p>
+            <p className="k-body">What visitors can verify today, without projections or invented traction.</p>
           </div>
           <ol className="inv-evidence">
             {evidence.map((e, i) => (
@@ -109,16 +108,16 @@ export default function InvestorsPage() {
             </div>
             <div className="inv-desk">
               <article className="k-card">
-                <p className="k-mono">Investor deck</p>
-                <h3 className="k-h3">Tarvico Inc. — Strategic Overview</h3>
-                <p className="k-mono" style={{ color: 'var(--text-3)' }}>2026 Edition · Confidential</p>
-                <Button href="mailto:info@tarvico.com" magnetic>Request access</Button>
+                <p className="k-mono">Company information</p>
+                <h3 className="k-h3">Discuss Tarvico’s current focus</h3>
+                <p className="k-mono" style={{ color: 'var(--text-3)' }}>Private inquiries · No public offering</p>
+                <Button href="mailto:info@tarvico.com" magnetic>Contact investor relations</Button>
               </article>
               <article className="k-card">
-                <p className="k-mono">Founder letter</p>
-                <h3 className="k-h3">Building for the Next Era</h3>
+                <p className="k-mono">Company vision</p>
+                <h3 className="k-h3">Build what comes next.</h3>
                 <p className="k-mono" style={{ color: 'var(--text-3)' }}>Jeff Honforloco · 2026</p>
-                <Button href="/vision#founder-letter" magnetic>Read letter</Button>
+                <Button href="/vision" magnetic>Read our vision</Button>
               </article>
               <article className="k-card inv-inquiries">
                 <p className="k-mono">Investor inquiries</p>
@@ -135,8 +134,8 @@ export default function InvestorsPage() {
             <Chapter n="04" label="Governance & transparency" />
             <h2 id="inv-governance" className="k-h2">Our commitment</h2>
             <div className="k-body" style={{ marginTop: '1.4rem' }}>
-              <p>Investors receive annual founder letters, portfolio reviews and strategic updates. Governance pairs a founder-led direction with institutional accountability.</p>
-              <p>The aim is for investors to understand the thesis, principles and long-term plan behind each decision, as well as the financial results.</p>
+              <p>Tarvico is privately held. This website does not publish audited financial results, a valuation, fundraising terms or investment commitments.</p>
+              <p>Information on this website is for general corporate communication and is not an offer to sell or a solicitation to buy securities. Contact investor relations for appropriate private inquiries.</p>
             </div>
           </div>
           <ul className="inv-governance">

@@ -7,9 +7,8 @@ import { usePathname } from 'next/navigation'
 import { CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 const links = [
-  { href: '/products', label: 'Products' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/vision', label: 'Vision' },
+  { href: '/products', label: 'SireIQ' },
+  { href: '/engineering', label: 'Engineering' },
   { href: '/about', label: 'Company' },
   { href: '/investors', label: 'Investors' },
   { href: '/contact', label: 'Contact' },
@@ -50,7 +49,7 @@ export default function Nav() {
     }
   }, [open])
 
-  const current = (href: string) => (pathname === href || (href === '/products' && ['/vytre', '/maeyen'].includes(pathname)) ? 'page' : undefined)
+  const current = (href: string) => (pathname === href ? 'page' : undefined)
 
   return (
     <header className="site-header k-stage">

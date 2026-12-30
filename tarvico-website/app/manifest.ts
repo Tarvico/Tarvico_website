@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Tarvico Inc.',
     short_name: 'Tarvico',
     description:
-      'A privately held U.S. technology company building enduring AI-native ventures for the next global economy.',
+      'A privately held U.S. technology company developing intelligent, accessible technology with a current focus on SireIQ.',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',
