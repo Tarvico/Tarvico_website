@@ -137,7 +137,14 @@ test('public pages feature only SireIQ and preserve corporate identity and discl
   for (const route of routes) {
     const html = await readExport(route === '/' ? 'index.html' : `${route.slice(1)}.html`)
     // Inspect visible markup and structured data, not historical implementation strings in hydration scripts.
-    const publicContent = html.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ')
+    const { default: { parse } } = await import('../tarvico-website/node_modules/next/dist/compiled/node-html-parser/index.js')
+    const document = parse(html)
+    for (const script of document.querySelectorAll('script')) {
+      if (script.getAttribute('type') !== 'application/ld+json') {
+        script.remove()
+      }
+    }
+    const publicContent = document.textContent
     assert.doesNotMatch(publicContent, /Vytre|Maeyen|Escazo|Racym|SEOAgentPro|Fycra|MedAxle|Lagos|AI campus|intelligent mobility/i, route)
     assert.doesNotMatch(html, /href="(?:https?:\/\/(?:www\.)?(?:vytre|maeyen|escazo|racym|seoagentpro)\.com|\/(?:vytre|maeyen)(?:"|#))/i, route)
     assert.match(html, /logo-(?:full|icon)|logo-whitegold|tarvico-logo/i, route)
