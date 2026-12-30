@@ -10,7 +10,7 @@ const sections = [
       },
       {
         subtitle: 'Corporate Structure',
-        body: 'Tarvico Inc. builds and operates its products and brands — including Vytre AWOS, SireIQ, SEOAgentPro, Maeyen, and Racym — directly, as products and initiatives of the company. These products are not separately incorporated companies or independent subsidiaries unless and until Tarvico Inc. expressly states otherwise in writing. Where any product is or becomes operated through a separate legal entity, Tarvico Inc. will identify that entity in the applicable product terms.',
+        body: 'Tarvico Inc. builds and operates its products and brands — including SireIQ — directly, as products and initiatives of the company. These products are not separately incorporated companies or independent subsidiaries unless and until Tarvico Inc. expressly states otherwise in writing. Where any product is or becomes operated through a separate legal entity, Tarvico Inc. will identify that entity in the applicable product terms.',
       },
       {
         subtitle: 'Registered Agent',
@@ -65,7 +65,7 @@ const sections = [
       },
       {
         subtitle: 'Trademark Notice',
-        body: '"TARVICO," the Tarvico logo with the gold triangle motif, and the names of Tarvico products and brands including "Vytre AWOS," "SireIQ," "SEOAgentPro," "Maeyen," "Racym," "Fycra," "Fycera," and "Urs79" are trademarks or service marks of Tarvico Inc. Unauthorized use of any Tarvico trademark, trade name, or logo is prohibited and may constitute trademark infringement.',
+        body: '"TARVICO," the Tarvico logo with the gold triangle motif, and the names of Tarvico products and brands including "SireIQ" are trademarks or service marks of Tarvico Inc. Unauthorized use of any Tarvico trademark, trade name, or logo is prohibited and may constitute trademark infringement.',
       },
       {
         subtitle: 'Copyright Notice',
@@ -95,7 +95,7 @@ const sections = [
     content: [
       {
         subtitle: 'Operated by Tarvico Inc.',
-        body: 'The products and business lines referenced on this Site — including Vytre AWOS, SireIQ, SEOAgentPro, Maeyen, and Racym — are built and operated by Tarvico Inc. They are products and initiatives of the company, not separately incorporated public companies, except where expressly stated in writing.',
+        body: 'The products and business lines referenced on this Site — including SireIQ — are built and operated by Tarvico Inc. They are products and initiatives of the company, not separately incorporated public companies, except where expressly stated in writing.',
       },
       {
         subtitle: 'Product-Specific Terms',

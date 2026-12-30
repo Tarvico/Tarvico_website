@@ -14,7 +14,7 @@ export default function NotFound() {
       lede="The page you were looking for has moved or does not exist."
       actions={<>
         <Button href="/" variant="primary" magnetic>Return home</Button>
-        <Button href="/portfolio" magnetic>View the portfolio</Button>
+        <Button href="/portfolio" magnetic>Explore our focus</Button>
       </>} />
   )
 }

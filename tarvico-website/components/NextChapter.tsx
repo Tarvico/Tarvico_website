@@ -9,17 +9,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const CHAPTERS: Record<string, { href: string; title: string; kicker: string }> = {
-  '/': { href: '/products', title: 'Products', kicker: 'What Tarvico builds and operates today.' },
-  '/products': { href: '/vytre', title: 'Vytre AWOS', kicker: 'The AI Workforce Operating System, in public beta.' },
-  '/vytre': { href: '/maeyen', title: 'Maeyen', kicker: 'Commerce trust infrastructure for Africa, in development.' },
-  '/maeyen': { href: '/portfolio', title: 'Portfolio', kicker: 'Every venture, at its true stage.' },
-  '/portfolio': { href: '/vision', title: 'Our vision', kicker: 'AI infrastructure, energy and intelligent mobility.' },
+  '/': { href: '/products', title: 'SireIQ', kicker: 'Our flagship platform for intelligent assistance.' },
+  '/products': { href: '/engineering', title: 'Engineering', kicker: 'How we approach product quality, reliability and responsible development.' },
+  '/portfolio': { href: '/vision', title: 'Our vision', kicker: 'Intelligent, accessible technology and focused execution.' },
   '/vision': { href: '/founder', title: 'The founder', kicker: 'Jeff Honforloco, Founder and Chief Executive Officer.' },
   '/founder': { href: '/about', title: 'About Tarvico', kicker: 'Mission, leadership and corporate structure.' },
   '/about': { href: '/investors', title: 'Investor relations', kicker: 'Operating progress and investor contact.' },
   '/investors': { href: '/contact', title: 'Contact', kicker: 'Investor, business, press and career inquiries.' },
   '/careers': { href: '/contact', title: 'Contact', kicker: 'Send your background and what you would like to build.' },
-  '/newsroom': { href: '/research', title: 'Research', kicker: 'Research and publications on AI, software and commerce.' },
+  '/newsroom': { href: '/research', title: 'Research', kicker: 'Our applied research direction for SireIQ.' },
   '/research': { href: '/engineering', title: 'Engineering', kicker: 'System design, reliability and security.' },
   '/engineering': { href: '/careers', title: 'Careers', kicker: 'The roles Tarvico builds around.' },
   '/contact': { href: '/', title: 'Tarvico', kicker: 'Back to the beginning.' },

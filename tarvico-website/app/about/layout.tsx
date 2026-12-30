@@ -1,43 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About Tarvico Inc. — Founding Story, Leadership & Corporate Structure',
-  description:
-    'Tarvico Inc. is a privately held U.S. technology company founded by Jeff Honforloco in 2026. Learn about the founding story, leadership, corporate structure, and the philosophy behind building enduring AI-native technology ventures.',
-  keywords: [
-    'Tarvico about',
-    'Tarvico Inc. history',
-    'Jeff Honforloco founder',
-    'U.S. technology company leadership',
-    'AI company founding story',
-    'Tarvico corporate structure',
-    'Tarvico Inc. 2026',
-    'a privately held U.S. technology company',
-  ],
-  openGraph: {
-    title: 'About Tarvico Inc. — Founding Story, Leadership & Corporate Structure',
-    description:
-      'The founding story, corporate structure, and operating philosophy behind Tarvico Inc. — a privately held U.S. technology company building enduring AI-native ventures for long-term institutional value.',
-    url: 'https://www.tarvico.com/about',
-    images: [
-      {
-        url: 'https://www.tarvico.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Tarvico Inc. logo, white chevron and gold triangle on black',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Tarvico Inc. — Founding Story & Leadership',
-    description:
-      'The founding story, corporate structure, and operating philosophy behind Tarvico Inc. — a privately held U.S. technology company.',
-    images: ['https://www.tarvico.com/og-image.png'],
-  },
-  alternates: {
-    canonical: 'https://www.tarvico.com/about',
-  },
+  title: "About Tarvico Inc.",
+  description: "Meet Tarvico Inc., a privately held U.S. technology company incorporated in Delaware, led by Jeff Honforloco and currently focused on SireIQ.",
+  keywords: ['Tarvico Inc.', 'SireIQ', "About Tarvico Inc."],
+  alternates: { canonical: 'https://www.tarvico.com/about' },
+  openGraph: { title: "About Tarvico Inc. | Tarvico Inc.", description: "Meet Tarvico Inc., a privately held U.S. technology company incorporated in Delaware, led by Jeff Honforloco and currently focused on SireIQ.", url: 'https://www.tarvico.com/about', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. official logo' }] },
+  twitter: { card: 'summary_large_image', title: "About Tarvico Inc. | Tarvico Inc.", description: "Meet Tarvico Inc., a privately held U.S. technology company incorporated in Delaware, led by Jeff Honforloco and currently focused on SireIQ.", images: ['/og-image.png'] },
 }
 
 const breadcrumbSchema = {

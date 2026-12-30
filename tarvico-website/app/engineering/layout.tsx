@@ -1,33 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Engineering — AI, Infrastructure & Systems',
-  description:
-    'The Tarvico engineering blog — a long-term technical knowledge base on artificial intelligence, agent systems, infrastructure, cloud architecture, security, and scaling AI-native software.',
-  keywords: [
-    'Tarvico engineering',
-    'Tarvico engineering blog',
-    'AI engineering',
-    'agent systems',
-    'AI infrastructure',
-    'cloud architecture',
-    'backend engineering',
-    'scaling AI systems',
-  ],
-  openGraph: {
-    title: 'Engineering at Tarvico — AI, Infrastructure & Systems',
-    description:
-      'A long-term technical knowledge base on AI, agent systems, infrastructure, architecture, security, and scaling AI-native software.',
-    url: 'https://www.tarvico.com/engineering',
-    images: [{ url: 'https://www.tarvico.com/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. logo, white chevron and gold triangle on black' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Engineering at Tarvico',
-    description: 'A long-term technical knowledge base on AI, infrastructure, and systems.',
-    images: ['https://www.tarvico.com/og-image.png'],
-  },
+  title: "Engineering at Tarvico",
+  description: "Engineering principles supporting SireIQ: useful intelligence, software architecture, reliability, security and careful verification.",
+  keywords: ['Tarvico Inc.', 'SireIQ', "Engineering at Tarvico"],
   alternates: { canonical: 'https://www.tarvico.com/engineering' },
+  openGraph: { title: "Engineering at Tarvico | Tarvico Inc.", description: "Engineering principles supporting SireIQ: useful intelligence, software architecture, reliability, security and careful verification.", url: 'https://www.tarvico.com/engineering', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. official logo' }] },
+  twitter: { card: 'summary_large_image', title: "Engineering at Tarvico | Tarvico Inc.", description: "Engineering principles supporting SireIQ: useful intelligence, software architecture, reliability, security and careful verification.", images: ['/og-image.png'] },
 }
 
 const breadcrumbSchema = {
@@ -41,11 +20,11 @@ const breadcrumbSchema = {
 
 const blogSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Blog',
+  '@type': 'WebPage',
   '@id': 'https://www.tarvico.com/engineering#blog',
   url: 'https://www.tarvico.com/engineering',
   name: 'Tarvico Engineering',
-  description: 'A long-term technical knowledge base on AI, agent systems, infrastructure, architecture, security, and scaling AI-native software.',
+  description: 'Engineering principles supporting SireIQ: reliability, security and careful verification.',
   publisher: { '@id': 'https://www.tarvico.com/#organization' },
   inLanguage: 'en-US',
   about: ['Artificial Intelligence', 'Agent Systems', 'Infrastructure', 'Cloud Architecture', 'Security', 'Backend Engineering'],

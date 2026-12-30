@@ -19,7 +19,7 @@ const sections = [
     content: [
       {
         subtitle: 'Corporate Identity',
-        body: 'Tarvico Inc. is a privately held U.S. technology company incorporated under the laws of the State of Delaware, United States. The Site serves as an informational and corporate communications platform for Tarvico Inc. and its portfolio of AI-native technology ventures.',
+        body: 'Tarvico Inc. is a privately held U.S. technology company incorporated under the laws of the State of Delaware, United States. The Site serves as an informational and corporate communications platform for Tarvico Inc. and its current product focus, SireIQ.',
       },
       {
         subtitle: 'Not an Offer or Solicitation',
@@ -49,7 +49,7 @@ const sections = [
       },
       {
         subtitle: 'Trademarks',
-        body: '"Tarvico," the Tarvico logo, and the names and logos of Tarvico\'s products and brands (including Vytre AWOS, SireIQ, SEOAgentPro, Maeyen, Racym, Fycra, and Fycera) are trademarks or service marks of Tarvico Inc. Unauthorized use of any Tarvico trademark is strictly prohibited.',
+        body: '"Tarvico," the Tarvico logo, and the names and logos of Tarvico\'s products and brands (including SireIQ) are trademarks or service marks of Tarvico Inc. Unauthorized use of any Tarvico trademark is strictly prohibited.',
       },
       {
         subtitle: 'Limited License',

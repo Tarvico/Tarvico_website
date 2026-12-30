@@ -2,42 +2,12 @@ import { heroSerifBoth } from '@/lib/fonts-founder'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Jeff Honforloco — Founder & CEO of Tarvico Inc.',
-  description:
-    'Jeff Honforloco is the founder and CEO of Tarvico Inc., a privately held U.S. technology company building enduring AI-native companies. A self-taught builder and former professional photographer, he leads vision, strategy, and product across the Tarvico portfolio.',
-  keywords: [
-    'Jeff Honforloco',
-    'Tarvico founder',
-    'Tarvico CEO',
-    'founder of Tarvico',
-    'who founded Tarvico',
-    'Tarvico Inc. founder',
-    'Vytre founder',
-  ],
-  openGraph: {
-    title: 'Jeff Honforloco — Founder & CEO of Tarvico Inc.',
-    description:
-      'Founder and CEO of Tarvico Inc. — a self-taught builder and former professional photographer building enduring, AI-native technology companies for the long term.',
-    url: 'https://www.tarvico.com/founder',
-    images: [
-      {
-        url: 'https://www.tarvico.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Tarvico Inc. logo, white chevron and gold triangle on black',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Jeff Honforloco — Founder & CEO of Tarvico Inc.',
-    description:
-      'Founder and CEO of Tarvico Inc., building enduring AI-native technology companies for the long term.',
-    images: ['https://www.tarvico.com/og-image.png'],
-  },
-  alternates: {
-    canonical: 'https://www.tarvico.com/founder',
-  },
+  title: "Jeff Honforloco — Founder & CEO",
+  description: "Jeff Honforloco leads Tarvico Inc. and its current focus on SireIQ. Explore the founder’s background in photography and self-taught technology development.",
+  keywords: ['Tarvico Inc.', 'SireIQ', "Jeff Honforloco — Founder & CEO"],
+  alternates: { canonical: 'https://www.tarvico.com/founder' },
+  openGraph: { title: "Jeff Honforloco — Founder & CEO | Tarvico Inc.", description: "Jeff Honforloco leads Tarvico Inc. and its current focus on SireIQ. Explore the founder’s background in photography and self-taught technology development.", url: 'https://www.tarvico.com/founder', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tarvico Inc. official logo' }] },
+  twitter: { card: 'summary_large_image', title: "Jeff Honforloco — Founder & CEO | Tarvico Inc.", description: "Jeff Honforloco leads Tarvico Inc. and its current focus on SireIQ. Explore the founder’s background in photography and self-taught technology development.", images: ['/og-image.png'] },
 }
 
 const breadcrumbSchema = {
@@ -56,14 +26,14 @@ const founderSchema = {
   name: 'Jeff Honforloco',
   jobTitle: 'Founder & Chief Executive Officer',
   description:
-    'Founder and CEO of Tarvico Inc. A self-taught builder and former professional photographer, he leads vision, strategy, and product direction across Tarvico’s portfolio of AI-native products.',
+    'Founder and CEO of Tarvico Inc. A self-taught builder and former professional photographer, he leads vision, strategy, and product direction with a current focus on SireIQ.',
   worksFor: { '@id': 'https://www.tarvico.com/#organization' },
   url: 'https://www.tarvico.com/founder',
   knowsAbout: [
     'Artificial Intelligence',
     'Enterprise Software',
-    'AI Workforce Infrastructure',
-    'Technology Portfolio Strategy',
+    'Accessible technology',
+    'Product development',
     'Product Strategy',
     'Long-Term Company Building',
   ],

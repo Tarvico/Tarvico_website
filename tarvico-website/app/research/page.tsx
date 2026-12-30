@@ -3,10 +3,10 @@ import Masthead from '@/components/Masthead'
 import { Button, Chapter, Reveal } from '@/components/ui'
 
 const areas = [
-  { t: 'AI Research', d: 'How AI systems behave and coordinate inside real organizations once they are in production.' },
-  { t: 'Commerce Research', d: 'Trust, verification, and the mechanics of commerce in emerging markets — the questions behind infrastructure like Maeyen.' },
-  { t: 'White Papers', d: 'Longer-form technical documents on the systems, standards, and ideas Tarvico is building around.' },
-  { t: 'Technical Documents', d: 'Reference material and analysis intended to be durable and citable over time.' },
+  { t: 'Reasoning and research', d: 'Exploring how intelligent software can help people understand information and work through complex questions.' },
+  { t: 'Natural interaction', d: 'Research directions in voice, multimodal interaction and context-aware assistance within SireIQ.' },
+  { t: 'Accessible intelligence', d: 'Directions for clearer experiences and African language accessibility. These are research interests, not claims of completed language coverage.' },
+  { t: 'Responsible action', d: 'Evaluation, permissions and human approval for action-oriented systems. Experiments must be distinguished from released capabilities.' },
 ]
 
 // Research: a quiet field of kindling cells behind a centred title; the
@@ -17,13 +17,13 @@ export default function ResearchPage() {
       <Masthead layout="center" height="mid" className="res-hero" eyebrow="Research"
         visual={<LatticeField mode="field" cell={40} />}
         title={['Research']}
-        lede="Research and publications on AI, software and commerce." />
+        lede="Applied research directions supporting SireIQ: useful intelligence, natural interaction and responsible development." />
 
       <section className="k-stage k-band" aria-labelledby="res-areas">
         <div className="k-wrap res-grid">
           <div>
-            <Chapter n="01" label="Research areas" />
-            <h2 id="res-areas" className="k-h2" data-reveal="">Research areas</h2>
+            <Chapter n="01" label="Research directions" />
+            <h2 id="res-areas" className="k-h2" data-reveal="">Research directions</h2>
           </div>
           <ol className="res-index">
             {areas.map((topic, i) => (
@@ -38,9 +38,9 @@ export default function ResearchPage() {
 
       <section className="k-read k-seam k-band" aria-labelledby="res-soon">
         <div className="k-wrap k-soon" data-reveal="">
-          <p className="k-eyebrow">Coming soon</p>
-          <h2 id="res-soon" className="k-h2">First publications in progress.</h2>
-          <p className="k-body">The research library is being established. To be notified when the first white papers and technical documents are published, get in touch.</p>
+          <p className="k-eyebrow">Publication status</p>
+          <h2 id="res-soon" className="k-h2">No research papers published here yet.</h2>
+          <p className="k-body">These topics describe our research direction, not completed scientific findings. We do not claim to train frontier foundation models or operate a research laboratory. Contact Tarvico about our work.</p>
           <Button href="/contact" variant="primary" magnetic>Contact Tarvico</Button>
         </div>
       </section>

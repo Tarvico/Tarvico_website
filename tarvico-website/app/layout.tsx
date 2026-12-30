@@ -58,7 +58,7 @@ export const viewport: Viewport = {
 }
 
 const homeTitle = 'Tarvico Inc. | Technology for a Connected Future'
-const homeDescription = 'Tarvico Inc. is a privately held U.S. technology company building and developing technology products across artificial intelligence, software, and emerging technology sectors.'
+const homeDescription = 'Tarvico Inc. is a privately held U.S. technology company incorporated in Delaware, developing intelligent, accessible technology with a current focus on SireIQ.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.tarvico.com'),
@@ -67,29 +67,7 @@ export const metadata: Metadata = {
     template: '%s | Tarvico Inc.',
   },
   description: homeDescription,
-  keywords: [
-    'Tarvico',
-    'Tarvico Inc.',
-    'privately held U.S. technology company',
-    'U.S. technology company',
-    'AI-native companies',
-    'Vytre AWOS',
-    'AI Workforce Operating System',
-    'SireIQ',
-    'SEOAgentPro',
-    'Maeyen',
-    'Racym',
-    'commerce trust network',
-    'creative talent network',
-    'software products',
-    'technology portfolio',
-    'Jeff Honforloco',
-    'AI product portfolio',
-    'AI infrastructure',
-    'enterprise AI software',
-    'AI company portfolio',
-    'Delaware technology company',
-  ],
+  keywords: ['Tarvico', 'Tarvico Inc.', 'SireIQ', 'privately held U.S. technology company', 'Jeff Honforloco', 'Delaware technology company'],
   authors: [{ name: 'Jeff Honforloco', url: 'https://www.tarvico.com' }],
   creator: 'Tarvico Inc.',
   publisher: 'Tarvico Inc.',
@@ -182,7 +160,7 @@ const organizationSchema = {
   alternateName: ['Tarvico', 'Tarvico Inc'],
   legalName: 'Tarvico Inc.',
   description:
-    'A privately held U.S. technology company, incorporated in Delaware, that builds and operates artificial intelligence, digital platforms, and emerging technology businesses — with a long-term vision spanning global technology, intelligent mobility, computing infrastructure, and sustainable energy.',
+    'A privately held U.S. technology company incorporated in Delaware, developing intelligent, accessible technology with a current focus on SireIQ.',
   url: 'https://www.tarvico.com',
   logo: {
     '@type': 'ImageObject',
@@ -226,71 +204,14 @@ const organizationSchema = {
   telephone: '+1-302-439-6442',
   email: 'hello@tarvico.com',
   areaServed: 'Worldwide',
-  knowsAbout: [
-    'Artificial Intelligence',
-    'Enterprise Software',
-    'AI Workforce Infrastructure',
-    'Technology Portfolio Strategy',
-    'AI Product Development',
-    'Developer Tools',
-    'AI Content Creation',
-    'AI-native SaaS',
-  ],
+  knowsAbout: ['Intelligent software', 'Accessible technology', 'AI product development'],
   hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Tarvico Products',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'SoftwareApplication',
-          name: 'Vytre AWOS',
-          description: 'AI Workforce Operating System — enterprise control plane for autonomous AI workforce deployment and coordination.',
-          url: 'https://www.vytre.com',
-          applicationCategory: 'BusinessApplication',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'SoftwareApplication',
-          name: 'SireIQ',
-          description: 'Intelligent assistant for chat, content creation, and workflow automation.',
-          url: 'https://www.sireiq.com',
-          applicationCategory: 'ProductivityApplication',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'SoftwareApplication',
-          name: 'SEOAgentPro',
-          description: 'Autonomous SEO intelligence platform for content strategy and optimization.',
-          url: 'https://www.seoagentpro.com',
-          applicationCategory: 'BusinessApplication',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'WebApplication',
-          name: 'Maeyen',
-          description: 'A commerce trust network for Africa, starting from Nigeria — built to solve the biggest problem in African online commerce: trust between buyers and sellers.',
-          url: 'https://www.maeyen.com',
-          applicationCategory: 'BusinessApplication',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'WebApplication',
-          name: 'Racym',
-          description: 'A verified creative talent network that matches brands and agencies to pre-vetted talent based on what they have actually delivered, not their follower count.',
-          url: 'https://www.racym.com',
-          applicationCategory: 'BusinessApplication',
-        },
-      },
-    ],
+    '@type': 'OfferCatalog', name: 'SireIQ',
+    itemListElement: [{ '@type': 'Offer', itemOffered: {
+      '@type': 'SoftwareApplication', name: 'SireIQ', url: 'https://sireiq.com',
+      description: 'Tarvico’s flagship AI platform. Current capabilities and availability are shown in SireIQ.',
+      applicationCategory: 'ProductivityApplication',
+    } }],
   },
   contactPoint: [
     {
